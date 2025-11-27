@@ -1,0 +1,66 @@
+{
+    "ef0ee489-faf8-417c-8234-2400bdcbcce2": {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "type": "cryptocurrency",
+        "crypto_currency_info": {
+            "symbol": "₿",
+            "blockchain": "Bitcoin",
+            "smallest_unit_name": "satoshi",
+            "smallest_unit_value": 0.00000001,
+            "market_symbols": {
+                "binance": "BTC",
+                "coinbase": "BTC",
+                "kraken": "XBT"
+            }
+        }
+    },
+    "24f078d3-8584-46d6-85e3-4a9cfdf0768e": {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "type": "cryptocurrency",
+        "crypto_currency_info": {
+            "symbol": "Ξ",
+            "blockchain": "Ethereum",
+            "smallest_unit_name": "wei",
+            "smallest_unit_value": 0.000000000000000001,
+            "market_symbols": {
+                "binance": "ETH",
+                "coinbase": "ETH",
+                "kraken": "ETH"
+            }
+        }
+    },
+    "7cc1efb1-801b-4443-99d4-9350e3e6f981": {
+        "symbol": "EUR",
+        "name": "Euro",
+        "type": "fiat",
+        "currency_info": {
+            "country": "European Union",
+            "symbol_position": "before",
+            "decimal_separator": ",",
+            "thousands_separator": ".",
+            "minor_unit": 2,
+            "currency_symbol": "€",
+            "ISO_4217_code": 978,
+            "ISO_4216_numeric_code": "EUR",
+            "subunit": "cent"
+        }
+    },
+    "51a4aca6-c4dc-43f6-b6ff-f89bc583f01a": {
+        "symbol": "USD",
+        "name": "United States Dollar",
+        "type": "fiat",
+        "currency_info": {
+            "country": "United States",
+            "symbol_position": "before",
+            "decimal_separator": ".",
+            "thousands_separator": ",",
+            "minor_unit": 2,
+            "currency_symbol": "$",
+            "ISO_4217_code": 840,
+            "ISO_4216_numeric_code": "USD",
+            "subunit": "cent"
+        }
+    }
+}
