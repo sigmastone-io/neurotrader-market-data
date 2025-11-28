@@ -1,0 +1,4209 @@
+[
+    {
+        "id": "870c13af-d5ed-46c7-a0b1-341efa5d8135",
+        "type": "crypto",
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "sign": null
+    },
+    {
+        "id": "31f0ea20-3712-4bfd-a105-9c269646c3d6",
+        "type": "crypto",
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "sign": null
+    },
+    {
+        "id": "0b44a27c-56d8-4c3b-8f5b-d41b25d22ec6",
+        "type": "crypto",
+        "symbol": "LTC",
+        "name": "Litecoin",
+        "sign": null
+    },
+    {
+        "id": "c0ac1d0e-dc8e-48e7-b502-1d788c455e15",
+        "type": "crypto",
+        "symbol": "BNB",
+        "name": "BNB",
+        "sign": null
+    },
+    {
+        "id": "3510ae1a-f0ab-4744-b555-077e7d011d67",
+        "type": "crypto",
+        "symbol": "NEO",
+        "name": "Neo",
+        "sign": null
+    },
+    {
+        "id": "c4023d6b-5aad-411e-af89-6c841874e54c",
+        "type": "crypto",
+        "symbol": "QTUM",
+        "name": "Qtum",
+        "sign": null
+    },
+    {
+        "id": "c10c10f2-3c01-4cac-bffe-81daac64dbf8",
+        "type": "crypto",
+        "symbol": "EOS",
+        "name": "EOS",
+        "sign": null
+    },
+    {
+        "id": "9f8d79e1-d1ae-472a-963a-d64f241436bd",
+        "type": "crypto",
+        "symbol": "SNT",
+        "name": "Status",
+        "sign": null
+    },
+    {
+        "id": "32fec208-2a04-4a3d-8261-a14c788edc62",
+        "type": "crypto",
+        "symbol": "BNT",
+        "name": "Bancor",
+        "sign": null
+    },
+    {
+        "id": "86b179f9-8474-4301-89b0-831099508eea",
+        "type": "crypto",
+        "symbol": "GAS",
+        "name": "Gas",
+        "sign": null
+    },
+    {
+        "id": "4e058fc7-4509-4bb4-a276-8f35aa87e5cc",
+        "type": "crypto",
+        "symbol": "USDT",
+        "name": "Tether USDt",
+        "sign": null
+    },
+    {
+        "id": "7ddf6da4-78ee-47f0-aafd-2232984e07d7",
+        "type": "crypto",
+        "symbol": "OAX",
+        "name": "OAX",
+        "sign": null
+    },
+    {
+        "id": "41c69584-958d-47bf-9865-d983dff991d5",
+        "type": "crypto",
+        "symbol": "DNT",
+        "name": "district0x",
+        "sign": null
+    },
+    {
+        "id": "622da729-b339-46b4-9023-d13e517284ab",
+        "type": "crypto",
+        "symbol": "LRC",
+        "name": "Loopring",
+        "sign": null
+    },
+    {
+        "id": "026f7415-0f1f-4d7a-8d9c-3780d13ce53f",
+        "type": "crypto",
+        "symbol": "OMG",
+        "name": "OMG Network",
+        "sign": null
+    },
+    {
+        "id": "fcb6d01f-b258-4312-b16b-dfe96ccd63a5",
+        "type": "crypto",
+        "symbol": "ZRX",
+        "name": "0x Protocol",
+        "sign": null
+    },
+    {
+        "id": "f6607495-4f78-4d87-861d-96e38065e975",
+        "type": "crypto",
+        "symbol": "KNC",
+        "name": "Kyber Network Crystal v2",
+        "sign": null
+    },
+    {
+        "id": "aa40d007-1664-48d6-9a28-202779b309aa",
+        "type": "crypto",
+        "symbol": "FUN",
+        "name": "FUNToken",
+        "sign": null
+    },
+    {
+        "id": "dedc0c66-396d-4872-a99b-b8fa7c8b1b6c",
+        "type": "crypto",
+        "symbol": "SNM",
+        "name": "SONM (BEP-20)",
+        "sign": null
+    },
+    {
+        "id": "2f61a392-118f-43fb-9889-44d33ce9a695",
+        "type": "crypto",
+        "symbol": "IOTA",
+        "name": "IOTA",
+        "sign": null
+    },
+    {
+        "id": "7777d10b-aa6b-4257-aab3-49452dd8b1a5",
+        "type": "crypto",
+        "symbol": "LINK",
+        "name": "Chainlink",
+        "sign": null
+    },
+    {
+        "id": "c07cad67-940a-4bf7-bd0b-45969400658e",
+        "type": "crypto",
+        "symbol": "XVG",
+        "name": "Verge",
+        "sign": null
+    },
+    {
+        "id": "d664240c-19d1-4d5c-9e71-7e6b10e5f80c",
+        "type": "crypto",
+        "symbol": "SALT",
+        "name": "SALT",
+        "sign": null
+    },
+    {
+        "id": "c41670b5-a7dc-4fb2-86bd-8f2496afeeb0",
+        "type": "crypto",
+        "symbol": "MTL",
+        "name": "Metal DAO",
+        "sign": null
+    },
+    {
+        "id": "0941f20f-3cfd-4a0b-82f9-84ed1d6e1db4",
+        "type": "crypto",
+        "symbol": "SUB",
+        "name": "Substratum",
+        "sign": null
+    },
+    {
+        "id": "07257405-2114-4536-b663-0a10c6812ddf",
+        "type": "crypto",
+        "symbol": "ETC",
+        "name": "Ethereum Classic",
+        "sign": null
+    },
+    {
+        "id": "86f33c38-5793-4a85-a6ba-6e45fefa0745",
+        "type": "crypto",
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "sign": null
+    },
+    {
+        "id": "f4838da0-55f3-4ca4-b6da-487406a0208a",
+        "type": "crypto",
+        "symbol": "AST",
+        "name": "AirSwap",
+        "sign": null
+    },
+    {
+        "id": "e0bf8c7f-d570-41c4-97c7-a2228505580d",
+        "type": "crypto",
+        "symbol": "DASH",
+        "name": "Dash",
+        "sign": null
+    },
+    {
+        "id": "52ba53f2-2d1f-4903-83d5-b4b518210908",
+        "type": "crypto",
+        "symbol": "BTG",
+        "name": "Bitcoin Gold",
+        "sign": null
+    },
+    {
+        "id": "09bd13ce-79c5-4fd4-ae5f-3f97ce4ee1ff",
+        "type": "crypto",
+        "symbol": "REQ",
+        "name": "Request",
+        "sign": null
+    },
+    {
+        "id": "49f6e55d-259c-42d0-90d9-29671ecaffdf",
+        "type": "crypto",
+        "symbol": "TRX",
+        "name": "TRON",
+        "sign": null
+    },
+    {
+        "id": "86e40ea3-f42a-4480-85f8-c51cbf4baf33",
+        "type": "crypto",
+        "symbol": "POWR",
+        "name": "Powerledger",
+        "sign": null
+    },
+    {
+        "id": "64bbed77-0324-40bf-91a0-5cb8d4e34e50",
+        "type": "crypto",
+        "symbol": "ARK",
+        "name": "Ark",
+        "sign": null
+    },
+    {
+        "id": "a14f3d8d-905c-44a0-9958-996137dc6cac",
+        "type": "crypto",
+        "symbol": "XRP",
+        "name": "XRP",
+        "sign": null
+    },
+    {
+        "id": "2e53cecc-3fd3-41fe-89a4-2f0e1f3c7597",
+        "type": "crypto",
+        "symbol": "ENJ",
+        "name": "Enjin Coin",
+        "sign": null
+    },
+    {
+        "id": "2ac43b71-c3b6-41b9-9f26-4ef60aa31b6b",
+        "type": "crypto",
+        "symbol": "STORJ",
+        "name": "Storj",
+        "sign": null
+    },
+    {
+        "id": "f7fbfe71-114f-42e2-8b63-0c06ee32b14d",
+        "type": "crypto",
+        "symbol": "VEN",
+        "name": "ImpulseVen",
+        "sign": null
+    },
+    {
+        "id": "c072be62-2841-4858-8775-368dce9b31d0",
+        "type": "crypto",
+        "symbol": "KMD",
+        "name": "Komodo",
+        "sign": null
+    },
+    {
+        "id": "4cf18788-eb14-49f6-80a5-cd93cadd80b3",
+        "type": "crypto",
+        "symbol": "NULS",
+        "name": "NULS",
+        "sign": null
+    },
+    {
+        "id": "ed501c15-5d0f-476c-b67a-c5732a88d60a",
+        "type": "crypto",
+        "symbol": "RCN",
+        "name": "RCN Finance",
+        "sign": null
+    },
+    {
+        "id": "92bad668-c389-4512-a187-4b2b5a33f938",
+        "type": "crypto",
+        "symbol": "RDN",
+        "name": "Raiden Network Token",
+        "sign": null
+    },
+    {
+        "id": "3a45fc5a-abe8-4fdd-ba32-f962bc454ac6",
+        "type": "crypto",
+        "symbol": "XMR",
+        "name": "Monero",
+        "sign": null
+    },
+    {
+        "id": "c3a07125-9bf0-4f8f-b34c-ce9f37c845c3",
+        "type": "crypto",
+        "symbol": "DLT",
+        "name": "Agrello",
+        "sign": null
+    },
+    {
+        "id": "a84bc244-fd26-465f-8267-68d780e45065",
+        "type": "crypto",
+        "symbol": "AMB",
+        "name": "Ascendia (ex AirDAO)",
+        "sign": null
+    },
+    {
+        "id": "f7f49581-3768-4d1a-b416-3a1fa74586e8",
+        "type": "crypto",
+        "symbol": "BAT",
+        "name": "Basic Attention Token",
+        "sign": null
+    },
+    {
+        "id": "97841760-2777-4b54-b466-f0fa4fcf59fc",
+        "type": "crypto",
+        "symbol": "CDT",
+        "name": "CheckDot",
+        "sign": null
+    },
+    {
+        "id": "cdf5ac9e-af4a-4ee9-9618-1af8da1a1c88",
+        "type": "crypto",
+        "symbol": "BTS",
+        "name": "BitShares",
+        "sign": null
+    },
+    {
+        "id": "44f528df-7f1f-45b7-9532-267e4bfe647e",
+        "type": "crypto",
+        "symbol": "LSK",
+        "name": "Lisk",
+        "sign": null
+    },
+    {
+        "id": "176e733c-ca42-4076-a4ee-8e9a7a7ef9a5",
+        "type": "crypto",
+        "symbol": "TNT",
+        "name": "Titan Token",
+        "sign": null
+    },
+    {
+        "id": "3e0d5fa3-d8c5-4c98-982e-dbb67192d1d3",
+        "type": "crypto",
+        "symbol": "FUEL",
+        "name": "Fuel Network",
+        "sign": null
+    },
+    {
+        "id": "3b28ec53-66e6-400a-b1be-3658e7409ecd",
+        "type": "crypto",
+        "symbol": "MANA",
+        "name": "Decentraland",
+        "sign": null
+    },
+    {
+        "id": "5d94f569-d894-46a4-87c1-740141ebbdee",
+        "type": "crypto",
+        "symbol": "BCD",
+        "name": "Bitcoin Diamond",
+        "sign": null
+    },
+    {
+        "id": "bc855350-2abd-440c-ab1a-0a6fc25e501e",
+        "type": "crypto",
+        "symbol": "ADX",
+        "name": "AdEx",
+        "sign": null
+    },
+    {
+        "id": "5b13ebef-c90c-4790-b245-4b87a8a5afc0",
+        "type": "crypto",
+        "symbol": "ADA",
+        "name": "Cardano",
+        "sign": null
+    },
+    {
+        "id": "cf38a428-9ba7-4407-970f-8bc70d37279d",
+        "type": "crypto",
+        "symbol": "PPT",
+        "name": "Populous",
+        "sign": null
+    },
+    {
+        "id": "34fc0a24-ddb7-4926-baad-34b66ef4a399",
+        "type": "crypto",
+        "symbol": "CMT",
+        "name": "Comet",
+        "sign": null
+    },
+    {
+        "id": "d7546c8d-244a-435a-a6d8-538836ed7c9f",
+        "type": "crypto",
+        "symbol": "XLM",
+        "name": "Stellar",
+        "sign": null
+    },
+    {
+        "id": "39a3bff7-67b2-444d-a28b-febe637611bf",
+        "type": "crypto",
+        "symbol": "CND",
+        "name": "Cindicator",
+        "sign": null
+    },
+    {
+        "id": "0444aee3-9996-4934-85e7-0c544a9c4e6d",
+        "type": "crypto",
+        "symbol": "LEND",
+        "name": "Lendle",
+        "sign": null
+    },
+    {
+        "id": "b350c7fc-733d-4e62-851b-2f871db8649a",
+        "type": "crypto",
+        "symbol": "WAVES",
+        "name": "Waves",
+        "sign": null
+    },
+    {
+        "id": "b97a32ac-8b14-4adc-9916-26ddd88a48e4",
+        "type": "crypto",
+        "symbol": "ICX",
+        "name": "ICON",
+        "sign": null
+    },
+    {
+        "id": "5d17477f-54eb-479a-af8e-f669943e015a",
+        "type": "crypto",
+        "symbol": "ELF",
+        "name": "aelf",
+        "sign": null
+    },
+    {
+        "id": "0f24419e-75c7-473e-bc58-2c307930cb74",
+        "type": "crypto",
+        "symbol": "AION",
+        "name": "Aion",
+        "sign": null
+    },
+    {
+        "id": "bce7c281-dbf9-468e-b17b-8d6e71fe2ac4",
+        "type": "crypto",
+        "symbol": "WINGS",
+        "name": "Wings",
+        "sign": null
+    },
+    {
+        "id": "d014e356-68be-4b7e-9694-8978a72877f1",
+        "type": "crypto",
+        "symbol": "NAV",
+        "name": "Navio",
+        "sign": null
+    },
+    {
+        "id": "4d98059d-8032-4193-b9b5-f5ae4ba41e60",
+        "type": "crypto",
+        "symbol": "LUN",
+        "name": "Lunyr",
+        "sign": null
+    },
+    {
+        "id": "6db9eee5-bc35-4ae3-ba42-5f24c33bc3c7",
+        "type": "crypto",
+        "symbol": "VIBE",
+        "name": "VibrantX",
+        "sign": null
+    },
+    {
+        "id": "facd875c-084f-4017-8bc3-0d45905ddd5f",
+        "type": "crypto",
+        "symbol": "RLC",
+        "name": "iExec RLC",
+        "sign": null
+    },
+    {
+        "id": "bb0a5031-06a7-4fef-8a36-0da1f6d6ca73",
+        "type": "crypto",
+        "symbol": "INS",
+        "name": "Inscribe",
+        "sign": null
+    },
+    {
+        "id": "b7bc656f-d653-4e18-940d-b970b1fa322d",
+        "type": "crypto",
+        "symbol": "PIVX",
+        "name": "PIVX",
+        "sign": null
+    },
+    {
+        "id": "0b84322b-aac8-4044-9b36-b74b02d53ac5",
+        "type": "crypto",
+        "symbol": "IOST",
+        "name": "IOST",
+        "sign": null
+    },
+    {
+        "id": "f730b5ce-f7b5-4287-8e22-b784a1ab466b",
+        "type": "crypto",
+        "symbol": "CHAT",
+        "name": "OpenChat",
+        "sign": null
+    },
+    {
+        "id": "2adb6064-004d-4077-b3d0-cb3fb7a2106a",
+        "type": "crypto",
+        "symbol": "STEEM",
+        "name": "Steem",
+        "sign": null
+    },
+    {
+        "id": "4faa1b7f-15c2-43a8-9bf0-14dc60940e0b",
+        "type": "crypto",
+        "symbol": "VIA",
+        "name": "Viacoin",
+        "sign": null
+    },
+    {
+        "id": "85839780-ca53-434f-b135-287bb0941622",
+        "type": "crypto",
+        "symbol": "BLZ",
+        "name": "Bluzelle",
+        "sign": null
+    },
+    {
+        "id": "52b5dedd-332a-4010-ac00-03d4ed951cce",
+        "type": "crypto",
+        "symbol": "AE",
+        "name": "\u00c6ternity",
+        "sign": null
+    },
+    {
+        "id": "43c648fb-3bc8-4c16-a503-bbebfe54e0fc",
+        "type": "crypto",
+        "symbol": "NCASH",
+        "name": "Nutcash",
+        "sign": null
+    },
+    {
+        "id": "372f1a6a-095e-46dd-a123-0e027544e130",
+        "type": "crypto",
+        "symbol": "POA",
+        "name": "POA Network",
+        "sign": null
+    },
+    {
+        "id": "738d5302-f54d-41e2-8d12-b11b04275ef7",
+        "type": "crypto",
+        "symbol": "ZIL",
+        "name": "Zilliqa",
+        "sign": null
+    },
+    {
+        "id": "7fe8f2b4-9ae6-4b9a-baee-f3e473d358b1",
+        "type": "crypto",
+        "symbol": "ONT",
+        "name": "Ontology",
+        "sign": null
+    },
+    {
+        "id": "cdd639e7-5437-4f3b-8a71-b71715faf8de",
+        "type": "crypto",
+        "symbol": "STORM",
+        "name": "Storm Trade",
+        "sign": null
+    },
+    {
+        "id": "68650499-024d-4b51-bbd4-61f68bf74cc7",
+        "type": "crypto",
+        "symbol": "XEM",
+        "name": "NEM",
+        "sign": null
+    },
+    {
+        "id": "05d6f2ab-1ba1-4891-89c9-26da9831052e",
+        "type": "crypto",
+        "symbol": "WAN",
+        "name": "Wanchain",
+        "sign": null
+    },
+    {
+        "id": "f395df5e-8742-46d1-adab-f8feb707d2ec",
+        "type": "crypto",
+        "symbol": "SYS",
+        "name": "Syscoin",
+        "sign": null
+    },
+    {
+        "id": "d46c9b66-6fd0-4b2d-a6d7-1befbe35d011",
+        "type": "crypto",
+        "symbol": "GRS",
+        "name": "Groestlcoin",
+        "sign": null
+    },
+    {
+        "id": "27c4ed6c-d45e-46c9-9535-73428d5cdb39",
+        "type": "crypto",
+        "symbol": "CLOAK",
+        "name": "CloakCoin",
+        "sign": null
+    },
+    {
+        "id": "661c1014-fd08-4552-ae19-02bc2b83c8ee",
+        "type": "crypto",
+        "symbol": "GNT",
+        "name": "GreenTrust",
+        "sign": null
+    },
+    {
+        "id": "e5b2fd45-197a-479b-a17d-6a3bb86247d4",
+        "type": "crypto",
+        "symbol": "LOOM",
+        "name": "Loom Network",
+        "sign": null
+    },
+    {
+        "id": "a1f817de-9d2b-45ce-8932-2c7e7428f612",
+        "type": "crypto",
+        "symbol": "BCN",
+        "name": "Bytecoin",
+        "sign": null
+    },
+    {
+        "id": "4cd3de41-027f-49fc-a589-4fa192ae402c",
+        "type": "crypto",
+        "symbol": "REP",
+        "name": "Augur",
+        "sign": null
+    },
+    {
+        "id": "88936127-661a-45e6-90f3-a158551df5e5",
+        "type": "crypto",
+        "symbol": "TUSD",
+        "name": "TrueUSD",
+        "sign": null
+    },
+    {
+        "id": "b15504b9-26ef-4fcd-a975-b30b1d34d7d5",
+        "type": "crypto",
+        "symbol": "ZEN",
+        "name": "Horizen",
+        "sign": null
+    },
+    {
+        "id": "31d24faa-1826-4a97-80ee-fcd4223c828b",
+        "type": "crypto",
+        "symbol": "CVC",
+        "name": "Civic",
+        "sign": null
+    },
+    {
+        "id": "21a38a6d-0423-4378-ab87-4b1ea528b0f9",
+        "type": "crypto",
+        "symbol": "THETA",
+        "name": "Theta Network",
+        "sign": null
+    },
+    {
+        "id": "7b427465-098d-46a0-8b0c-e80a0fdb6280",
+        "type": "crypto",
+        "symbol": "IOTX",
+        "name": "IoTeX",
+        "sign": null
+    },
+    {
+        "id": "ac5c1c66-c3fd-416b-b077-f9b5432dce96",
+        "type": "crypto",
+        "symbol": "QKC",
+        "name": "QuarkChain",
+        "sign": null
+    },
+    {
+        "id": "b584e6a4-2501-4d23-9d60-16f6c1bf0b6d",
+        "type": "crypto",
+        "symbol": "AGI",
+        "name": "Delysium",
+        "sign": null
+    },
+    {
+        "id": "37662d10-1700-47b1-bff3-da73f832d92c",
+        "type": "crypto",
+        "symbol": "DATA",
+        "name": "Streamr",
+        "sign": null
+    },
+    {
+        "id": "1487b4e4-f575-46bf-95ec-3bd500405a4f",
+        "type": "crypto",
+        "symbol": "SC",
+        "name": "Siacoin",
+        "sign": null
+    },
+    {
+        "id": "81606f39-eee2-4ab4-ae63-8df96b93d670",
+        "type": "crypto",
+        "symbol": "NPXS",
+        "name": "Pundi X (Old)",
+        "sign": null
+    },
+    {
+        "id": "be82bb71-c58e-4e8b-84b8-06082bbb1b32",
+        "type": "crypto",
+        "symbol": "KEY",
+        "name": "SelfKey",
+        "sign": null
+    },
+    {
+        "id": "bdcf7f79-e898-4b0e-ab09-614fcacc98b3",
+        "type": "crypto",
+        "symbol": "NAS",
+        "name": "Nebulas",
+        "sign": null
+    },
+    {
+        "id": "2b7d32f3-550f-4014-9f68-82a3a76cd0eb",
+        "type": "crypto",
+        "symbol": "MFT",
+        "name": "Mainframe",
+        "sign": null
+    },
+    {
+        "id": "7be62a18-733b-4e02-a31e-3dce70568ab1",
+        "type": "crypto",
+        "symbol": "DENT",
+        "name": "Dent",
+        "sign": null
+    },
+    {
+        "id": "96a36502-1614-40b4-94ef-975378e86a2e",
+        "type": "crypto",
+        "symbol": "ARDR",
+        "name": "Ardor",
+        "sign": null
+    },
+    {
+        "id": "3221ba30-2ca1-42e5-9d9a-60977ce33f1e",
+        "type": "crypto",
+        "symbol": "HOT",
+        "name": "Hydro Protocol",
+        "sign": null
+    },
+    {
+        "id": "d1f47299-e0d7-4a57-b295-71ceb3d49534",
+        "type": "crypto",
+        "symbol": "VET",
+        "name": "VeChain",
+        "sign": null
+    },
+    {
+        "id": "0eab0b50-a02d-4018-8444-85e8b06dfdf3",
+        "type": "crypto",
+        "symbol": "POLY",
+        "name": "Polymath",
+        "sign": null
+    },
+    {
+        "id": "00f87bfa-4d34-4307-9067-8a0d66bcfae3",
+        "type": "crypto",
+        "symbol": "PHX",
+        "name": "Phoenix Blockchain",
+        "sign": null
+    },
+    {
+        "id": "7d3aae38-2ad5-4d01-837c-9b94ec04909e",
+        "type": "crypto",
+        "symbol": "GO",
+        "name": "GoChain",
+        "sign": null
+    },
+    {
+        "id": "1254e7e9-6bfa-462e-ab9d-7cc063b2084f",
+        "type": "crypto",
+        "symbol": "RVN",
+        "name": "Ravencoin",
+        "sign": null
+    },
+    {
+        "id": "3d74fbc3-8760-4159-91db-1567c819a23e",
+        "type": "crypto",
+        "symbol": "DCR",
+        "name": "Decred",
+        "sign": null
+    },
+    {
+        "id": "47bde0aa-c92a-4261-93a7-70e9a7c26076",
+        "type": "crypto",
+        "symbol": "USDC",
+        "name": "USDC",
+        "sign": null
+    },
+    {
+        "id": "9df6056b-acd6-4853-ba75-39259169f02a",
+        "type": "crypto",
+        "symbol": "MITH",
+        "name": "Mithril",
+        "sign": null
+    },
+    {
+        "id": "0d222d55-231a-44ed-81c9-edfb41a0615e",
+        "type": "crypto",
+        "symbol": "REN",
+        "name": "Ren",
+        "sign": null
+    },
+    {
+        "id": "acede2b6-ca8a-4edb-9e1b-629d99d799c0",
+        "type": "crypto",
+        "symbol": "BTT",
+        "name": "BitTorrent [New]",
+        "sign": null
+    },
+    {
+        "id": "e186cc55-7fdf-4ce3-b28e-d87a5e646edb",
+        "type": "crypto",
+        "symbol": "USDS",
+        "name": "USDS",
+        "sign": null
+    },
+    {
+        "id": "f72dd4fb-1a8b-4cce-822b-1cdf0a813801",
+        "type": "crypto",
+        "symbol": "ONG",
+        "name": "Ontology Gas",
+        "sign": null
+    },
+    {
+        "id": "ad656cca-4133-4ca9-a137-23cb8dcc3505",
+        "type": "crypto",
+        "symbol": "FET",
+        "name": "Artificial Superintelligence Alliance",
+        "sign": null
+    },
+    {
+        "id": "76cf9f36-8828-42bc-aa1c-5a758525d9e7",
+        "type": "crypto",
+        "symbol": "CELR",
+        "name": "Celer Network",
+        "sign": null
+    },
+    {
+        "id": "f946deaa-9227-4786-b98a-e10c4899bc50",
+        "type": "crypto",
+        "symbol": "ATOM",
+        "name": "Cosmos",
+        "sign": null
+    },
+    {
+        "id": "e7421858-0b6b-4418-a0df-624a6b881a3e",
+        "type": "crypto",
+        "symbol": "PHB",
+        "name": "Phoenix",
+        "sign": null
+    },
+    {
+        "id": "de4fd9d6-d3c6-4991-8312-eb0a3767dc5e",
+        "type": "crypto",
+        "symbol": "TFUEL",
+        "name": "Theta Fuel",
+        "sign": null
+    },
+    {
+        "id": "b47e0f31-6611-4772-95a6-035ddf0f8702",
+        "type": "crypto",
+        "symbol": "ONE",
+        "name": "BigONE Token",
+        "sign": null
+    },
+    {
+        "id": "8a6946fc-62ff-4e3e-ab12-1bbea7c8c20d",
+        "type": "crypto",
+        "symbol": "BTCB",
+        "name": "Bitcoin BEP2",
+        "sign": null
+    },
+    {
+        "id": "0a63ab9f-671d-43ec-b543-cf2b7769107c",
+        "type": "crypto",
+        "symbol": "ALGO",
+        "name": "Algorand",
+        "sign": null
+    },
+    {
+        "id": "65925961-b955-4076-b62f-79cd90e0d1c7",
+        "type": "crypto",
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "sign": null
+    },
+    {
+        "id": "5ef6b720-2e54-4590-be47-30c1e9b5ebe6",
+        "type": "crypto",
+        "symbol": "DUSK",
+        "name": "Dusk",
+        "sign": null
+    },
+    {
+        "id": "02a2aa6f-dc33-4d60-9deb-ef0c0a6deaf9",
+        "type": "crypto",
+        "symbol": "ANKR",
+        "name": "Ankr",
+        "sign": null
+    },
+    {
+        "id": "6e7bc5e0-8ec2-45ad-9001-a4df2e406d01",
+        "type": "crypto",
+        "symbol": "WIN",
+        "name": "WINkLink",
+        "sign": null
+    },
+    {
+        "id": "cb1e6466-e25e-4ef3-badd-e1873e5f0a8e",
+        "type": "crypto",
+        "symbol": "COS",
+        "name": "Contentos",
+        "sign": null
+    },
+    {
+        "id": "88a1851b-cadf-41bb-b1d4-dd65b553dc3e",
+        "type": "crypto",
+        "symbol": "PERL",
+        "name": "PERL.eco",
+        "sign": null
+    },
+    {
+        "id": "2ea76b5f-7286-40a3-b790-c9c256b9e6dd",
+        "type": "crypto",
+        "symbol": "CHZ",
+        "name": "Chiliz",
+        "sign": null
+    },
+    {
+        "id": "8ad641ef-77a7-4fe5-a869-2e87d853f719",
+        "type": "crypto",
+        "symbol": "BAND",
+        "name": "Band",
+        "sign": null
+    },
+    {
+        "id": "9e12db4c-5e2b-481a-8082-7fa84a05b09a",
+        "type": "crypto",
+        "symbol": "BUSD",
+        "name": "BUSD",
+        "sign": null
+    },
+    {
+        "id": "a3fed20b-b235-428b-81fe-6a9c0728c304",
+        "type": "crypto",
+        "symbol": "BEAM",
+        "name": "Beam",
+        "sign": null
+    },
+    {
+        "id": "93aca872-abf8-4ea2-9533-1a59d72b2fe8",
+        "type": "crypto",
+        "symbol": "XTZ",
+        "name": "Tezos",
+        "sign": null
+    },
+    {
+        "id": "672ffb37-10a8-4b83-aefc-613044433192",
+        "type": "crypto",
+        "symbol": "HBAR",
+        "name": "Hedera",
+        "sign": null
+    },
+    {
+        "id": "b88229f9-d11a-4c0c-8e8c-426c988ba2af",
+        "type": "crypto",
+        "symbol": "NKN",
+        "name": "NKN",
+        "sign": null
+    },
+    {
+        "id": "853a2199-d4e1-4d9c-852e-1a4c9887e2c0",
+        "type": "crypto",
+        "symbol": "STX",
+        "name": "Stacks",
+        "sign": null
+    },
+    {
+        "id": "c0a7f0b3-7075-4ac8-bb47-cf8cb83c811d",
+        "type": "crypto",
+        "symbol": "KAVA",
+        "name": "Kava",
+        "sign": null
+    },
+    {
+        "id": "dbc649dc-97a7-4e01-8653-ef6c1631df91",
+        "type": "fiat",
+        "symbol": "NGN",
+        "name": "Nigerian Naira",
+        "sign": "\u20a6"
+    },
+    {
+        "id": "07e1b9f0-32e0-4b87-a977-ca65b890607b",
+        "type": "crypto",
+        "symbol": "ARPA",
+        "name": "ARPA",
+        "sign": null
+    },
+    {
+        "id": "42d00cce-8743-48b5-8780-5661fff856bf",
+        "type": "crypto",
+        "symbol": "CTXC",
+        "name": "Cortex",
+        "sign": null
+    },
+    {
+        "id": "e1c0190a-dc1c-4cad-9335-4c42787f3fa2",
+        "type": "crypto",
+        "symbol": "BCH",
+        "name": "Bitcoin Cash",
+        "sign": null
+    },
+    {
+        "id": "ff9a6f7e-476e-48c4-8404-d77020687149",
+        "type": "fiat",
+        "symbol": "RUB",
+        "name": "Russian Ruble",
+        "sign": "\u20bd"
+    },
+    {
+        "id": "fe73bfa5-51d1-420d-9856-fc99701a87a1",
+        "type": "crypto",
+        "symbol": "TROY",
+        "name": "TROY",
+        "sign": null
+    },
+    {
+        "id": "dbd7c82f-6efc-4daa-9c5d-3b3f51b62c28",
+        "type": "crypto",
+        "symbol": "VITE",
+        "name": "VITE",
+        "sign": null
+    },
+    {
+        "id": "175f578d-bd66-4b13-88fe-d061570b41c0",
+        "type": "crypto",
+        "symbol": "FTT",
+        "name": "FTX Token",
+        "sign": null
+    },
+    {
+        "id": "2976209e-9428-42c5-ad43-5b95c51b362c",
+        "type": "fiat",
+        "symbol": "TRY",
+        "name": "Turkish Lira",
+        "sign": "\u20ba"
+    },
+    {
+        "id": "e5708689-0d8c-4b08-a81b-c8aa38678b29",
+        "type": "fiat",
+        "symbol": "EUR",
+        "name": "Euro",
+        "sign": "\u20ac"
+    },
+    {
+        "id": "5ccb213b-4290-43e3-8c6f-6b2ce11283c6",
+        "type": "crypto",
+        "symbol": "OGN",
+        "name": "Origin Protocol",
+        "sign": null
+    },
+    {
+        "id": "c85435df-b252-4c75-82cf-e80b467eeff0",
+        "type": "crypto",
+        "symbol": "BULL",
+        "name": "BULL FINANCE",
+        "sign": null
+    },
+    {
+        "id": "71ea6cae-8ddd-4739-a67e-8072a2d77514",
+        "type": "crypto",
+        "symbol": "BEAR",
+        "name": "BeerBear",
+        "sign": null
+    },
+    {
+        "id": "126b79d1-ed23-44ad-956b-5b21f6ab4085",
+        "type": "crypto",
+        "symbol": "TCT",
+        "name": "TokenClub",
+        "sign": null
+    },
+    {
+        "id": "15bedda1-0dcb-4dc5-89df-a39c5bb0e68c",
+        "type": "crypto",
+        "symbol": "WRX",
+        "name": "WazirX",
+        "sign": null
+    },
+    {
+        "id": "acfb6a83-95a2-4f20-9669-482c5d6a1709",
+        "type": "crypto",
+        "symbol": "MBL",
+        "name": "MovieBloc",
+        "sign": null
+    },
+    {
+        "id": "3c241563-3d65-4b41-b78e-f3124dbed419",
+        "type": "crypto",
+        "symbol": "COTI",
+        "name": "COTI",
+        "sign": null
+    },
+    {
+        "id": "7c57e5dd-be94-4d18-abf2-7c8fc193e401",
+        "type": "fiat",
+        "symbol": "ZAR",
+        "name": "South African Rand",
+        "sign": "R"
+    },
+    {
+        "id": "35e5fcb5-044e-4dff-bd0a-aae3c893decc",
+        "type": "crypto",
+        "symbol": "SOL",
+        "name": "Solana",
+        "sign": null
+    },
+    {
+        "id": "c745b377-1d72-4079-94e9-d6787b2bea65",
+        "type": "crypto",
+        "symbol": "IDRT",
+        "name": "Rupiah Token",
+        "sign": null
+    },
+    {
+        "id": "22eab952-531f-42c3-b57a-f5079d05d0c3",
+        "type": "crypto",
+        "symbol": "CTSI",
+        "name": "Cartesi",
+        "sign": null
+    },
+    {
+        "id": "7e18ba77-12c5-469c-aa5c-ce3df9480009",
+        "type": "crypto",
+        "symbol": "HIVE",
+        "name": "Hive",
+        "sign": null
+    },
+    {
+        "id": "1e842078-be7e-44d3-bd63-bb63a0c497f0",
+        "type": "crypto",
+        "symbol": "CHR",
+        "name": "Chromia",
+        "sign": null
+    },
+    {
+        "id": "e5954a6b-f6f8-412c-811d-266f9e5b767d",
+        "type": "crypto",
+        "symbol": "MDT",
+        "name": "Measurable Data Token",
+        "sign": null
+    },
+    {
+        "id": "37d4b996-3d91-4243-8853-3579fcb8328a",
+        "type": "crypto",
+        "symbol": "STMX",
+        "name": "StormX",
+        "sign": null
+    },
+    {
+        "id": "b69a37a2-39b3-4e6d-97b8-a4792f60b4c3",
+        "type": "crypto",
+        "symbol": "IQ",
+        "name": "IQ",
+        "sign": null
+    },
+    {
+        "id": "87477306-9e5d-4caa-b0f4-8dcec4e22b03",
+        "type": "crypto",
+        "symbol": "PNT",
+        "name": "pNetwork",
+        "sign": null
+    },
+    {
+        "id": "c97a89d7-6a9f-43c3-9ba9-1a0120cc1934",
+        "type": "fiat",
+        "symbol": "GBP",
+        "name": "Pound Sterling",
+        "sign": "\u00a3"
+    },
+    {
+        "id": "be024484-6125-4557-90cd-5fd04486716a",
+        "type": "crypto",
+        "symbol": "DGB",
+        "name": "DigiByte",
+        "sign": null
+    },
+    {
+        "id": "072d5eb6-752e-4d03-b874-63b86a047c3f",
+        "type": "fiat",
+        "symbol": "UAH",
+        "name": "Ukrainian Hryvnia",
+        "sign": "\u20b4"
+    },
+    {
+        "id": "01dae3cc-594b-4f0c-9579-6a23fb57b115",
+        "type": "crypto",
+        "symbol": "COMP",
+        "name": "Compound",
+        "sign": null
+    },
+    {
+        "id": "3430807b-42d3-4b74-94a8-0f578bace12e",
+        "type": "crypto",
+        "symbol": "SXP",
+        "name": "Solar",
+        "sign": null
+    },
+    {
+        "id": "9d00fe92-1e04-4a2a-81ee-c57b1590ef96",
+        "type": "crypto",
+        "symbol": "SNX",
+        "name": "Synthetix",
+        "sign": null
+    },
+    {
+        "id": "7f8942a9-2555-4a5d-b62c-ba4a8353bed4",
+        "type": "crypto",
+        "symbol": "VTHO",
+        "name": "VeThor Token",
+        "sign": null
+    },
+    {
+        "id": "8a4e9fc8-e9fe-4671-934c-a3d559322f98",
+        "type": "crypto",
+        "symbol": "IRIS",
+        "name": "IRISnet",
+        "sign": null
+    },
+    {
+        "id": "f0a42eeb-690d-43e8-86d2-fc5cd5193042",
+        "type": "crypto",
+        "symbol": "MKR",
+        "name": "Maker",
+        "sign": null
+    },
+    {
+        "id": "d742a17c-fbbb-4818-bc9a-e96409bcb154",
+        "type": "crypto",
+        "symbol": "DAI",
+        "name": "Dai",
+        "sign": null
+    },
+    {
+        "id": "33ae373f-6e24-4713-863b-362c53e7e3fb",
+        "type": "crypto",
+        "symbol": "RUNE",
+        "name": "THORChain",
+        "sign": null
+    },
+    {
+        "id": "8038f178-184e-491f-86b2-0e70d62b7fc1",
+        "type": "fiat",
+        "symbol": "AUD",
+        "name": "Australian Dollar",
+        "sign": "$"
+    },
+    {
+        "id": "9727b139-4e76-45d6-8e1b-3f7916bdb187",
+        "type": "crypto",
+        "symbol": "FIO",
+        "name": "FIO Protocol",
+        "sign": null
+    },
+    {
+        "id": "38d94c45-fe53-4bbd-abf6-00265b9037a6",
+        "type": "crypto",
+        "symbol": "AVA",
+        "name": "AVA (Travala)",
+        "sign": null
+    },
+    {
+        "id": "c74cfd99-cdbf-4204-a21f-fc31d069f280",
+        "type": "crypto",
+        "symbol": "BAL",
+        "name": "Balancer",
+        "sign": null
+    },
+    {
+        "id": "560c9fc8-4892-4dad-94ea-38e4801778ff",
+        "type": "crypto",
+        "symbol": "YFI",
+        "name": "yearn.finance",
+        "sign": null
+    },
+    {
+        "id": "d19df3a5-4639-4580-b024-91e0d9e4365e",
+        "type": "crypto",
+        "symbol": "JST",
+        "name": "JUST",
+        "sign": null
+    },
+    {
+        "id": "904c0775-cead-4504-8805-15137b9e33bb",
+        "type": "crypto",
+        "symbol": "SRM",
+        "name": "Serum",
+        "sign": null
+    },
+    {
+        "id": "9eaf3077-ed22-4a89-9a53-915f793ba5d4",
+        "type": "crypto",
+        "symbol": "ANT",
+        "name": "Aragon",
+        "sign": null
+    },
+    {
+        "id": "5a967d58-168e-42f5-99c4-52ce97a9b4fa",
+        "type": "crypto",
+        "symbol": "CRV",
+        "name": "Curve DAO Token",
+        "sign": null
+    },
+    {
+        "id": "7a35b10b-bfd3-493c-8666-21c1c551a68d",
+        "type": "crypto",
+        "symbol": "SAND",
+        "name": "The Sandbox",
+        "sign": null
+    },
+    {
+        "id": "fab45f31-fd79-4450-bef6-c9b20e4459b9",
+        "type": "crypto",
+        "symbol": "OCEAN",
+        "name": "Ocean Protocol",
+        "sign": null
+    },
+    {
+        "id": "4a5b7e25-2182-445e-b26f-41908b4553be",
+        "type": "crypto",
+        "symbol": "NMR",
+        "name": "Numeraire",
+        "sign": null
+    },
+    {
+        "id": "a184c088-a6c2-45ff-98e7-dd1f76965296",
+        "type": "crypto",
+        "symbol": "DOT",
+        "name": "Polkadot",
+        "sign": null
+    },
+    {
+        "id": "906d0ee0-3c24-4fdb-a30f-c7dbae837db2",
+        "type": "crypto",
+        "symbol": "LUNA",
+        "name": "Terra",
+        "sign": null
+    },
+    {
+        "id": "384f1e44-9d93-41c0-b6ca-2dc29d364fe0",
+        "type": "crypto",
+        "symbol": "IDEX",
+        "name": "IDEX",
+        "sign": null
+    },
+    {
+        "id": "7be4f450-5dd2-4892-a740-6242b84b60a9",
+        "type": "crypto",
+        "symbol": "RSR",
+        "name": "Reserve Rights",
+        "sign": null
+    },
+    {
+        "id": "84699740-be7a-4193-8d98-612ff459dbaa",
+        "type": "crypto",
+        "symbol": "PAXG",
+        "name": "PAX Gold",
+        "sign": null
+    },
+    {
+        "id": "0698ae22-0a20-4841-aed5-a67d01679019",
+        "type": "crypto",
+        "symbol": "WNXM",
+        "name": "Wrapped NXM",
+        "sign": null
+    },
+    {
+        "id": "beca8659-07ff-4eae-9929-e3626c48da1b",
+        "type": "crypto",
+        "symbol": "TRB",
+        "name": "Tellor",
+        "sign": null
+    },
+    {
+        "id": "aa660355-f22b-42be-ab31-eebff2c62650",
+        "type": "crypto",
+        "symbol": "WBTC",
+        "name": "Wrapped Bitcoin",
+        "sign": null
+    },
+    {
+        "id": "021d1b5b-810e-4bd3-b7e2-6b15c183bb67",
+        "type": "crypto",
+        "symbol": "SUSHI",
+        "name": "SushiSwap",
+        "sign": null
+    },
+    {
+        "id": "50cf7bd0-8466-47d2-b338-77a40d0748de",
+        "type": "crypto",
+        "symbol": "YFII",
+        "name": "DFI.Money",
+        "sign": null
+    },
+    {
+        "id": "be545e86-a849-4e09-98ea-0501f35b5b99",
+        "type": "crypto",
+        "symbol": "KSM",
+        "name": "Kusama",
+        "sign": null
+    },
+    {
+        "id": "f3cc2414-66f7-4fd8-bce2-f79c2e770732",
+        "type": "crypto",
+        "symbol": "EGLD",
+        "name": "MultiversX",
+        "sign": null
+    },
+    {
+        "id": "144194c1-3984-43c4-821d-46e7989181d1",
+        "type": "crypto",
+        "symbol": "DIA",
+        "name": "DIA",
+        "sign": null
+    },
+    {
+        "id": "be4d7539-cb05-4349-a55a-6baec44661e2",
+        "type": "crypto",
+        "symbol": "UMA",
+        "name": "UMA",
+        "sign": null
+    },
+    {
+        "id": "b9308599-c5fa-48df-8c1b-715b02846afc",
+        "type": "crypto",
+        "symbol": "BEL",
+        "name": "Bella Protocol",
+        "sign": null
+    },
+    {
+        "id": "2fe21926-cb1e-45d4-9c45-4b50633a4193",
+        "type": "crypto",
+        "symbol": "WING",
+        "name": "Wing Finance",
+        "sign": null
+    },
+    {
+        "id": "cca8c6e6-0bbe-46c1-9f9d-4f7de30cb10a",
+        "type": "crypto",
+        "symbol": "CREAM",
+        "name": "Cream Finance",
+        "sign": null
+    },
+    {
+        "id": "a2e51e0e-e05c-4de2-abf3-9972d490b93b",
+        "type": "crypto",
+        "symbol": "UNI",
+        "name": "Uniswap",
+        "sign": null
+    },
+    {
+        "id": "49668f3c-3e21-45e1-88f4-c54d1355e003",
+        "type": "crypto",
+        "symbol": "NBS",
+        "name": "New BitShares",
+        "sign": null
+    },
+    {
+        "id": "7dad1ac9-56c3-4ffa-a3d4-934949d68da5",
+        "type": "crypto",
+        "symbol": "OXT",
+        "name": "Orchid",
+        "sign": null
+    },
+    {
+        "id": "b58aef35-a919-401c-8b79-1446eed07aed",
+        "type": "crypto",
+        "symbol": "SUN",
+        "name": "Sun [New]",
+        "sign": null
+    },
+    {
+        "id": "d39c1a26-03be-411c-8bee-6d79cee7b98c",
+        "type": "crypto",
+        "symbol": "AVAX",
+        "name": "Avalanche",
+        "sign": null
+    },
+    {
+        "id": "58149163-ddd8-4b0d-b1c2-a48041718088",
+        "type": "crypto",
+        "symbol": "HNT",
+        "name": "Helium",
+        "sign": null
+    },
+    {
+        "id": "befa8f3c-eadc-4cce-8f60-9ddf6e89a552",
+        "type": "crypto",
+        "symbol": "BAKE",
+        "name": "BakeryToken",
+        "sign": null
+    },
+    {
+        "id": "4244d7d0-9e14-4996-937a-bd6cd759ea68",
+        "type": "crypto",
+        "symbol": "BURGER",
+        "name": "BurgerCities",
+        "sign": null
+    },
+    {
+        "id": "d11cbf22-f98a-4408-bf9e-5daf8554d50a",
+        "type": "crypto",
+        "symbol": "FLM",
+        "name": "Flamingo",
+        "sign": null
+    },
+    {
+        "id": "b7266bc9-bcbe-4c08-a7e2-eb452c9f5faa",
+        "type": "crypto",
+        "symbol": "SCRT",
+        "name": "Secret",
+        "sign": null
+    },
+    {
+        "id": "7edfb6a1-ae06-4c51-a407-092c2604bcd5",
+        "type": "crypto",
+        "symbol": "CAKE",
+        "name": "PancakeSwap",
+        "sign": null
+    },
+    {
+        "id": "6d1b79af-6186-447d-989b-e91b01c76705",
+        "type": "crypto",
+        "symbol": "SPARTA",
+        "name": "Spartan Protocol",
+        "sign": null
+    },
+    {
+        "id": "37925954-7d1f-4bf8-95cd-0531ac1234c3",
+        "type": "crypto",
+        "symbol": "ORN",
+        "name": "Orion",
+        "sign": null
+    },
+    {
+        "id": "8782a4d8-f42b-4fbd-8ab7-d80ee1e722a4",
+        "type": "crypto",
+        "symbol": "UTK",
+        "name": "xMoney",
+        "sign": null
+    },
+    {
+        "id": "47204070-571f-4231-b8c7-1f39611b642c",
+        "type": "crypto",
+        "symbol": "XVS",
+        "name": "Venus",
+        "sign": null
+    },
+    {
+        "id": "5a3f1840-a45f-434b-a7eb-494a13fdb22a",
+        "type": "crypto",
+        "symbol": "ALPHA",
+        "name": "Stella",
+        "sign": null
+    },
+    {
+        "id": "6219d1c0-6afd-4e04-b1e4-11792cacb420",
+        "type": "crypto",
+        "symbol": "VIDT",
+        "name": "VIDT DAO",
+        "sign": null
+    },
+    {
+        "id": "2d9a4ca9-aac2-42ac-8c17-082e0f94b02b",
+        "type": "crypto",
+        "symbol": "AAVE",
+        "name": "Aave",
+        "sign": null
+    },
+    {
+        "id": "40a11479-0846-4cb2-a21e-b993e72c8246",
+        "type": "fiat",
+        "symbol": "BRL",
+        "name": "Brazilian Real",
+        "sign": "R$"
+    },
+    {
+        "id": "0291ab82-a3d3-4f50-9cd4-fe602822c2ec",
+        "type": "crypto",
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "sign": null
+    },
+    {
+        "id": "32175f18-f859-4338-a831-0077f53c60c6",
+        "type": "crypto",
+        "symbol": "FIL",
+        "name": "Filecoin",
+        "sign": null
+    },
+    {
+        "id": "3f65af2b-6b5c-4af4-ad7f-ee7b4bdae657",
+        "type": "crypto",
+        "symbol": "INJ",
+        "name": "Injective",
+        "sign": null
+    },
+    {
+        "id": "dfa1e206-3fdd-471e-9b48-dddcc156f5f4",
+        "type": "crypto",
+        "symbol": "AERGO",
+        "name": "Aergo",
+        "sign": null
+    },
+    {
+        "id": "eae84248-c96d-4765-b934-5ed6870204b5",
+        "type": "crypto",
+        "symbol": "AUDIO",
+        "name": "Audius",
+        "sign": null
+    },
+    {
+        "id": "299e67c2-de31-4fec-9d7f-f1a0aa562dfc",
+        "type": "crypto",
+        "symbol": "CTK",
+        "name": "Shentu",
+        "sign": null
+    },
+    {
+        "id": "4b489a1b-6a1e-479f-b1b0-3943a0ec90c2",
+        "type": "crypto",
+        "symbol": "BOT",
+        "name": "Hyperbot",
+        "sign": null
+    },
+    {
+        "id": "f55542ce-0428-45d2-a77b-938f55da30ee",
+        "type": "crypto",
+        "symbol": "KP3R",
+        "name": "Keep3rV1",
+        "sign": null
+    },
+    {
+        "id": "bf0a5323-efda-4f2e-84a1-df3667f39d58",
+        "type": "crypto",
+        "symbol": "AXS",
+        "name": "Axie Infinity",
+        "sign": null
+    },
+    {
+        "id": "86b19a17-9ef6-474e-bffb-e0694e03fd62",
+        "type": "crypto",
+        "symbol": "HARD",
+        "name": "Kava Lend",
+        "sign": null
+    },
+    {
+        "id": "18e5daee-367f-45b4-a536-25f6ec700847",
+        "type": "crypto",
+        "symbol": "RENBTC",
+        "name": "renBTC",
+        "sign": null
+    },
+    {
+        "id": "67e700f0-f6c6-4a8f-adad-25f84baad876",
+        "type": "crypto",
+        "symbol": "SLP",
+        "name": "Smooth Love Potion",
+        "sign": null
+    },
+    {
+        "id": "2dfe4437-2f6a-47b8-b40f-422c3f00c340",
+        "type": "crypto",
+        "symbol": "CVP",
+        "name": "PowerPool",
+        "sign": null
+    },
+    {
+        "id": "f75ca298-9911-492a-a654-f4e73dac9652",
+        "type": "crypto",
+        "symbol": "STRAX",
+        "name": "Stratis [Old]",
+        "sign": null
+    },
+    {
+        "id": "c81544fc-d892-4690-9c58-c7383b43085f",
+        "type": "crypto",
+        "symbol": "FOR",
+        "name": "ForTube",
+        "sign": null
+    },
+    {
+        "id": "8ff7430e-404c-4a94-a8ae-c0a56fa924dd",
+        "type": "crypto",
+        "symbol": "UNFI",
+        "name": "Unifi Protocol DAO",
+        "sign": null
+    },
+    {
+        "id": "50994856-a180-49d3-8736-ffa608b392cc",
+        "type": "crypto",
+        "symbol": "FRONT",
+        "name": "Frontier",
+        "sign": null
+    },
+    {
+        "id": "52831724-9c24-4f5c-b257-8b36aa47928a",
+        "type": "crypto",
+        "symbol": "ROSE",
+        "name": "Oasis",
+        "sign": null
+    },
+    {
+        "id": "abff60b4-f9e4-4aa3-abe2-d16f333ec866",
+        "type": "crypto",
+        "symbol": "HEGIC",
+        "name": "Hegic",
+        "sign": null
+    },
+    {
+        "id": "bf70e78b-b1c0-47c3-a8b3-4c26742adbe0",
+        "type": "crypto",
+        "symbol": "PROM",
+        "name": "Prom",
+        "sign": null
+    },
+    {
+        "id": "9f13c70e-6951-4d27-89f5-b6474545b5cc",
+        "type": "crypto",
+        "symbol": "SKL",
+        "name": "SKALE",
+        "sign": null
+    },
+    {
+        "id": "f9cfcbbd-5e3a-4e15-b5a1-dbfb7c2ec2bf",
+        "type": "crypto",
+        "symbol": "SUSD",
+        "name": "sUSD",
+        "sign": null
+    },
+    {
+        "id": "45475b1f-a251-42ee-ac89-aa9df3b8449b",
+        "type": "crypto",
+        "symbol": "GLM",
+        "name": "Golem",
+        "sign": null
+    },
+    {
+        "id": "7adc5e08-fb33-442a-a20e-69d0170826e8",
+        "type": "crypto",
+        "symbol": "GHST",
+        "name": "Aavegotchi",
+        "sign": null
+    },
+    {
+        "id": "06256d67-3718-4a0c-8da9-a37690f55f78",
+        "type": "crypto",
+        "symbol": "DF",
+        "name": "dForce",
+        "sign": null
+    },
+    {
+        "id": "9002675d-7fee-4a0e-86ec-f41cc1fc506e",
+        "type": "crypto",
+        "symbol": "GRT",
+        "name": "The Graph",
+        "sign": null
+    },
+    {
+        "id": "4088d0cf-bffd-40cb-b103-4a66a3ef5b0b",
+        "type": "crypto",
+        "symbol": "JUV",
+        "name": "Juventus Fan Token",
+        "sign": null
+    },
+    {
+        "id": "39cb4bad-45b7-4b01-84c6-a11fb4f3caca",
+        "type": "crypto",
+        "symbol": "PSG",
+        "name": "Paris Saint-Germain Fan Token",
+        "sign": null
+    },
+    {
+        "id": "c75e941c-bb83-4bac-86b2-36efcbe37fed",
+        "type": "crypto",
+        "symbol": "1INCH",
+        "name": "1inch",
+        "sign": null
+    },
+    {
+        "id": "711f4827-a151-43b8-a6b6-9bcc61543e31",
+        "type": "crypto",
+        "symbol": "REEF",
+        "name": "Reef",
+        "sign": null
+    },
+    {
+        "id": "43ab16d2-f3f8-48fb-8e1f-f2552941e8c5",
+        "type": "crypto",
+        "symbol": "OG",
+        "name": "OG Fan Token",
+        "sign": null
+    },
+    {
+        "id": "a5969091-1bbf-46c6-a0d9-19e88f6f88b8",
+        "type": "crypto",
+        "symbol": "ATM",
+        "name": "Atletico De Madrid Fan Token",
+        "sign": null
+    },
+    {
+        "id": "62e671bb-d279-44e9-8ae3-64822b3f2559",
+        "type": "crypto",
+        "symbol": "ASR",
+        "name": "AS Roma Fan Token",
+        "sign": null
+    },
+    {
+        "id": "d67618df-35e5-4127-97b6-c9558c7e4add",
+        "type": "crypto",
+        "symbol": "CELO",
+        "name": "Celo",
+        "sign": null
+    },
+    {
+        "id": "837f4cb0-11dd-419c-9478-33bb5e0cee1c",
+        "type": "crypto",
+        "symbol": "RIF",
+        "name": "Rootstock Infrastructure Framework",
+        "sign": null
+    },
+    {
+        "id": "8c3641e2-cf32-433a-b62b-e32ed85abacb",
+        "type": "crypto",
+        "symbol": "BTCST",
+        "name": "Bitcoin Standard Hashrate Token",
+        "sign": null
+    },
+    {
+        "id": "c079436f-8713-42af-9b83-14ba1fcc6af0",
+        "type": "crypto",
+        "symbol": "TRU",
+        "name": "Truebit",
+        "sign": null
+    },
+    {
+        "id": "a7654aa1-58fe-4baf-9341-a3283a909d2b",
+        "type": "crypto",
+        "symbol": "DEXE",
+        "name": "DeXe",
+        "sign": null
+    },
+    {
+        "id": "a8dae6d7-516d-4609-ba59-5cd59eca1e47",
+        "type": "crypto",
+        "symbol": "CKB",
+        "name": "Nervos Network",
+        "sign": null
+    },
+    {
+        "id": "aabf46a0-5cac-4be0-b5ea-8740ac51bc53",
+        "type": "crypto",
+        "symbol": "TWT",
+        "name": "Trust Wallet Token",
+        "sign": null
+    },
+    {
+        "id": "e88fc88f-fe0c-4210-a727-cb17ab969621",
+        "type": "crypto",
+        "symbol": "FIRO",
+        "name": "Firo",
+        "sign": null
+    },
+    {
+        "id": "efb87f9e-269a-4062-99dd-219dbb3455e8",
+        "type": "crypto",
+        "symbol": "BETH",
+        "name": "Beacon ETH",
+        "sign": null
+    },
+    {
+        "id": "49a1385b-cf7e-4e2b-8616-1215eb2232c4",
+        "type": "crypto",
+        "symbol": "PROS",
+        "name": "Prosper",
+        "sign": null
+    },
+    {
+        "id": "fb396514-7776-4dcf-87fc-787846b49d8a",
+        "type": "crypto",
+        "symbol": "LIT",
+        "name": "Litentry",
+        "sign": null
+    },
+    {
+        "id": "d9063c95-9ead-4c77-aa1f-f0e6036aabd8",
+        "type": "crypto",
+        "symbol": "VAI",
+        "name": "Vai",
+        "sign": null
+    },
+    {
+        "id": "ad2c98ea-a251-4dba-bbe6-d8709a4146c7",
+        "type": "crypto",
+        "symbol": "SFP",
+        "name": "SafePal",
+        "sign": null
+    },
+    {
+        "id": "cd777f61-037c-4928-ace4-df153ea62413",
+        "type": "crypto",
+        "symbol": "DODO",
+        "name": "DODO",
+        "sign": null
+    },
+    {
+        "id": "39beb75e-3395-485e-b90d-d9b684c635d9",
+        "type": "crypto",
+        "symbol": "UFT",
+        "name": "UniLend",
+        "sign": null
+    },
+    {
+        "id": "16f1d0b7-b136-49dc-b868-0327759387d6",
+        "type": "crypto",
+        "symbol": "ACM",
+        "name": "AC Milan Fan Token",
+        "sign": null
+    },
+    {
+        "id": "cd2bf77c-5121-45f9-be1f-87d2a7987abb",
+        "type": "crypto",
+        "symbol": "AUCTION",
+        "name": "Bounce Token",
+        "sign": null
+    },
+    {
+        "id": "3dd9943f-68b4-4d45-83d6-5cda3dc85f74",
+        "type": "crypto",
+        "symbol": "PHA",
+        "name": "Phala Network",
+        "sign": null
+    },
+    {
+        "id": "23ac268e-994a-4ccd-8246-379998ec4902",
+        "type": "crypto",
+        "symbol": "BADGER",
+        "name": "Badger DAO",
+        "sign": null
+    },
+    {
+        "id": "2a71a6c9-b35f-4f88-be01-2da3d50e1fa4",
+        "type": "crypto",
+        "symbol": "FIS",
+        "name": "StaFi",
+        "sign": null
+    },
+    {
+        "id": "f984c8bf-ac6b-46de-a290-dff58dbdc1e7",
+        "type": "crypto",
+        "symbol": "OM",
+        "name": "MANTRA",
+        "sign": null
+    },
+    {
+        "id": "5585d768-78af-4726-89ef-ff3069eed951",
+        "type": "crypto",
+        "symbol": "POND",
+        "name": "Marlin",
+        "sign": null
+    },
+    {
+        "id": "fce9692e-6b50-4de4-981e-4ef134d156fc",
+        "type": "crypto",
+        "symbol": "DEGO",
+        "name": "Dego Finance",
+        "sign": null
+    },
+    {
+        "id": "1082d42a-0fd9-4623-8889-28cecf96d90a",
+        "type": "crypto",
+        "symbol": "ALICE",
+        "name": "MyNeighborAlice",
+        "sign": null
+    },
+    {
+        "id": "019270ac-a54d-4dca-86f9-89a8ebfaf065",
+        "type": "crypto",
+        "symbol": "BIFI",
+        "name": "Bitcoin File",
+        "sign": null
+    },
+    {
+        "id": "2608bd22-bc3b-4d52-9856-793eed9c0c1f",
+        "type": "crypto",
+        "symbol": "LINA",
+        "name": "Linear Finance",
+        "sign": null
+    },
+    {
+        "id": "c5fd25cc-47bc-4650-b15d-13394bf97b5c",
+        "type": "crypto",
+        "symbol": "PERP",
+        "name": "Perpetual Protocol",
+        "sign": null
+    },
+    {
+        "id": "40ec21b9-96fa-43fb-82a8-dc376e31cf6c",
+        "type": "crypto",
+        "symbol": "RAMP",
+        "name": "RAMP",
+        "sign": null
+    },
+    {
+        "id": "038436e9-6e6e-4ec9-bd49-a76d91138802",
+        "type": "crypto",
+        "symbol": "SUPER",
+        "name": "SuperVerse",
+        "sign": null
+    },
+    {
+        "id": "dbb99882-f0ab-4401-ba49-b838fadde940",
+        "type": "crypto",
+        "symbol": "CFX",
+        "name": "Conflux",
+        "sign": null
+    },
+    {
+        "id": "80b0912c-0780-4227-84f8-7a19a488c0f1",
+        "type": "crypto",
+        "symbol": "EPS",
+        "name": "Ellipsis",
+        "sign": null
+    },
+    {
+        "id": "dd9725ed-7ddb-4d09-8534-6ac84e9a3aea",
+        "type": "crypto",
+        "symbol": "AUTO",
+        "name": "Auto",
+        "sign": null
+    },
+    {
+        "id": "a9e959f8-93d9-4ba6-bf31-ae8641154084",
+        "type": "crypto",
+        "symbol": "TKO",
+        "name": "Toko Token",
+        "sign": null
+    },
+    {
+        "id": "f63d2f87-d9fd-4022-bfb9-674114742f8b",
+        "type": "crypto",
+        "symbol": "PUNDIX",
+        "name": "Pundi X (New)",
+        "sign": null
+    },
+    {
+        "id": "4f6762d1-e998-43ac-b820-aa74cd02b0f6",
+        "type": "crypto",
+        "symbol": "TLM",
+        "name": "Alien Worlds",
+        "sign": null
+    },
+    {
+        "id": "638b39b8-cd03-499f-a39b-69f3cc5685aa",
+        "type": "crypto",
+        "symbol": "MIR",
+        "name": "Mirror Protocol",
+        "sign": null
+    },
+    {
+        "id": "6af496a1-1083-426c-9a47-c5ed98b80cda",
+        "type": "crypto",
+        "symbol": "BAR",
+        "name": "FC Barcelona Fan Token",
+        "sign": null
+    },
+    {
+        "id": "9a657537-a4e2-4d9e-ab55-f23f83264547",
+        "type": "crypto",
+        "symbol": "FORTH",
+        "name": "Ampleforth Governance Token",
+        "sign": null
+    },
+    {
+        "id": "a39a30ee-84df-48ea-bc1a-859c374bdb02",
+        "type": "crypto",
+        "symbol": "EZ",
+        "name": "EasyFi",
+        "sign": null
+    },
+    {
+        "id": "f3ba976c-610f-4052-9e40-3c26964c72fd",
+        "type": "crypto",
+        "symbol": "SHIB",
+        "name": "Shiba Inu",
+        "sign": null
+    },
+    {
+        "id": "69b4e854-cc48-4141-8c4b-f624e4bc407b",
+        "type": "crypto",
+        "symbol": "ICP",
+        "name": "Internet Computer",
+        "sign": null
+    },
+    {
+        "id": "47bf3c08-d3c8-45b6-a31a-185e3eef8850",
+        "type": "crypto",
+        "symbol": "AR",
+        "name": "Arweave",
+        "sign": null
+    },
+    {
+        "id": "8fc11488-e419-4290-8c29-f4cd5778b8fc",
+        "type": "crypto",
+        "symbol": "POLS",
+        "name": "Polkastarter",
+        "sign": null
+    },
+    {
+        "id": "d76ec914-70b7-4e05-a65e-ca336ffcd1a6",
+        "type": "crypto",
+        "symbol": "MDX",
+        "name": "Mandala Exchange Token",
+        "sign": null
+    },
+    {
+        "id": "f0c5a2c9-fb1a-4ce1-9345-88f3d61a7e96",
+        "type": "crypto",
+        "symbol": "MASK",
+        "name": "Mask Network",
+        "sign": null
+    },
+    {
+        "id": "965475e0-fe57-4edb-aa1f-3975050bb4cc",
+        "type": "crypto",
+        "symbol": "LPT",
+        "name": "Livepeer",
+        "sign": null
+    },
+    {
+        "id": "405db5a9-eb0b-49b5-9209-0d504e76c580",
+        "type": "crypto",
+        "symbol": "AGIX",
+        "name": "SingularityNET",
+        "sign": null
+    },
+    {
+        "id": "c3ece49a-eb32-4978-9b77-ce448d627f85",
+        "type": "crypto",
+        "symbol": "NU",
+        "name": "NuCypher",
+        "sign": null
+    },
+    {
+        "id": "4d09831b-4d1a-4f1c-9d40-1ea76c53c7f7",
+        "type": "crypto",
+        "symbol": "ATA",
+        "name": "Automata Network",
+        "sign": null
+    },
+    {
+        "id": "df72c857-5813-40e0-a729-26286894ae96",
+        "type": "crypto",
+        "symbol": "GTC",
+        "name": "Game.com",
+        "sign": null
+    },
+    {
+        "id": "a5f5b772-dab5-4c8e-ae9e-0bc96e893b69",
+        "type": "crypto",
+        "symbol": "TORN",
+        "name": "Tornado Cash",
+        "sign": null
+    },
+    {
+        "id": "0725e6b9-541e-4fa3-9296-3ce8a128c6e2",
+        "type": "crypto",
+        "symbol": "KEEP",
+        "name": "Keep Network",
+        "sign": null
+    },
+    {
+        "id": "cf3afdb4-5a44-4689-a2a2-e54b5f27533c",
+        "type": "crypto",
+        "symbol": "ERN",
+        "name": "Ethos Reserve Note",
+        "sign": null
+    },
+    {
+        "id": "1e9ea5a5-13e4-4d0f-8f62-f013deb153b3",
+        "type": "crypto",
+        "symbol": "KLAY",
+        "name": "Klaytn",
+        "sign": null
+    },
+    {
+        "id": "172d5ea4-5570-4d71-b210-6b0a9ea93894",
+        "type": "crypto",
+        "symbol": "BOND",
+        "name": "BarnBridge",
+        "sign": null
+    },
+    {
+        "id": "6ba34f94-0a11-4b91-9ba8-10edf9cdf3f0",
+        "type": "crypto",
+        "symbol": "MLN",
+        "name": "Enzyme",
+        "sign": null
+    },
+    {
+        "id": "37605887-aa0b-4a0d-8089-01ea7e360670",
+        "type": "crypto",
+        "symbol": "QUICK",
+        "name": "QuickSwap [Old]",
+        "sign": null
+    },
+    {
+        "id": "a871572b-d2c8-4f2c-8d09-80f495cd488a",
+        "type": "crypto",
+        "symbol": "C98",
+        "name": "Coin98",
+        "sign": null
+    },
+    {
+        "id": "fe8db3ad-4960-48c5-8bb3-146e980daada",
+        "type": "crypto",
+        "symbol": "CLV",
+        "name": "CLV",
+        "sign": null
+    },
+    {
+        "id": "d67668e5-bcc9-4c96-9bf4-8a072701ec14",
+        "type": "crypto",
+        "symbol": "QNT",
+        "name": "Quant",
+        "sign": null
+    },
+    {
+        "id": "341b8089-2a36-4609-b6d8-5f196d78b943",
+        "type": "crypto",
+        "symbol": "FLOW",
+        "name": "Flow",
+        "sign": null
+    },
+    {
+        "id": "6a3df444-6f90-4db2-801b-66c480669c43",
+        "type": "crypto",
+        "symbol": "XEC",
+        "name": "eCash",
+        "sign": null
+    },
+    {
+        "id": "6a5e626b-5192-492d-b67f-d64706488392",
+        "type": "crypto",
+        "symbol": "MINA",
+        "name": "Mina",
+        "sign": null
+    },
+    {
+        "id": "e84b8f20-f2ca-49c8-8c7c-7f52c50c78c3",
+        "type": "crypto",
+        "symbol": "RAY",
+        "name": "Raydium",
+        "sign": null
+    },
+    {
+        "id": "facc5ff4-6aa1-42d9-b297-0ab11c3e6a64",
+        "type": "crypto",
+        "symbol": "FARM",
+        "name": "Harvest Finance",
+        "sign": null
+    },
+    {
+        "id": "965e1109-15db-48a5-9b15-a0d035a4c35e",
+        "type": "crypto",
+        "symbol": "ALPACA",
+        "name": "Alpaca Finance",
+        "sign": null
+    },
+    {
+        "id": "6756c192-0430-4dd1-bc7d-2acfb1f9043a",
+        "type": "crypto",
+        "symbol": "MBOX",
+        "name": "MOBOX",
+        "sign": null
+    },
+    {
+        "id": "1991d9d2-2d80-44d9-a2c4-f47b80f4f306",
+        "type": "crypto",
+        "symbol": "VGX",
+        "name": "VGX Token",
+        "sign": null
+    },
+    {
+        "id": "bfdfd100-b4ed-4f74-aa8c-b914da79a1bf",
+        "type": "crypto",
+        "symbol": "WAXP",
+        "name": "WAX",
+        "sign": null
+    },
+    {
+        "id": "d4f3a0b5-5baa-48b0-92c8-d4e8434b581c",
+        "type": "crypto",
+        "symbol": "TRIBE",
+        "name": "Tribe",
+        "sign": null
+    },
+    {
+        "id": "06378a70-8dd1-49f6-8c9d-3cf3c5e5488f",
+        "type": "crypto",
+        "symbol": "GNO",
+        "name": "Gnosis",
+        "sign": null
+    },
+    {
+        "id": "dd5448d9-e7ea-4d40-ac0b-aa8c641875e0",
+        "type": "crypto",
+        "symbol": "DYDX",
+        "name": "dYdX",
+        "sign": null
+    },
+    {
+        "id": "6e9e2186-ed8f-45e0-9079-0fb57c7873ba",
+        "type": "crypto",
+        "symbol": "USDP",
+        "name": "Pax Dollar",
+        "sign": null
+    },
+    {
+        "id": "9cd019bb-df1a-45f0-a677-1ecfb1e1d51c",
+        "type": "crypto",
+        "symbol": "GALA",
+        "name": "Gala",
+        "sign": null
+    },
+    {
+        "id": "df2a9da9-83a5-4a4a-9f5a-c4d3fc5f9928",
+        "type": "crypto",
+        "symbol": "ILV",
+        "name": "Illuvium",
+        "sign": null
+    },
+    {
+        "id": "a6801ae8-80c0-44fb-81b2-4076eb9cfded",
+        "type": "crypto",
+        "symbol": "YGG",
+        "name": "Yield Guild Games",
+        "sign": null
+    },
+    {
+        "id": "a87c54e0-2081-4580-b8a2-c689cc1c3327",
+        "type": "crypto",
+        "symbol": "FIDA",
+        "name": "Bonfida",
+        "sign": null
+    },
+    {
+        "id": "66c445b9-dc1b-4812-aa3e-5327c522d46e",
+        "type": "crypto",
+        "symbol": "AGLD",
+        "name": "Adventure Gold",
+        "sign": null
+    },
+    {
+        "id": "a31ab75f-d1b9-4f09-8fc9-7cf96dfdfd2e",
+        "type": "crypto",
+        "symbol": "RAD",
+        "name": "Radworks",
+        "sign": null
+    },
+    {
+        "id": "97213ce0-f718-4e0a-8d57-1371abdfa8f4",
+        "type": "crypto",
+        "symbol": "BETA",
+        "name": "Beta Finance",
+        "sign": null
+    },
+    {
+        "id": "76534762-5dd9-470c-8322-b236fb40f93c",
+        "type": "crypto",
+        "symbol": "RARE",
+        "name": "SuperRare",
+        "sign": null
+    },
+    {
+        "id": "f842fc32-d065-41c5-9598-44cfec6e7cda",
+        "type": "crypto",
+        "symbol": "SSV",
+        "name": "ssv.network",
+        "sign": null
+    },
+    {
+        "id": "cd077292-9bb8-4650-b408-fe464d3e6653",
+        "type": "crypto",
+        "symbol": "LAZIO",
+        "name": "S.S. Lazio Fan Token",
+        "sign": null
+    },
+    {
+        "id": "7c533c69-f0fc-40c6-87db-fbea58532ce6",
+        "type": "crypto",
+        "symbol": "CHESS",
+        "name": "ChessCoin",
+        "sign": null
+    },
+    {
+        "id": "18b5d8b7-a861-4954-a82a-74ed94c28cdb",
+        "type": "crypto",
+        "symbol": "BNX",
+        "name": "BinaryX [Old]",
+        "sign": null
+    },
+    {
+        "id": "ca356ece-d182-4863-9ded-40e66b92df40",
+        "type": "crypto",
+        "symbol": "RGT",
+        "name": "Rari Governance Token",
+        "sign": null
+    },
+    {
+        "id": "9b3f18c5-aa9e-44b6-9a00-ff946dcf5a27",
+        "type": "crypto",
+        "symbol": "MOVR",
+        "name": "Moonriver",
+        "sign": null
+    },
+    {
+        "id": "b41efe2b-2572-4301-9cd9-1f26e1fa8048",
+        "type": "crypto",
+        "symbol": "CITY",
+        "name": "Manchester City Fan Token",
+        "sign": null
+    },
+    {
+        "id": "176fbb3d-ceb8-41ca-a1f4-a0458352aa73",
+        "type": "crypto",
+        "symbol": "ENS",
+        "name": "Ethereum Name Service",
+        "sign": null
+    },
+    {
+        "id": "2594635c-cf1c-4e9a-bf26-c193d8af4e77",
+        "type": "crypto",
+        "symbol": "QI",
+        "name": "QiSwap",
+        "sign": null
+    },
+    {
+        "id": "695f5572-ed07-4299-a5eb-a621cced338c",
+        "type": "crypto",
+        "symbol": "PORTO",
+        "name": "FC Porto Fan Token",
+        "sign": null
+    },
+    {
+        "id": "de8b1ed8-0316-41d3-8cc6-d5de870a9530",
+        "type": "crypto",
+        "symbol": "JASMY",
+        "name": "JasmyCoin",
+        "sign": null
+    },
+    {
+        "id": "fd34c560-4614-455e-b933-9e309858bc40",
+        "type": "crypto",
+        "symbol": "AMP",
+        "name": "Amp",
+        "sign": null
+    },
+    {
+        "id": "f78cb56b-6921-41d5-8397-db898699e726",
+        "type": "crypto",
+        "symbol": "PYR",
+        "name": "Vulcan Forged (PYR)",
+        "sign": null
+    },
+    {
+        "id": "b6af3ae8-fcda-486f-9b30-13bca03e0efb",
+        "type": "crypto",
+        "symbol": "ALCX",
+        "name": "Alchemix",
+        "sign": null
+    },
+    {
+        "id": "1652ce78-746d-47fc-b72e-c6946fa56a8f",
+        "type": "crypto",
+        "symbol": "SANTOS",
+        "name": "Santos FC Fan Token",
+        "sign": null
+    },
+    {
+        "id": "ada26a3b-b19d-4f29-9445-6f0e8d6b738d",
+        "type": "crypto",
+        "symbol": "MC",
+        "name": "Merit Circle",
+        "sign": null
+    },
+    {
+        "id": "a9da3ff7-d989-417b-8cbc-233ae13b2e8e",
+        "type": "crypto",
+        "symbol": "ANY",
+        "name": "Anyswap",
+        "sign": null
+    },
+    {
+        "id": "ec497792-db34-477f-9081-6e72fa67336f",
+        "type": "crypto",
+        "symbol": "BICO",
+        "name": "Biconomy",
+        "sign": null
+    },
+    {
+        "id": "3a87a48e-8341-4534-ad03-7bb3c89cc3bd",
+        "type": "crypto",
+        "symbol": "FLUX",
+        "name": "Flux",
+        "sign": null
+    },
+    {
+        "id": "e4c36b9b-3154-43f4-b977-2722714843b5",
+        "type": "crypto",
+        "symbol": "VOXEL",
+        "name": "Voxies",
+        "sign": null
+    },
+    {
+        "id": "14e040ae-3967-4a3c-afc1-cfb3b11c336e",
+        "type": "crypto",
+        "symbol": "HIGH",
+        "name": "Highstreet",
+        "sign": null
+    },
+    {
+        "id": "e6e5e6d2-a5a5-4f3f-9818-ecf64ee20b21",
+        "type": "crypto",
+        "symbol": "CVX",
+        "name": "Convex Finance",
+        "sign": null
+    },
+    {
+        "id": "b36446f1-3b04-41b8-a9e3-d670463db9df",
+        "type": "crypto",
+        "symbol": "PEOPLE",
+        "name": "ConstitutionDAO",
+        "sign": null
+    },
+    {
+        "id": "dada921a-12e9-4259-9227-fed3a35d6e70",
+        "type": "crypto",
+        "symbol": "SPELL",
+        "name": "Spell Token",
+        "sign": null
+    },
+    {
+        "id": "345c786a-e625-4913-8cc3-3eaaa75d7673",
+        "type": "crypto",
+        "symbol": "JOE",
+        "name": "JOE",
+        "sign": null
+    },
+    {
+        "id": "31fc4535-d507-4802-b62a-1cf8d17e94f8",
+        "type": "crypto",
+        "symbol": "ACH",
+        "name": "Alchemy Pay",
+        "sign": null
+    },
+    {
+        "id": "712d0fc9-7bf5-4892-8516-5fb986738a1a",
+        "type": "crypto",
+        "symbol": "IMX",
+        "name": "Immutable",
+        "sign": null
+    },
+    {
+        "id": "db542598-5f17-45ab-b798-aad59ab2ec1f",
+        "type": "crypto",
+        "symbol": "GLMR",
+        "name": "Moonbeam",
+        "sign": null
+    },
+    {
+        "id": "4f692ffc-f0c0-44f6-abe4-7a03e56b849c",
+        "type": "crypto",
+        "symbol": "LOKA",
+        "name": "League of Kingdoms Arena",
+        "sign": null
+    },
+    {
+        "id": "40f7f8d3-b75e-4408-acf9-0727352ea345",
+        "type": "crypto",
+        "symbol": "API3",
+        "name": "API3",
+        "sign": null
+    },
+    {
+        "id": "ec972070-ad34-4ecb-8b59-988300f3ced7",
+        "type": "crypto",
+        "symbol": "ACA",
+        "name": "Acala Token",
+        "sign": null
+    },
+    {
+        "id": "5d29ec73-cdad-4f56-9be9-86ab36a7f6a9",
+        "type": "crypto",
+        "symbol": "XNO",
+        "name": "Nano",
+        "sign": null
+    },
+    {
+        "id": "a870721c-3158-4759-88f3-495e4b188345",
+        "type": "crypto",
+        "symbol": "WOO",
+        "name": "WOO",
+        "sign": null
+    },
+    {
+        "id": "50b7ae0a-e716-4c19-acb9-e5b413f84de1",
+        "type": "crypto",
+        "symbol": "ALPINE",
+        "name": "Alpine F1 Team Fan Token",
+        "sign": null
+    },
+    {
+        "id": "fbef8e1e-15c9-488a-8761-d85457f6a2b5",
+        "type": "crypto",
+        "symbol": "T",
+        "name": "Threshold",
+        "sign": null
+    },
+    {
+        "id": "741205df-2ec8-47b0-9e12-53a58f77d28a",
+        "type": "crypto",
+        "symbol": "ASTR",
+        "name": "Astar",
+        "sign": null
+    },
+    {
+        "id": "0b1b7e91-ae2d-4832-a6c5-38c7f7c0a88d",
+        "type": "crypto",
+        "symbol": "GMT",
+        "name": "GMT",
+        "sign": null
+    },
+    {
+        "id": "838895f5-eedd-49cf-892e-a4183a26f7a6",
+        "type": "crypto",
+        "symbol": "KDA",
+        "name": "Kadena",
+        "sign": null
+    },
+    {
+        "id": "0d590f9e-c78c-44e5-a416-6b69e4fb0987",
+        "type": "crypto",
+        "symbol": "APE",
+        "name": "APEcoin.dev",
+        "sign": null
+    },
+    {
+        "id": "dd440499-9e06-4de3-9a27-66e0dde0dd6f",
+        "type": "crypto",
+        "symbol": "BSW",
+        "name": "Biswap",
+        "sign": null
+    },
+    {
+        "id": "e8daa1b1-7a65-4167-9912-b8f093bc38b3",
+        "type": "crypto",
+        "symbol": "MULTI",
+        "name": "Multichain",
+        "sign": null
+    },
+    {
+        "id": "7cc32b52-6cbe-4584-b226-ea094405f21a",
+        "type": "crypto",
+        "symbol": "MOB",
+        "name": "MobileCoin",
+        "sign": null
+    },
+    {
+        "id": "f876e6a5-560d-4925-9c03-5186f6709506",
+        "type": "crypto",
+        "symbol": "NEXO",
+        "name": "Nexo",
+        "sign": null
+    },
+    {
+        "id": "1a071cc9-1b04-46df-a9da-4c8f3021ec21",
+        "type": "crypto",
+        "symbol": "REI",
+        "name": "REI Network",
+        "sign": null
+    },
+    {
+        "id": "861f4418-aa70-4e5c-921f-1fb23d5b8212",
+        "type": "crypto",
+        "symbol": "GAL",
+        "name": "Galatasaray Fan Token",
+        "sign": null
+    },
+    {
+        "id": "dc6389e8-2eaa-40d6-bf87-5d87cc061961",
+        "type": "crypto",
+        "symbol": "LDO",
+        "name": "Lido DAO",
+        "sign": null
+    },
+    {
+        "id": "6bcf367b-afd7-441d-a02b-ec636286d791",
+        "type": "crypto",
+        "symbol": "EPX",
+        "name": "Ellipsis",
+        "sign": null
+    },
+    {
+        "id": "57e64827-81dc-4eee-8030-a73843fd6079",
+        "type": "crypto",
+        "symbol": "LUNC",
+        "name": "Terra Classic",
+        "sign": null
+    },
+    {
+        "id": "ffffbde8-1e3c-4b2f-bd9b-c8741fb19074",
+        "type": "crypto",
+        "symbol": "USTC",
+        "name": "TerraClassicUSD",
+        "sign": null
+    },
+    {
+        "id": "32ef275e-ea13-46e1-a08a-c849e7950a5b",
+        "type": "crypto",
+        "symbol": "OP",
+        "name": "Optimism",
+        "sign": null
+    },
+    {
+        "id": "ed0a2bd4-f8b6-4f0d-9a19-6bbe7baf6e3f",
+        "type": "crypto",
+        "symbol": "LEVER",
+        "name": "LeverFi",
+        "sign": null
+    },
+    {
+        "id": "ad4fbf97-e2c1-45f4-9e08-62f733c5605c",
+        "type": "crypto",
+        "symbol": "STG",
+        "name": "Stargate Finance",
+        "sign": null
+    },
+    {
+        "id": "55ccde58-7fe2-4625-b869-839e204dfb52",
+        "type": "crypto",
+        "symbol": "GMX",
+        "name": "GMX",
+        "sign": null
+    },
+    {
+        "id": "113248af-7af2-4382-add3-330268fd35ae",
+        "type": "crypto",
+        "symbol": "POLYX",
+        "name": "Polymesh",
+        "sign": null
+    },
+    {
+        "id": "74491eca-8db7-4d60-af7c-6e29740abb1c",
+        "type": "crypto",
+        "symbol": "APT",
+        "name": "Aptos",
+        "sign": null
+    },
+    {
+        "id": "5be5da3f-a1d4-49f8-887d-c45e475f7c0f",
+        "type": "fiat",
+        "symbol": "PLN",
+        "name": "Polish Z\u0142oty",
+        "sign": "z\u0142"
+    },
+    {
+        "id": "ca992b16-dcda-47d0-a86b-cffade4bedbd",
+        "type": "crypto",
+        "symbol": "OSMO",
+        "name": "Osmosis",
+        "sign": null
+    },
+    {
+        "id": "ae832217-c8a7-484b-9e77-51b514040e59",
+        "type": "crypto",
+        "symbol": "HFT",
+        "name": "Hashflow",
+        "sign": null
+    },
+    {
+        "id": "08ec9cde-be6f-402d-b14b-554568c69c70",
+        "type": "crypto",
+        "symbol": "HOOK",
+        "name": "Hooked Protocol",
+        "sign": null
+    },
+    {
+        "id": "e516c970-9137-473c-a82d-825e3822b1e1",
+        "type": "crypto",
+        "symbol": "MAGIC",
+        "name": "Treasure",
+        "sign": null
+    },
+    {
+        "id": "072f6c5b-bab3-4b1a-9914-af19397aab03",
+        "type": "fiat",
+        "symbol": "RON",
+        "name": "Romanian Leu",
+        "sign": "lei"
+    },
+    {
+        "id": "3b06e838-2370-472c-80a2-8dfb499159b7",
+        "type": "crypto",
+        "symbol": "HIFI",
+        "name": "Hifi Finance",
+        "sign": null
+    },
+    {
+        "id": "933602a9-8b99-4500-b71e-2ac1d74673ce",
+        "type": "crypto",
+        "symbol": "RPL",
+        "name": "Rocket Pool",
+        "sign": null
+    },
+    {
+        "id": "d156ca86-cc3f-49a0-a83c-9c0e11768c84",
+        "type": "crypto",
+        "symbol": "GFT",
+        "name": "Gifto",
+        "sign": null
+    },
+    {
+        "id": "40068944-3180-4db0-8a0b-ff98f8f50890",
+        "type": "crypto",
+        "symbol": "GNS",
+        "name": "Gains Network",
+        "sign": null
+    },
+    {
+        "id": "51ac4ab5-323a-4293-ad4d-f96d59da6de3",
+        "type": "crypto",
+        "symbol": "SYN",
+        "name": "Synapse",
+        "sign": null
+    },
+    {
+        "id": "d1183846-3dc8-4579-9c3c-ec4c91ebedcd",
+        "type": "crypto",
+        "symbol": "LQTY",
+        "name": "Liquity",
+        "sign": null
+    },
+    {
+        "id": "8e0e7139-d40a-4640-bc08-de8596fc2ea3",
+        "type": "crypto",
+        "symbol": "ID",
+        "name": "Everest",
+        "sign": null
+    },
+    {
+        "id": "8ff6695b-1236-4a1f-b19c-977c5e002356",
+        "type": "crypto",
+        "symbol": "ARB",
+        "name": "ARbit",
+        "sign": null
+    },
+    {
+        "id": "e5f09599-5092-4cd5-ae9f-c0a3abce02d5",
+        "type": "crypto",
+        "symbol": "RDNT",
+        "name": "Radiant Capital",
+        "sign": null
+    },
+    {
+        "id": "e3e651df-944b-4de8-89d7-9a7ac262c773",
+        "type": "fiat",
+        "symbol": "ARS",
+        "name": "Argentine Peso",
+        "sign": "$"
+    },
+    {
+        "id": "b6b6867c-4c6b-48f2-aa51-1148198c40b7",
+        "type": "crypto",
+        "symbol": "EDU",
+        "name": "Open Campus",
+        "sign": null
+    },
+    {
+        "id": "ad1e17f1-1034-4f52-ae61-c68b7ce1fb7a",
+        "type": "crypto",
+        "symbol": "SUI",
+        "name": "Sui",
+        "sign": null
+    },
+    {
+        "id": "e65ff570-df04-4cca-9f96-4b0e4f3b8e98",
+        "type": "crypto",
+        "symbol": "PEPE",
+        "name": "PepePAD",
+        "sign": null
+    },
+    {
+        "id": "5820e519-e140-44a3-b390-3779bdffedb9",
+        "type": "crypto",
+        "symbol": "FLOKI",
+        "name": "FLOKI",
+        "sign": null
+    },
+    {
+        "id": "dc673485-2d75-4556-8d02-96cdda799f4f",
+        "type": "crypto",
+        "symbol": "WBETH",
+        "name": "Wrapped Beacon ETH",
+        "sign": null
+    },
+    {
+        "id": "f3cad15d-fe50-41d5-82ae-755098e062d5",
+        "type": "crypto",
+        "symbol": "COMBO",
+        "name": "Furucombo",
+        "sign": null
+    },
+    {
+        "id": "9435f176-5bd6-4b22-ba90-936f1792fa4b",
+        "type": "crypto",
+        "symbol": "MAV",
+        "name": "Maverick Protocol",
+        "sign": null
+    },
+    {
+        "id": "1cbff093-45c8-4004-9c8b-8d0303a28312",
+        "type": "crypto",
+        "symbol": "PENDLE",
+        "name": "Pendle",
+        "sign": null
+    },
+    {
+        "id": "19df113f-8830-461b-a21a-6ff6ea613815",
+        "type": "crypto",
+        "symbol": "ARKM",
+        "name": "Arkham",
+        "sign": null
+    },
+    {
+        "id": "7ee86102-0179-433c-b063-ed6fae1f036b",
+        "type": "crypto",
+        "symbol": "WLD",
+        "name": "Worldcoin",
+        "sign": null
+    },
+    {
+        "id": "e4800edd-9ba8-48d6-bb32-52e3ba7313ab",
+        "type": "crypto",
+        "symbol": "FDUSD",
+        "name": "First Digital USD",
+        "sign": null
+    },
+    {
+        "id": "621f6c71-f173-40f1-9efc-ab75cef70c48",
+        "type": "crypto",
+        "symbol": "SEI",
+        "name": "Sei",
+        "sign": null
+    },
+    {
+        "id": "09712151-b6cc-4568-93e2-f2fcd5436bd6",
+        "type": "crypto",
+        "symbol": "CYBER",
+        "name": "Cyberpunk City",
+        "sign": null
+    },
+    {
+        "id": "f8f9406a-f3d6-4df7-abaf-128fb01bc57d",
+        "type": "crypto",
+        "symbol": "NTRN",
+        "name": "Neutron",
+        "sign": null
+    },
+    {
+        "id": "fbb62a1c-374d-44ce-803a-103ca580845d",
+        "type": "crypto",
+        "symbol": "TIA",
+        "name": "Celestia",
+        "sign": null
+    },
+    {
+        "id": "cd02e6b8-8ab9-41de-858c-aca540811dc3",
+        "type": "crypto",
+        "symbol": "MEME",
+        "name": "Memetic / PepeCoin",
+        "sign": null
+    },
+    {
+        "id": "5c60b0cf-c23d-4650-adda-895a71505c68",
+        "type": "crypto",
+        "symbol": "ORDI",
+        "name": "ORDI",
+        "sign": null
+    },
+    {
+        "id": "1558a657-8eef-455d-a2c9-155f63f48b15",
+        "type": "crypto",
+        "symbol": "VIC",
+        "name": "Viction",
+        "sign": null
+    },
+    {
+        "id": "10195ac9-c70c-4879-92e1-d6b6df2ec5e4",
+        "type": "crypto",
+        "symbol": "BLUR",
+        "name": "Blur",
+        "sign": null
+    },
+    {
+        "id": "a6a287bb-be12-4cbd-aeed-02f4c9f238aa",
+        "type": "crypto",
+        "symbol": "VANRY",
+        "name": "Vanar Chain",
+        "sign": null
+    },
+    {
+        "id": "10b756ba-acc4-4a3c-8918-b1c0e4e1e5a9",
+        "type": "crypto",
+        "symbol": "AEUR",
+        "name": "Anchored Coins AEUR",
+        "sign": null
+    },
+    {
+        "id": "50154bdd-7148-487d-9afa-20be7c8eb2bb",
+        "type": "crypto",
+        "symbol": "JTO",
+        "name": "Jito",
+        "sign": null
+    },
+    {
+        "id": "2cd49e59-4e17-42fb-ab05-5d09ff768cab",
+        "type": "crypto",
+        "symbol": "BONK",
+        "name": "Bonk",
+        "sign": null
+    },
+    {
+        "id": "5c874e6c-851c-4058-9f4d-516055f2c972",
+        "type": "crypto",
+        "symbol": "ACE",
+        "name": "ACENT",
+        "sign": null
+    },
+    {
+        "id": "b9948afb-2dcc-428f-ace0-c296f0439819",
+        "type": "crypto",
+        "symbol": "NFP",
+        "name": "NFPrompt",
+        "sign": null
+    },
+    {
+        "id": "c1662e52-6307-431f-b694-6010e3118278",
+        "type": "crypto",
+        "symbol": "AI",
+        "name": "Flourishing AI",
+        "sign": null
+    },
+    {
+        "id": "705c5752-6282-4914-940d-16d16fc2f0ee",
+        "type": "crypto",
+        "symbol": "XAI",
+        "name": "SideShift Token",
+        "sign": null
+    },
+    {
+        "id": "89991bc0-4c1a-4e19-87a6-41355de3b433",
+        "type": "crypto",
+        "symbol": "MANTA",
+        "name": "Manta Network",
+        "sign": null
+    },
+    {
+        "id": "e67844d2-00e8-459c-9b45-dcb0fb877053",
+        "type": "crypto",
+        "symbol": "ALT",
+        "name": "Alitas",
+        "sign": null
+    },
+    {
+        "id": "555e97b8-c7ee-4fcd-a51d-eb619aae4bba",
+        "type": "crypto",
+        "symbol": "JUP",
+        "name": "Jupiter",
+        "sign": null
+    },
+    {
+        "id": "f6c3480b-08ad-4730-abbb-f027d7858d67",
+        "type": "crypto",
+        "symbol": "PYTH",
+        "name": "Pyth Network",
+        "sign": null
+    },
+    {
+        "id": "81fb8c10-16c8-43f5-8a52-dffd1a33d9c5",
+        "type": "crypto",
+        "symbol": "DYM",
+        "name": "Dymension",
+        "sign": null
+    },
+    {
+        "id": "59bdc3c8-d675-4502-a002-4aa4caf1cdd6",
+        "type": "crypto",
+        "symbol": "PIXEL",
+        "name": "Pixels",
+        "sign": null
+    },
+    {
+        "id": "c4f84ce5-c6c5-4071-83d2-468f6782ed36",
+        "type": "crypto",
+        "symbol": "STRK",
+        "name": "Strike",
+        "sign": null
+    },
+    {
+        "id": "1c2bbe75-9d71-4841-aa24-f24945c437e2",
+        "type": "crypto",
+        "symbol": "PORTAL",
+        "name": "Portal",
+        "sign": null
+    },
+    {
+        "id": "b3705100-ecb8-4591-9e32-e27880c3d2a6",
+        "type": "crypto",
+        "symbol": "PDA",
+        "name": "PlayDapp",
+        "sign": null
+    },
+    {
+        "id": "5172af21-01c4-422d-be5f-99bbff3c707d",
+        "type": "crypto",
+        "symbol": "AXL",
+        "name": "Axl Inu",
+        "sign": null
+    },
+    {
+        "id": "0bae8061-ef8a-4470-9fc6-8e2810da6593",
+        "type": "crypto",
+        "symbol": "WIF",
+        "name": "dogwifhat",
+        "sign": null
+    },
+    {
+        "id": "7fd0d128-ea9e-4b88-add3-fe9775f8052a",
+        "type": "crypto",
+        "symbol": "METIS",
+        "name": "Metis",
+        "sign": null
+    },
+    {
+        "id": "88f7f28a-b5c5-493e-a3ab-071ae68a3d7a",
+        "type": "fiat",
+        "symbol": "JPY",
+        "name": "Japanese Yen",
+        "sign": "\u00a5"
+    },
+    {
+        "id": "bfd044dd-0d59-434b-9f6e-bdd32f02eef8",
+        "type": "crypto",
+        "symbol": "AEVO",
+        "name": "Aevo",
+        "sign": null
+    },
+    {
+        "id": "643ad7d4-c397-4692-9f14-72069b9771b9",
+        "type": "crypto",
+        "symbol": "BOME",
+        "name": "BOOK OF MEME",
+        "sign": null
+    },
+    {
+        "id": "b248b342-e5b7-4943-9c23-73c91f91b75e",
+        "type": "crypto",
+        "symbol": "ETHFI",
+        "name": "ether.fi",
+        "sign": null
+    },
+    {
+        "id": "5f01b302-a9b5-4796-b235-a10f5baea9ef",
+        "type": "crypto",
+        "symbol": "ENA",
+        "name": "Ethena",
+        "sign": null
+    },
+    {
+        "id": "dd92dc9c-93be-4685-86b7-0834927eb662",
+        "type": "crypto",
+        "symbol": "W",
+        "name": "Wormhole",
+        "sign": null
+    },
+    {
+        "id": "751da19e-fc15-440d-ba40-07964f01e541",
+        "type": "crypto",
+        "symbol": "TNSR",
+        "name": "Tensor",
+        "sign": null
+    },
+    {
+        "id": "7e9a508b-3eaf-4967-ae34-60a99a098d0d",
+        "type": "crypto",
+        "symbol": "SAGA",
+        "name": "Saga",
+        "sign": null
+    },
+    {
+        "id": "6692e163-52bd-4f79-865b-222ba1f0ac87",
+        "type": "fiat",
+        "symbol": "MXN",
+        "name": "Mexican Peso",
+        "sign": "$"
+    },
+    {
+        "id": "f0195779-e6f8-403a-8401-20f48adea3ad",
+        "type": "fiat",
+        "symbol": "CZK",
+        "name": "Czech Koruna",
+        "sign": "K\u010d"
+    },
+    {
+        "id": "07235be1-0483-4d66-90ab-f7ea690b7f0b",
+        "type": "crypto",
+        "symbol": "TAO",
+        "name": "Bittensor",
+        "sign": null
+    },
+    {
+        "id": "300a7684-476b-4bb9-93d5-4ebc46f3f5d3",
+        "type": "crypto",
+        "symbol": "OMNI",
+        "name": "Omni",
+        "sign": null
+    },
+    {
+        "id": "40bec5a6-4617-437e-8094-ab7775edb539",
+        "type": "crypto",
+        "symbol": "REZ",
+        "name": "Renzo",
+        "sign": null
+    },
+    {
+        "id": "0ce2ed57-9e3a-450c-a38d-4c80e0ce1145",
+        "type": "crypto",
+        "symbol": "BB",
+        "name": "Baby Bali",
+        "sign": null
+    },
+    {
+        "id": "f928ed27-7dc3-4827-b0aa-cdd94d9b7ab2",
+        "type": "crypto",
+        "symbol": "NOT",
+        "name": "Notcoin",
+        "sign": null
+    },
+    {
+        "id": "c1945d60-cff6-4955-bf0e-eb0233d5ede8",
+        "type": "fiat",
+        "symbol": "COP",
+        "name": "Colombian Peso",
+        "sign": "$"
+    },
+    {
+        "id": "1866d8f1-6e45-48ed-8931-e8f4fd6fb74f",
+        "type": "crypto",
+        "symbol": "IO",
+        "name": "io.net",
+        "sign": null
+    },
+    {
+        "id": "64ea2b56-0cb4-4cce-a89d-feb8598fd336",
+        "type": "crypto",
+        "symbol": "ZK",
+        "name": "ZKsync",
+        "sign": null
+    },
+    {
+        "id": "057ea846-51e3-475a-995f-b6c08be3b967",
+        "type": "crypto",
+        "symbol": "LISTA",
+        "name": "Lista DAO",
+        "sign": null
+    },
+    {
+        "id": "88b08bb9-cdbc-4df7-8775-906439920fd3",
+        "type": "crypto",
+        "symbol": "ZRO",
+        "name": "LayerZero",
+        "sign": null
+    },
+    {
+        "id": "278d0928-349f-405e-b089-d95519199786",
+        "type": "crypto",
+        "symbol": "G",
+        "name": "Gravity (by Galxe)",
+        "sign": null
+    },
+    {
+        "id": "c05d048c-b881-4a45-928e-030543ec0291",
+        "type": "crypto",
+        "symbol": "BANANA",
+        "name": "ApeSwap",
+        "sign": null
+    },
+    {
+        "id": "58860608-a01f-4d30-86bd-a04a01b1abd0",
+        "type": "crypto",
+        "symbol": "RENDER",
+        "name": "Render",
+        "sign": null
+    },
+    {
+        "id": "ba5233ad-20dd-42c7-b470-48b205567c05",
+        "type": "crypto",
+        "symbol": "TON",
+        "name": "TON Token",
+        "sign": null
+    },
+    {
+        "id": "35982a43-d335-469b-af96-d44e1aa80b2c",
+        "type": "crypto",
+        "symbol": "DOGS",
+        "name": "Doggensnout Skeptic",
+        "sign": null
+    },
+    {
+        "id": "c9dae853-6d73-48aa-8c94-014b725fde69",
+        "type": "crypto",
+        "symbol": "EURI",
+        "name": "Eurite",
+        "sign": null
+    },
+    {
+        "id": "52a7313d-b69e-47e2-bf5c-a89474cb74fe",
+        "type": "crypto",
+        "symbol": "SLF",
+        "name": "Self Chain",
+        "sign": null
+    },
+    {
+        "id": "a5de3700-9915-4b12-99b0-889f336e089e",
+        "type": "crypto",
+        "symbol": "POL",
+        "name": "Polygon (prev. MATIC)",
+        "sign": null
+    },
+    {
+        "id": "61407a69-a809-4d0a-b81d-0272572a5bc4",
+        "type": "crypto",
+        "symbol": "NEIRO",
+        "name": "Neiro Solana (neirobropump.com)",
+        "sign": null
+    },
+    {
+        "id": "e38d2a70-1279-49bb-b7cc-1a1b1cd8be67",
+        "type": "crypto",
+        "symbol": "TURBO",
+        "name": "Turbo",
+        "sign": null
+    },
+    {
+        "id": "56462ded-f039-463e-9fdc-160108253e34",
+        "type": "crypto",
+        "symbol": "CATI",
+        "name": "Catizen",
+        "sign": null
+    },
+    {
+        "id": "76ef9ec4-776b-4dbc-b5b2-267a2ccb18d5",
+        "type": "crypto",
+        "symbol": "HMSTR",
+        "name": "Hamster Kombat",
+        "sign": null
+    },
+    {
+        "id": "8aae5ed9-44e9-4fae-967c-ceb0d939b641",
+        "type": "crypto",
+        "symbol": "EIGEN",
+        "name": "EigenLayer",
+        "sign": null
+    },
+    {
+        "id": "d32dd0d7-c2c8-41f6-b887-c3119b58049e",
+        "type": "crypto",
+        "symbol": "BNSOL",
+        "name": "Binance Staked SOL",
+        "sign": null
+    },
+    {
+        "id": "11d47cb9-eb27-4b60-a4d5-5c98542c31d5",
+        "type": "crypto",
+        "symbol": "SCR",
+        "name": "Scorum Coins",
+        "sign": null
+    },
+    {
+        "id": "e5fd223d-70a4-4842-9ed7-6f478f258c91",
+        "type": "crypto",
+        "symbol": "LUMIA",
+        "name": "Lumia",
+        "sign": null
+    },
+    {
+        "id": "4063b3d3-e792-4cb0-9aa9-0bdb39c1dbbd",
+        "type": "crypto",
+        "symbol": "KAIA",
+        "name": "Kaia",
+        "sign": null
+    },
+    {
+        "id": "75a2948a-f0a8-4085-b35b-77764b79bafd",
+        "type": "crypto",
+        "symbol": "COW",
+        "name": "CoinWind",
+        "sign": null
+    },
+    {
+        "id": "67966a9a-eb72-49fb-a4a1-cc439fcfb50c",
+        "type": "crypto",
+        "symbol": "CETUS",
+        "name": "Cetus Protocol",
+        "sign": null
+    },
+    {
+        "id": "fdd986cb-61e4-4d3a-8760-ccfee4855345",
+        "type": "crypto",
+        "symbol": "PNUT",
+        "name": "Peanut the Squirrel",
+        "sign": null
+    },
+    {
+        "id": "80b92934-b9c1-4bd9-8e2e-03d66cdb3044",
+        "type": "crypto",
+        "symbol": "ACT",
+        "name": "Achain",
+        "sign": null
+    },
+    {
+        "id": "231d7855-b29d-43ba-87fc-de8520180d14",
+        "type": "crypto",
+        "symbol": "USUAL",
+        "name": "Usual",
+        "sign": null
+    },
+    {
+        "id": "5b385e13-191f-41db-88c7-c7e9466fb0df",
+        "type": "crypto",
+        "symbol": "THE",
+        "name": "THENA",
+        "sign": null
+    },
+    {
+        "id": "bd0df7b7-46df-4159-a084-20f37f5c6b0e",
+        "type": "crypto",
+        "symbol": "ACX",
+        "name": "Across Protocol",
+        "sign": null
+    },
+    {
+        "id": "ffad7d0e-41da-4067-a752-ffa0cc07e6d4",
+        "type": "crypto",
+        "symbol": "ORCA",
+        "name": "Orca",
+        "sign": null
+    },
+    {
+        "id": "5b39744b-8c87-4c33-9fa8-6bddccf2449f",
+        "type": "crypto",
+        "symbol": "MOVE",
+        "name": "BlueMove",
+        "sign": null
+    },
+    {
+        "id": "d494a3f7-e576-463b-bdac-c14c547e4ea3",
+        "type": "crypto",
+        "symbol": "ME",
+        "name": "Magic Eden",
+        "sign": null
+    },
+    {
+        "id": "8a71ec8c-f0d9-4f99-bbfe-368385e8fa73",
+        "type": "crypto",
+        "symbol": "VANA",
+        "name": "Vana",
+        "sign": null
+    },
+    {
+        "id": "2f50f2d1-b24b-427a-9801-469e79d03fee",
+        "type": "crypto",
+        "symbol": "PENGU",
+        "name": "Pudgy Penguins",
+        "sign": null
+    },
+    {
+        "id": "6aa4f8f6-1c9d-4b2e-994a-8e4b09056928",
+        "type": "crypto",
+        "symbol": "BIO",
+        "name": "bioDAOs",
+        "sign": null
+    },
+    {
+        "id": "450a4f3c-7f82-4040-a135-83cea6855a22",
+        "type": "crypto",
+        "symbol": "D",
+        "name": "DAR Open Network",
+        "sign": null
+    },
+    {
+        "id": "76f45281-fdec-4594-a719-ca7cceb460c0",
+        "type": "crypto",
+        "symbol": "AIXBT",
+        "name": "aixbt",
+        "sign": null
+    },
+    {
+        "id": "f20718f5-e47d-44a2-83fa-c1c6201a0b1d",
+        "type": "crypto",
+        "symbol": "CGPT",
+        "name": "ChainGPT",
+        "sign": null
+    },
+    {
+        "id": "b0360a8e-7e40-4604-9fd6-64d80316b699",
+        "type": "crypto",
+        "symbol": "COOKIE",
+        "name": "Cookie DAO",
+        "sign": null
+    },
+    {
+        "id": "3a85fbf7-3ecc-49dc-b427-b9e5e2caca8f",
+        "type": "crypto",
+        "symbol": "S",
+        "name": "Sonic",
+        "sign": null
+    },
+    {
+        "id": "fb89fd64-5b16-4a51-a120-714464957cc9",
+        "type": "crypto",
+        "symbol": "SOLV",
+        "name": "Solv Protocol",
+        "sign": null
+    },
+    {
+        "id": "d1efef85-0d3c-4f89-a305-e7c51ffa2283",
+        "type": "crypto",
+        "symbol": "TRUMP",
+        "name": "FreeTrump",
+        "sign": null
+    },
+    {
+        "id": "82847526-cb2f-4d26-9877-9bda05266f62",
+        "type": "crypto",
+        "symbol": "ANIME",
+        "name": "Anime (animeonbase.art)",
+        "sign": null
+    },
+    {
+        "id": "08cf1077-600a-4d85-b30e-093cf20290db",
+        "type": "crypto",
+        "symbol": "BERA",
+        "name": "Berachain",
+        "sign": null
+    },
+    {
+        "id": "0eaf4c31-7931-4c83-b7ad-4cd263dc9881",
+        "type": "crypto",
+        "symbol": "TST",
+        "name": "Teleport System Token",
+        "sign": null
+    },
+    {
+        "id": "f70d308c-1f79-47ef-b0ab-df21bda3f31b",
+        "type": "crypto",
+        "symbol": "LAYER",
+        "name": "UniLayer",
+        "sign": null
+    },
+    {
+        "id": "c90c7f2e-1483-4eb1-b31d-3b089580f311",
+        "type": "crypto",
+        "symbol": "HEI",
+        "name": "Heima",
+        "sign": null
+    },
+    {
+        "id": "c236a440-e562-4d9b-b0fa-13024ca44fcd",
+        "type": "crypto",
+        "symbol": "KAITO",
+        "name": "KAITO",
+        "sign": null
+    },
+    {
+        "id": "7f2103ab-0eea-4008-8992-07388bde5d19",
+        "type": "crypto",
+        "symbol": "SHELL",
+        "name": "MyShell",
+        "sign": null
+    },
+    {
+        "id": "20e9a1d4-1446-41fc-a246-008246243bfb",
+        "type": "crypto",
+        "symbol": "RED",
+        "name": "RedStone",
+        "sign": null
+    },
+    {
+        "id": "0e8f9e5a-9700-4e59-bccb-a9b21bcb30ca",
+        "type": "crypto",
+        "symbol": "GPS",
+        "name": "GoPlus Security",
+        "sign": null
+    },
+    {
+        "id": "2a7089f5-1dca-4c60-b0e7-6e7bde70c423",
+        "type": "crypto",
+        "symbol": "EPIC",
+        "name": "Epic Cash",
+        "sign": null
+    },
+    {
+        "id": "751795c3-d42c-4cb5-bd6c-a7d63d32d289",
+        "type": "crypto",
+        "symbol": "BMT",
+        "name": "Bubblemaps",
+        "sign": null
+    },
+    {
+        "id": "7b7ccb32-ee0b-4b1b-891a-0eebd612879c",
+        "type": "crypto",
+        "symbol": "FORM",
+        "name": "Four",
+        "sign": null
+    },
+    {
+        "id": "2f7b3f5c-2b8d-493a-9036-346ebca8bc03",
+        "type": "crypto",
+        "symbol": "XUSD",
+        "name": "xUSD Token",
+        "sign": null
+    },
+    {
+        "id": "9344f783-4cf2-4cf2-8a1b-db2923edd558",
+        "type": "crypto",
+        "symbol": "NIL",
+        "name": "Nillion",
+        "sign": null
+    },
+    {
+        "id": "2ac8bb8f-972a-4552-9efa-2340efb49c8f",
+        "type": "crypto",
+        "symbol": "PARTI",
+        "name": "Particle Network",
+        "sign": null
+    },
+    {
+        "id": "4cdb1cdb-cc0a-4e24-a5a1-7f157e504891",
+        "type": "crypto",
+        "symbol": "MUBARAK",
+        "name": "Mubarak",
+        "sign": null
+    },
+    {
+        "id": "3e9991fe-7496-40af-9a44-6651d16f7aff",
+        "type": "crypto",
+        "symbol": "TUT",
+        "name": "Tutellus",
+        "sign": null
+    },
+    {
+        "id": "c5e01b2a-9106-4a27-bc06-e566389d65ac",
+        "type": "crypto",
+        "symbol": "BANANAS31",
+        "name": "Banana For Scale",
+        "sign": null
+    },
+    {
+        "id": "406e9350-a615-4ccc-b585-575256ee1bdd",
+        "type": "crypto",
+        "symbol": "GUN",
+        "name": "GUNZ",
+        "sign": null
+    },
+    {
+        "id": "0b882c47-2592-4dd3-ae4c-244e1fb5a20d",
+        "type": "crypto",
+        "symbol": "BABY",
+        "name": "BabySwap",
+        "sign": null
+    },
+    {
+        "id": "13413a3a-6d65-4444-ad0d-714f03697546",
+        "type": "crypto",
+        "symbol": "ONDO",
+        "name": "Ondo",
+        "sign": null
+    },
+    {
+        "id": "45798280-7940-440a-ae8d-9f18d3a24a82",
+        "type": "crypto",
+        "symbol": "BIGTIME",
+        "name": "Big Time",
+        "sign": null
+    },
+    {
+        "id": "56a15ef1-8bb5-492e-ba47-4ac3db4aa4d1",
+        "type": "crypto",
+        "symbol": "VIRTUAL",
+        "name": "Virtuals Protocol",
+        "sign": null
+    },
+    {
+        "id": "6d4a07b8-9e2c-466d-b9d1-22a5dc47cce2",
+        "type": "crypto",
+        "symbol": "KERNEL",
+        "name": "KernelDAO",
+        "sign": null
+    },
+    {
+        "id": "fc217583-1618-4a62-bdd2-6555f698547d",
+        "type": "crypto",
+        "symbol": "WCT",
+        "name": "WalletConnect Token",
+        "sign": null
+    },
+    {
+        "id": "9d75a011-25a0-480b-9d60-2cc1f030cb45",
+        "type": "crypto",
+        "symbol": "HYPER",
+        "name": "Hyperlane",
+        "sign": null
+    },
+    {
+        "id": "9e7849d5-2479-4ca6-b485-d3804a06baf0",
+        "type": "crypto",
+        "symbol": "INIT",
+        "name": "Initia",
+        "sign": null
+    },
+    {
+        "id": "47b75359-5e25-47fb-8115-da5111935d86",
+        "type": "crypto",
+        "symbol": "SIGN",
+        "name": "Sign",
+        "sign": null
+    },
+    {
+        "id": "b9952334-74a9-4c43-87c0-d18620904b85",
+        "type": "crypto",
+        "symbol": "STO",
+        "name": "StakeStone",
+        "sign": null
+    },
+    {
+        "id": "d08f20ab-143f-494b-a24e-15f2570e0126",
+        "type": "crypto",
+        "symbol": "SYRUP",
+        "name": "Maple Finance",
+        "sign": null
+    },
+    {
+        "id": "6cc4a816-2dfc-491b-b03b-676eeb45faa5",
+        "type": "crypto",
+        "symbol": "KMNO",
+        "name": "Kamino Finance",
+        "sign": null
+    },
+    {
+        "id": "1b4ad102-fab8-439f-aba9-9ca2e6bdc0ec",
+        "type": "crypto",
+        "symbol": "SXT",
+        "name": "Space and Time",
+        "sign": null
+    },
+    {
+        "id": "e4762d32-bfe3-40f1-b740-f0b7f930b9e5",
+        "type": "crypto",
+        "symbol": "NXPC",
+        "name": "NEXPACE",
+        "sign": null
+    },
+    {
+        "id": "1c8cc4ae-58c5-467c-aa42-9c9269ea0c73",
+        "type": "crypto",
+        "symbol": "AWE",
+        "name": "AWE",
+        "sign": null
+    },
+    {
+        "id": "3f6fa4c5-4f00-4dbc-94be-b7b2844d07f4",
+        "type": "crypto",
+        "symbol": "HAEDAL",
+        "name": "Haedal Protocol",
+        "sign": null
+    },
+    {
+        "id": "ba0785c5-bd54-4cb3-9307-715324b1a9d5",
+        "type": "crypto",
+        "symbol": "USD1",
+        "name": "World Liberty Financial USD",
+        "sign": null
+    },
+    {
+        "id": "96a48355-2759-429b-a7d3-7c774a517fe4",
+        "type": "crypto",
+        "symbol": "HUMA",
+        "name": "Huma Finance",
+        "sign": null
+    },
+    {
+        "id": "1feebb85-dcdf-4d57-99f8-aa12776f39e2",
+        "type": "crypto",
+        "symbol": "A",
+        "name": "Vaulta",
+        "sign": null
+    },
+    {
+        "id": "4fde9403-7095-4014-89ef-5cc66bf724f5",
+        "type": "crypto",
+        "symbol": "SOPH",
+        "name": "SophiaVerse",
+        "sign": null
+    },
+    {
+        "id": "8bf926e7-9512-4cca-a31e-2ba27c4eff96",
+        "type": "crypto",
+        "symbol": "RESOLV",
+        "name": "Resolv",
+        "sign": null
+    },
+    {
+        "id": "ed979ac3-770e-4811-8aed-efc8bca7d8b2",
+        "type": "crypto",
+        "symbol": "HOME",
+        "name": "OtterHome",
+        "sign": null
+    },
+    {
+        "id": "ca0c521c-6586-4c43-a9d7-8eab58bdc6e5",
+        "type": "crypto",
+        "symbol": "SPK",
+        "name": "Spark",
+        "sign": null
+    },
+    {
+        "id": "c1672e4b-63e2-4e44-8b4e-57347d1d2528",
+        "type": "crypto",
+        "symbol": "NEWT",
+        "name": "Newton Protocol",
+        "sign": null
+    },
+    {
+        "id": "1ffeb0d8-b255-49ca-811c-9d76b0e02bb7",
+        "type": "crypto",
+        "symbol": "SAHARA",
+        "name": "Sahara AI",
+        "sign": null
+    },
+    {
+        "id": "eea5f68d-b5ef-470d-924a-49ffe80280bc",
+        "type": "crypto",
+        "symbol": "LA",
+        "name": "LATOKEN",
+        "sign": null
+    },
+    {
+        "id": "0abcaca2-e423-4823-b0fc-12e82b2a2ce4",
+        "type": "crypto",
+        "symbol": "ERA",
+        "name": "Era Token (Era7)",
+        "sign": null
+    },
+    {
+        "id": "47e153db-8e3d-4b2a-93b4-33fb88c680d5",
+        "type": "crypto",
+        "symbol": "C",
+        "name": "CROAK",
+        "sign": null
+    },
+    {
+        "id": "e5f5b7b2-1193-49c7-abbd-03894c7f8a3b",
+        "type": "crypto",
+        "symbol": "TREE",
+        "name": "Tree",
+        "sign": null
+    },
+    {
+        "id": "02d45bd6-61ee-4e65-8c0a-f2505e25f029",
+        "type": "crypto",
+        "symbol": "A2Z",
+        "name": "Arena-Z",
+        "sign": null
+    },
+    {
+        "id": "b73a8e61-795f-407c-b428-48a5b7f0307f",
+        "type": "crypto",
+        "symbol": "TOWNS",
+        "name": "Towns",
+        "sign": null
+    },
+    {
+        "id": "9e4e5cdc-6502-4839-8120-3b9c45096183",
+        "type": "crypto",
+        "symbol": "PROVE",
+        "name": "Succinct",
+        "sign": null
+    },
+    {
+        "id": "2f462766-a8a1-41cf-afd3-00562a883ac2",
+        "type": "crypto",
+        "symbol": "BFUSD",
+        "name": "BFUSD",
+        "sign": null
+    },
+    {
+        "id": "f2b6b427-0cb3-42ac-a90b-6815a8a84490",
+        "type": "crypto",
+        "symbol": "PLUME",
+        "name": "Plume",
+        "sign": null
+    },
+    {
+        "id": "2a5f5a94-73d5-4439-9f6b-5f98428e4d6e",
+        "type": "crypto",
+        "symbol": "DOLO",
+        "name": "Dolomite",
+        "sign": null
+    },
+    {
+        "id": "f0440ecc-ee38-4608-8f74-434837be85ab",
+        "type": "crypto",
+        "symbol": "MITO",
+        "name": "Mitosis",
+        "sign": null
+    },
+    {
+        "id": "2cda74ff-2438-42ed-af23-9d91c8a2784f",
+        "type": "crypto",
+        "symbol": "WLFI",
+        "name": "World Liberty Financial (wlfi.club)",
+        "sign": null
+    },
+    {
+        "id": "7f23096e-ee3f-43c8-86df-ffa2a54f3ab2",
+        "type": "crypto",
+        "symbol": "SOMI",
+        "name": "Somnia",
+        "sign": null
+    },
+    {
+        "id": "74b4ce2c-c9c1-4e7d-867a-19dbfe8633d3",
+        "type": "crypto",
+        "symbol": "OPEN",
+        "name": "OpenLedger",
+        "sign": null
+    },
+    {
+        "id": "b639c030-9d39-4838-a335-ad1911e4adac",
+        "type": "crypto",
+        "symbol": "LINEA",
+        "name": "Linea",
+        "sign": null
+    },
+    {
+        "id": "dcc33cc3-3679-474f-9145-09e673e67bb1",
+        "type": "crypto",
+        "symbol": "HOLO",
+        "name": "Holoworld AI",
+        "sign": null
+    },
+    {
+        "id": "a3c140b2-a10d-4988-849d-d3d0cc14e4f4",
+        "type": "crypto",
+        "symbol": "PUMP",
+        "name": "PUMP",
+        "sign": null
+    },
+    {
+        "id": "cd3a02ce-6d4f-433f-8338-a11c6fda17b5",
+        "type": "crypto",
+        "symbol": "AVNT",
+        "name": "Avantis",
+        "sign": null
+    },
+    {
+        "id": "99bc2601-bdde-4906-a390-6dba5725b4e8",
+        "type": "crypto",
+        "symbol": "ZKC",
+        "name": "Boundless",
+        "sign": null
+    },
+    {
+        "id": "ed91cdd9-f142-475f-8b40-144bbe81c4f5",
+        "type": "crypto",
+        "symbol": "SKY",
+        "name": "Skycoin",
+        "sign": null
+    },
+    {
+        "id": "e65ac69e-d003-4d98-a39e-eb8346531d55",
+        "type": "crypto",
+        "symbol": "BARD",
+        "name": "Lombard",
+        "sign": null
+    },
+    {
+        "id": "10c5a2b0-6edf-41a5-b47f-9b8753e7041d",
+        "type": "crypto",
+        "symbol": "0G",
+        "name": "0G",
+        "sign": null
+    },
+    {
+        "id": "7b973554-6da6-4319-a8d5-574424daad6d",
+        "type": "crypto",
+        "symbol": "HEMI",
+        "name": "Hemi",
+        "sign": null
+    },
+    {
+        "id": "40701c8b-d397-4609-bccf-e771cf9d41da",
+        "type": "crypto",
+        "symbol": "XPL",
+        "name": "Plasma",
+        "sign": null
+    },
+    {
+        "id": "4e5fe9dc-d681-4494-b8c5-1ec6b1baf66e",
+        "type": "crypto",
+        "symbol": "MIRA",
+        "name": "Chains of War",
+        "sign": null
+    },
+    {
+        "id": "d9b095a3-4f5b-4c4b-b78c-8420c835de5d",
+        "type": "crypto",
+        "symbol": "FF",
+        "name": "Falcon Finance",
+        "sign": null
+    },
+    {
+        "id": "66328179-23ee-403b-8734-de9d2dc3a5a1",
+        "type": "crypto",
+        "symbol": "EDEN",
+        "name": "Eden",
+        "sign": null
+    },
+    {
+        "id": "64076a15-975a-4dde-9849-3ecdfafb0e11",
+        "type": "crypto",
+        "symbol": "NOM",
+        "name": "Nomina",
+        "sign": null
+    },
+    {
+        "id": "6a6f8358-931e-41b1-8d07-b055159cb497",
+        "type": "crypto",
+        "symbol": "2Z",
+        "name": "DoubleZero",
+        "sign": null
+    },
+    {
+        "id": "78ccecd1-dcbf-4b67-bd56-fddba1b45ffd",
+        "type": "crypto",
+        "symbol": "MORPHO",
+        "name": "Morpho",
+        "sign": null
+    },
+    {
+        "id": "17904d08-108f-4b81-8807-f98d1dff267f",
+        "type": "crypto",
+        "symbol": "ASTER",
+        "name": "Aster",
+        "sign": null
+    },
+    {
+        "id": "14e416d1-a595-4d0d-9c12-d732a538a0cc",
+        "type": "crypto",
+        "symbol": "WAL",
+        "name": "Walrus",
+        "sign": null
+    },
+    {
+        "id": "a847c0ba-4083-446e-81bd-146fa132f2e2",
+        "type": "crypto",
+        "symbol": "EUL",
+        "name": "Euler",
+        "sign": null
+    },
+    {
+        "id": "6a98d7bf-16d9-49bc-acfd-442d4c52087e",
+        "type": "crypto",
+        "symbol": "ENSO",
+        "name": "Enso",
+        "sign": null
+    },
+    {
+        "id": "6b7b0fe7-1d77-4749-8d54-5d9440af8caf",
+        "type": "crypto",
+        "symbol": "YB",
+        "name": "YieldBasis",
+        "sign": null
+    },
+    {
+        "id": "05ebbc9c-4247-4777-b00f-0a15e6828c4f",
+        "type": "crypto",
+        "symbol": "ZBT",
+        "name": "ZEROBASE",
+        "sign": null
+    },
+    {
+        "id": "b1c7d6c4-8f97-4640-b947-ad5b771f0d88",
+        "type": "crypto",
+        "symbol": "TURTLE",
+        "name": "Turtle",
+        "sign": null
+    },
+    {
+        "id": "977d1e88-00ca-426e-bb34-90ccbc546a27",
+        "type": "crypto",
+        "symbol": "GIGGLE",
+        "name": "Giggle Fund",
+        "sign": null
+    },
+    {
+        "id": "62c5ca26-daac-4a06-947d-4da84e202e2e",
+        "type": "crypto",
+        "symbol": "F",
+        "name": "SynFutures",
+        "sign": null
+    },
+    {
+        "id": "c2f6c8b0-b2de-4b69-8fee-7a4bc4b5eb21",
+        "type": "crypto",
+        "symbol": "KITE",
+        "name": "Kite",
+        "sign": null
+    },
+    {
+        "id": "7e96c96c-3e77-4580-a309-842d0a13b219",
+        "type": "crypto",
+        "symbol": "MMT",
+        "name": "Momentum",
+        "sign": null
+    },
+    {
+        "id": "5d57eee5-ed6f-4718-a97d-79ad9191a766",
+        "type": "crypto",
+        "symbol": "SAPIEN",
+        "name": "Sapien",
+        "sign": null
+    },
+    {
+        "id": "c8dda8fe-1b10-44d7-8c72-e55a45be1c7d",
+        "type": "crypto",
+        "symbol": "ALLO",
+        "name": "Allora",
+        "sign": null
+    },
+    {
+        "id": "4799dadf-40e3-4185-96e3-e75d3a1f9eee",
+        "type": "crypto",
+        "symbol": "BANK",
+        "name": "Bankcoin",
+        "sign": null
+    },
+    {
+        "id": "2fea7ab1-74aa-4cb6-9143-dfc635a71809",
+        "type": "crypto",
+        "symbol": "MET",
+        "name": "Metronome",
+        "sign": null
+    },
+    {
+        "id": "a8c9b9b8-6dc6-4eb8-b786-74591da9e83f",
+        "type": "fiat",
+        "symbol": "USD",
+        "name": "United States Dollar",
+        "sign": "$"
+    },
+    {
+        "id": "a6fefc16-62b3-4da8-bec4-21c30eeb468a",
+        "type": "fiat",
+        "symbol": "IDR",
+        "name": "Indonesian Rupiah",
+        "sign": "Rp"
+    },
+    {
+        "id": "5ecb60dd-0918-48f9-87af-63550d25ff4c",
+        "type": "crypto",
+        "symbol": "AT",
+        "name": "APRO",
+        "sign": null
+    }
+]
