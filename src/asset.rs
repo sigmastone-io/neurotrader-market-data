@@ -1,3 +1,6 @@
+use core::str;
+use std::hash::Hash;
+
 use serde::Deserialize;
 
 use crate::Id;
@@ -10,50 +13,120 @@ pub enum AssetType {
     Stock,
 }
 
-#[derive(Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub struct Asset {
+#[derive(Deserialize, Clone, Debug, Eq)]
+pub struct FiatAsset {
     id: Id,
     symbol: String,
     name: String,
-    #[serde(rename = "type")]
-    asset_type: AssetType,
+    sign: String,
+    // iso_4217: String,
+    // iso_4217_numeric: u16,
+}
+
+impl PartialEq for FiatAsset {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id
+    }
+}
+
+#[derive(Deserialize, Clone, Debug, Eq)]
+pub struct CryptoAsset {
+    id: Id,
+    symbol: String,
+    name: String,
     sign: Option<String>,
 }
 
+impl PartialEq for CryptoAsset {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id
+    }
+}
+
+#[derive(Deserialize, Clone, Debug, Eq)]
+pub struct StockAsset {
+    id: Id,
+    symbol: String,
+    name: String,
+    // isin: String,
+}
+
+impl PartialEq for StockAsset {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id
+    }
+}
+
+#[derive(Deserialize, Clone, Eq, Debug)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Asset {
+    #[serde(rename = "fiat")]
+    Fiat(FiatAsset),
+    #[serde(rename = "crypto")]
+    Crypto(CryptoAsset),
+    #[serde(rename = "stock")]
+    Stock(StockAsset),
+}
+
+impl Hash for Asset {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        match self {
+            Asset::Fiat(a) => a.id.hash(state),
+            Asset::Crypto(a) => a.id.hash(state),
+            Asset::Stock(a) => a.id.hash(state),
+        }
+    }
+}
+
+impl PartialEq for Asset {
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Asset::Fiat(a), Asset::Fiat(b)) => a.id == b.id,
+            (Asset::Crypto(a), Asset::Crypto(b)) => a.id == b.id,
+            (Asset::Stock(a), Asset::Stock(b)) => a.id == b.id,
+            _ => false,
+        }
+    }
+}
+
 impl Asset {
-    pub fn new(
-        id: Id,
-        symbol: String,
-        name: String,
-        asset_type: AssetType,
-        sign: Option<String>,
-    ) -> Self {
-        Asset {
-            id,
-            symbol,
-            name,
-            asset_type,
-            sign,
+    pub fn id(&self) -> &Id {
+        match self {
+            Asset::Fiat(a) => &a.id,
+            Asset::Crypto(a) => &a.id,
+            Asset::Stock(a) => &a.id,
         }
     }
 
-    pub fn id(&self) -> &Id {
-        &self.id
-    }
-
     pub fn symbol(&self) -> &str {
-        &self.symbol
+        match self {
+            Asset::Fiat(a) => &a.symbol,
+            Asset::Crypto(a) => &a.symbol,
+            Asset::Stock(a) => &a.symbol,
+        }
     }
 
     pub fn name(&self) -> &str {
-        &self.name
+        match self {
+            Asset::Fiat(a) => &a.name,
+            Asset::Crypto(a) => &a.name,
+            Asset::Stock(a) => &a.name,
+        }
     }
 
     pub fn asset_type(&self) -> &AssetType {
-        &self.asset_type
+        match self {
+            Asset::Fiat(_) => &AssetType::Fiat,
+            Asset::Crypto(_) => &AssetType::Crypto,
+            Asset::Stock(_) => &AssetType::Stock,
+        }
     }
 
     pub fn sign(&self) -> Option<&String> {
-        self.sign.as_ref()
+        match self {
+            Asset::Fiat(a) => Some(&a.sign),
+            Asset::Crypto(a) => a.sign.as_ref(),
+            Asset::Stock(_) => None,
+        }
     }
 }

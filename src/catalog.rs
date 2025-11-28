@@ -11,14 +11,26 @@ pub struct Catalog {
     ticker_symbol: HashMap<String, usize>,
 }
 
-#[derive(Debug)]
-pub struct CatalogError;
+#[derive(Debug, thiserror::Error)]
+#[error("Failed to load catalog data")]
+pub enum CatalogError {
+    #[error("Serializer error: {0}")]
+    SerializerError(String),
+    #[error("Invalid asset data: {0}")]
+    InvalidAssetData(#[from] serde_json::Error),
+    #[error("Invalid ticker data")]
+    InvalidTickerData,
+    #[error("Asset not found")]
+    AssetNotFound,
+    #[error("Ticker not found")]
+    TickerNotFound,
+}
 
 impl Catalog {
     pub fn new() -> Result<Self, CatalogError> {
         // Initialize from symbol info data
         let assets = serde_json::from_str::<Vec<Asset>>(include_str!("../data/v2/assets.json"))
-            .map_err(|_| CatalogError)?;
+            .map_err(|e| CatalogError::SerializerError(e.to_string()))?;
 
         let mut asset_ids = HashMap::new();
         let mut asset_symbols = HashMap::new();
@@ -30,7 +42,7 @@ impl Catalog {
 
         // Initialize from ticker data
         let tickers = serde_json::from_str::<Vec<Ticker>>(include_str!("../data/v2/tickers.json"))
-            .map_err(|_| CatalogError)?;
+            .map_err(|e| CatalogError::SerializerError(e.to_string()))?;
 
         let mut ticker_ids = HashMap::new();
         let mut ticker_symbols = HashMap::new();
