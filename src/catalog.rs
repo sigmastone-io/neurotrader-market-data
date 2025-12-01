@@ -1,13 +1,13 @@
 use std::collections::HashMap;
 
-use crate::{Asset, Id, ticker::Ticker};
+use crate::{Asset, AssetId, TickerId, ticker::Ticker};
 
 pub struct Catalog {
     assets: Vec<Asset>,
-    asset_id: HashMap<Id, usize>,
+    asset_id: HashMap<AssetId, usize>,
     asset_symbol: HashMap<String, usize>,
     tickers: Vec<Ticker>,
-    ticker_id: HashMap<Id, usize>,
+    ticker_id: HashMap<TickerId, usize>,
     ticker_symbol: HashMap<String, usize>,
 }
 
@@ -68,7 +68,7 @@ impl Catalog {
     }
 
     /// Get asset by its unique identifier
-    pub fn get_asset_by_id(&self, id: &Id) -> Option<&Asset> {
+    pub fn get_asset_by_id(&self, id: &AssetId) -> Option<&Asset> {
         self.asset_id
             .get(id)
             .and_then(|&index| self.assets.get(index))
@@ -87,7 +87,7 @@ impl Catalog {
     }
 
     /// Get ticker by its unique identifier
-    pub fn get_ticker_by_id(&self, id: &Id) -> Option<&Ticker> {
+    pub fn get_ticker_by_id(&self, id: &TickerId) -> Option<&Ticker> {
         self.ticker_id
             .get(id)
             .and_then(|&index| self.tickers.get(index))

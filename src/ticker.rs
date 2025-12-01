@@ -1,19 +1,19 @@
 use serde::Deserialize;
 
-use crate::Id;
+use crate::{AssetId, TickerId};
 
 #[derive(Deserialize, Clone, Eq)]
 pub struct Ticker {
-    id: Id,
+    id: TickerId,
     symbol: String,
-    base: Id,
-    quote: Id,
+    base: AssetId,
+    quote: AssetId,
     market: String,
     broker: String,
 }
 
 impl Ticker {
-    pub fn id(&self) -> &Id {
+    pub fn id(&self) -> &TickerId {
         &self.id
     }
 
@@ -21,11 +21,11 @@ impl Ticker {
         &self.symbol
     }
 
-    pub fn base(&self) -> &Id {
+    pub fn base(&self) -> &AssetId {
         &self.base
     }
 
-    pub fn quote(&self) -> &Id {
+    pub fn quote(&self) -> &AssetId {
         &self.quote
     }
 

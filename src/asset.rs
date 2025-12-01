@@ -3,7 +3,7 @@ use std::hash::Hash;
 
 use serde::{Deserialize, Serialize};
 
-use crate::Id;
+use crate::AssetId;
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 #[serde(rename_all = "snake_case")]
@@ -15,7 +15,7 @@ pub enum AssetType {
 
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct FiatAsset {
-    id: Id,
+    id: AssetId,
     symbol: String,
     name: String,
     sign: String,
@@ -24,7 +24,7 @@ pub struct FiatAsset {
 }
 
 impl FiatAsset {
-    pub fn new(id: Id, symbol: String, name: String, sign: String) -> Self {
+    pub fn new(id: AssetId, symbol: String, name: String, sign: String) -> Self {
         Self {
             id,
             symbol,
@@ -42,14 +42,14 @@ impl PartialEq for FiatAsset {
 
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct CryptoAsset {
-    id: Id,
+    id: AssetId,
     symbol: String,
     name: String,
     sign: Option<String>,
 }
 
 impl CryptoAsset {
-    pub fn new(id: Id, symbol: String, name: String, sign: Option<String>) -> Self {
+    pub fn new(id: AssetId, symbol: String, name: String, sign: Option<String>) -> Self {
         Self {
             id,
             symbol,
@@ -67,14 +67,14 @@ impl PartialEq for CryptoAsset {
 
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct StockAsset {
-    id: Id,
+    id: AssetId,
     symbol: String,
     name: String,
     // isin: String,
 }
 
 impl StockAsset {
-    pub fn new(id: Id, symbol: String, name: String) -> Self {
+    pub fn new(id: AssetId, symbol: String, name: String) -> Self {
         Self { id, symbol, name }
     }
 }
@@ -118,7 +118,7 @@ impl PartialEq for Asset {
 }
 
 impl Asset {
-    pub fn id(&self) -> &Id {
+    pub fn id(&self) -> &AssetId {
         match self {
             Asset::Fiat(a) => &a.id,
             Asset::Crypto(a) => &a.id,
