@@ -1,11 +1,11 @@
 use core::str;
 use std::hash::Hash;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::Id;
 
-#[derive(Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 #[serde(rename_all = "snake_case")]
 pub enum AssetType {
     Fiat,
@@ -13,7 +13,7 @@ pub enum AssetType {
     Stock,
 }
 
-#[derive(Deserialize, Clone, Debug, Eq)]
+#[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct FiatAsset {
     id: Id,
     symbol: String,
@@ -23,18 +23,40 @@ pub struct FiatAsset {
     // iso_4217_numeric: u16,
 }
 
+impl FiatAsset {
+    pub fn new(id: Id, symbol: String, name: String, sign: String) -> Self {
+        Self {
+            id,
+            symbol,
+            name,
+            sign,
+        }
+    }
+}
+
 impl PartialEq for FiatAsset {
     fn eq(&self, other: &Self) -> bool {
         self.id == other.id
     }
 }
 
-#[derive(Deserialize, Clone, Debug, Eq)]
+#[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct CryptoAsset {
     id: Id,
     symbol: String,
     name: String,
     sign: Option<String>,
+}
+
+impl CryptoAsset {
+    pub fn new(id: Id, symbol: String, name: String, sign: Option<String>) -> Self {
+        Self {
+            id,
+            symbol,
+            name,
+            sign,
+        }
+    }
 }
 
 impl PartialEq for CryptoAsset {
@@ -43,12 +65,18 @@ impl PartialEq for CryptoAsset {
     }
 }
 
-#[derive(Deserialize, Clone, Debug, Eq)]
+#[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct StockAsset {
     id: Id,
     symbol: String,
     name: String,
     // isin: String,
+}
+
+impl StockAsset {
+    pub fn new(id: Id, symbol: String, name: String) -> Self {
+        Self { id, symbol, name }
+    }
 }
 
 impl PartialEq for StockAsset {
@@ -57,7 +85,7 @@ impl PartialEq for StockAsset {
     }
 }
 
-#[derive(Deserialize, Clone, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, Eq, Debug)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Asset {
     #[serde(rename = "fiat")]
