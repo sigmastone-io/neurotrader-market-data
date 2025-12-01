@@ -3,7 +3,11 @@ use std::hash::Hash;
 
 use serde::{Deserialize, Serialize};
 
-use crate::AssetId;
+mod id {
+    use neurotrader_id_type::id_type;
+    id_type!(AssetId);
+}
+pub use id::AssetId;
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 #[serde(rename_all = "snake_case")]

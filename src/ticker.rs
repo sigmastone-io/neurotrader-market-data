@@ -1,6 +1,12 @@
 use serde::Deserialize;
 
-use crate::{AssetId, TickerId};
+use crate::AssetId;
+
+mod id {
+    use neurotrader_id_type::id_type;
+    id_type!(TickerId);
+}
+pub use id::TickerId;
 
 #[derive(Deserialize, Clone, Eq)]
 pub struct Ticker {

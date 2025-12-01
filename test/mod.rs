@@ -1,2 +1,1 @@
-mod assets;
 mod catalog;
