@@ -4,7 +4,7 @@ use std::hash::Hash;
 use serde::{Deserialize, Serialize};
 
 mod id {
-    use neurotrader_id_type::id_type;
+    use id_type::id_type;
     id_type!(AssetId);
 }
 pub use id::AssetId;
