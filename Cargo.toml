@@ -15,9 +15,9 @@ version = "1.0.228"
 features = ["serde", "v4", "zerocopy"]
 version = "1.18.1"
 
-[dependencies.neurotrader-id-type]
-path = "../neurotrader-id-type"
-version = "0.1.0"
+[dependencies.id-type]
+branch = "dev"
+git = "ssh://git@github.com/soroush/id-type.git"
 
 [lib]
 crate-type = ["lib"]
