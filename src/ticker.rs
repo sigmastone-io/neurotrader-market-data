@@ -1,4 +1,4 @@
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::AssetId;
 
@@ -8,7 +8,7 @@ mod id {
 }
 pub use id::TickerId;
 
-#[derive(Deserialize, Clone, Eq)]
+#[derive(Serialize, Deserialize, Clone, Eq)]
 pub struct Ticker {
     id: TickerId,
     symbol: String,
