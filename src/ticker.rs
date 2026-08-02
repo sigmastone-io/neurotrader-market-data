@@ -44,6 +44,8 @@ impl Ticker {
     pub fn broker(&self) -> &str {
         &self.broker
     }
+    
+    pub fn provider(&self) -> &HistoricalDataProvider {&self.provider}
 }
 
 impl PartialEq for Ticker {
