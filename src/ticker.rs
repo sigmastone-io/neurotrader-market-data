@@ -7,6 +7,7 @@ mod id {
     id_type!(TickerId);
 }
 pub use id::TickerId;
+use crate::historical_data_provider::HistoricalDataProvider;
 
 #[derive(Serialize, Deserialize, Clone, Eq)]
 pub struct Ticker {
@@ -16,6 +17,7 @@ pub struct Ticker {
     quote: AssetId,
     market: String,
     broker: String,
+    provider: HistoricalDataProvider,
 }
 
 impl Ticker {
