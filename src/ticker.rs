@@ -21,7 +21,9 @@ pub struct Ticker {
     pub(crate) base: AssetId,
     pub(crate) quote: AssetId,
     pub(crate) market: Market,
-    pub(crate) broker: Broker,
+    /// `None` for a ticker that reached the catalog through a data provider
+    /// rather than a venue you can trade through — every EODHD ticker.
+    pub(crate) broker: Option<Broker>,
     pub(crate) provider: HistoricalDataProvider,
     /// Filled in by the build script for tickers in the compiled catalog, so
     /// resolving `base` costs a pointer load instead of a hash lookup. A ticker
@@ -53,8 +55,8 @@ impl Ticker {
         &self.market
     }
 
-    pub fn broker(&self) -> &Broker {
-        &self.broker
+    pub fn broker(&self) -> Option<&Broker> {
+        self.broker.as_ref()
     }
 
     pub fn provider(&self) -> &HistoricalDataProvider {

@@ -8,9 +8,10 @@ use std::borrow::Cow;
 
 use uuid::Uuid;
 
-// `StockAsset` is unused while the generated data holds no stocks.
+// `StockAsset`, `EtfAsset` and `FundAsset` are unused while the generated data
+// holds nothing but crypto and fiat.
 #[allow(unused_imports)]
-use crate::asset::{Asset, AssetId, CryptoAsset, FiatAsset, StockAsset};
+use crate::asset::{Asset, AssetId, CryptoAsset, EtfAsset, FiatAsset, FundAsset, StockAsset};
 use crate::broker::Broker;
 use crate::historical_data_provider::HistoricalDataProvider;
 use crate::market::Market;
