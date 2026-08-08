@@ -19,10 +19,35 @@ mod tests {
     #[test]
     fn test_venue_fields() {
         let c = Catalog::new();
+        let ticker = c
+            .get_ticker_by_market_and_symbol(Market::Binance, "ETHBTC")
+            .unwrap();
+        assert_eq!(ticker.market(), &Market::Binance);
+        assert_eq!(ticker.broker(), Some(&Broker::Binance));
+        assert_eq!(ticker.provider(), &HistoricalDataProvider::Binance);
+    }
+
+    /// The venue fields are not independent: a ticker sourced from a venue is
+    /// traded through it, and one sourced from a data provider has no broker at
+    /// all.
+    #[test]
+    fn test_venue_fields_are_consistent() {
+        let c = Catalog::new();
         for ticker in c.tickers() {
-            assert_eq!(ticker.market(), &Market::Binance);
-            assert_eq!(ticker.broker(), &Broker::Binance);
-            assert_eq!(ticker.provider(), &HistoricalDataProvider::Binance);
+            match ticker.provider() {
+                HistoricalDataProvider::Binance => {
+                    assert_eq!(ticker.market(), &Market::Binance, "{}", ticker.symbol());
+                    assert_eq!(
+                        ticker.broker(),
+                        Some(&Broker::Binance),
+                        "{}",
+                        ticker.symbol()
+                    );
+                }
+                HistoricalDataProvider::Eodhd => {
+                    assert_eq!(ticker.broker(), None, "{}", ticker.symbol());
+                }
+            }
         }
     }
 
@@ -31,7 +56,16 @@ mod tests {
         let ticker: Ticker = serde_json::from_str(WIRE).unwrap();
         assert_eq!(ticker.symbol(), "ETHBTC");
         assert_eq!(ticker.market(), &Market::Binance);
-        assert_eq!(ticker.broker(), &Broker::Binance);
+        assert_eq!(ticker.broker(), Some(&Broker::Binance));
+    }
+
+    /// A provider-only ticker carries no broker, and `broker` may be absent from
+    /// the wire entirely rather than explicitly null.
+    #[test]
+    fn test_deserialize_ticker_without_broker() {
+        let wire = WIRE.replace("\"broker\": \"binance\"", "\"broker\": null");
+        let ticker: Ticker = serde_json::from_str(&wire).unwrap();
+        assert_eq!(ticker.broker(), None);
     }
 
     /// A venue the enum does not know about is rejected when it comes off the

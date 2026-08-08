@@ -10,7 +10,7 @@
 //! That means the field names below are a second copy of the schema — when a
 //! field is added to `Asset` or `Ticker`, it has to be added here too.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::env;
 use std::fmt::Write as _;
 use std::fs;
@@ -53,7 +53,7 @@ fn read_array(path: &str) -> Vec<Value> {
 /// ticker pass can resolve `base`/`quote` to a `&'static Asset` at build time.
 fn emit_assets(out: &mut String, assets: &[Value]) -> HashMap<String, usize> {
     let mut index = HashMap::with_capacity(assets.len());
-    let mut by_symbol = phf_codegen::Map::new();
+    let mut by_symbol: BTreeMap<String, Vec<usize>> = BTreeMap::new();
     let mut by_id = phf_codegen::Map::new();
 
     writeln!(out, "pub static ASSETS: [Asset; {}] = [", assets.len()).unwrap();
@@ -91,6 +91,16 @@ fn emit_assets(out: &mut String, assets: &[Value]) -> HashMap<String, usize> {
                 cow(symbol),
                 cow(name),
             ),
+            "etf" => format!(
+                "Asset::Etf(EtfAsset {{ id: {id_expr}, symbol: {}, name: {} }})",
+                cow(symbol),
+                cow(name),
+            ),
+            "fund" => format!(
+                "Asset::Fund(FundAsset {{ id: {id_expr}, symbol: {}, name: {} }})",
+                cow(symbol),
+                cow(name),
+            ),
             other => panic!("{ASSETS_JSON}: unknown asset type {other:?} for {symbol}"),
         };
         writeln!(out, "    {variant},").unwrap();
@@ -98,15 +108,15 @@ fn emit_assets(out: &mut String, assets: &[Value]) -> HashMap<String, usize> {
         if index.insert(id.to_owned(), i).is_some() {
             panic!("{ASSETS_JSON}: duplicate asset id {id}");
         }
-        by_symbol.entry(symbol.to_owned(), &format!("&ASSETS[{i}]"));
+        by_symbol.entry(symbol.to_owned()).or_default().push(i);
         by_id.entry(uuid_key(id), &format!("&ASSETS[{i}]"));
     }
     writeln!(out, "];\n").unwrap();
 
     writeln!(
         out,
-        "pub static ASSET_BY_SYMBOL: phf::Map<&'static str, &'static Asset> = {};\n",
-        by_symbol.build()
+        "pub static ASSET_BY_SYMBOL: phf::Map<&'static str, &'static [&'static Asset]> = {};\n",
+        symbol_groups(by_symbol, "ASSETS").build()
     )
     .unwrap();
     writeln!(
@@ -119,9 +129,32 @@ fn emit_assets(out: &mut String, assets: &[Value]) -> HashMap<String, usize> {
     index
 }
 
+/// Builds a symbol map whose values are `&'static [&'static T]`.
+///
+/// A symbol identifies at most one entry only while the catalog holds a single
+/// venue. Across venues it does not: `A` is a company on the NYSE and something
+/// else elsewhere, and the same ticker symbol trades on several markets. Keying
+/// on the bare symbol and storing every match keeps the lookup allocation-free
+/// and lets `phf_codegen` build the map at all — a duplicate key panics it.
+fn symbol_groups(groups: BTreeMap<String, Vec<usize>>, array: &str) -> phf_codegen::Map<String> {
+    let mut map = phf_codegen::Map::new();
+    for (symbol, slots) in groups {
+        let mut value = String::from("&[");
+        for (n, slot) in slots.iter().enumerate() {
+            if n > 0 {
+                value.push_str(", ");
+            }
+            write!(value, "&{array}[{slot}]").unwrap();
+        }
+        value.push(']');
+        map.entry(symbol, &value);
+    }
+    map
+}
+
 fn emit_tickers(out: &mut String, tickers: &[Value], asset_index: &HashMap<String, usize>) {
     let mut seen_ids = HashMap::with_capacity(tickers.len());
-    let mut by_symbol = phf_codegen::Map::new();
+    let mut by_symbol: BTreeMap<String, Vec<usize>> = BTreeMap::new();
     let mut by_id = phf_codegen::Map::new();
 
     writeln!(out, "pub static TICKERS: [Ticker; {}] = [", tickers.len()).unwrap();
@@ -132,14 +165,38 @@ fn emit_tickers(out: &mut String, tickers: &[Value], asset_index: &HashMap<Strin
         let quote = string_field(ticker, "quote", TICKERS_JSON);
         let market = match string_field(ticker, "market", TICKERS_JSON) {
             "binance" => "Market::Binance",
+            "nyse" => "Market::Nyse",
+            "nyse arca" => "Market::NyseArca",
+            "nyse mkt" => "Market::NyseMkt",
+            "nasdaq" => "Market::Nasdaq",
+            "amex" => "Market::Amex",
+            "bats" => "Market::Bats",
+            "us" => "Market::Us",
+            "pink" => "Market::Pink",
+            "otcqb" => "Market::OtcQb",
+            "otcqx" => "Market::OtcQx",
+            "otcce" => "Market::OtcCe",
+            "otcbb" => "Market::OtcBb",
+            "otcgrey" => "Market::OtcGrey",
+            "otcmkts" => "Market::OtcMkts",
+            "nmfqs" => "Market::Nmfqs",
+            "lse" => "Market::Lse",
+            "xetra" => "Market::Xetra",
+            "to" => "Market::Toronto",
             other => panic!("{TICKERS_JSON}: unknown market {other:?} for {symbol}"),
         };
-        let broker = match string_field(ticker, "broker", TICKERS_JSON) {
-            "binance" => "Broker::Binance",
-            other => panic!("{TICKERS_JSON}: unknown broker {other:?} for {symbol}"),
+        // A ticker that came from a data provider has no broker.
+        let broker = match ticker.get("broker") {
+            None | Some(Value::Null) => "None".to_owned(),
+            Some(Value::String(name)) => match name.as_str() {
+                "binance" => "Some(Broker::Binance)".to_owned(),
+                other => panic!("{TICKERS_JSON}: unknown broker {other:?} for {symbol}"),
+            },
+            Some(other) => panic!("{TICKERS_JSON}: broker for {symbol} is not a string: {other}"),
         };
         let provider = match string_field(ticker, "provider", TICKERS_JSON) {
             "binance" => "HistoricalDataProvider::Binance",
+            "eodhd" => "HistoricalDataProvider::Eodhd",
             other => panic!("{TICKERS_JSON}: unknown provider {other:?} for {symbol}"),
         };
 
@@ -165,15 +222,15 @@ fn emit_tickers(out: &mut String, tickers: &[Value], asset_index: &HashMap<Strin
         if seen_ids.insert(id.to_owned(), i).is_some() {
             panic!("{TICKERS_JSON}: duplicate ticker id {id}");
         }
-        by_symbol.entry(symbol.to_owned(), &format!("&TICKERS[{i}]"));
+        by_symbol.entry(symbol.to_owned()).or_default().push(i);
         by_id.entry(uuid_key(id), &format!("&TICKERS[{i}]"));
     }
     writeln!(out, "];\n").unwrap();
 
     writeln!(
         out,
-        "pub static TICKER_BY_SYMBOL: phf::Map<&'static str, &'static Ticker> = {};\n",
-        by_symbol.build()
+        "pub static TICKER_BY_SYMBOL: phf::Map<&'static str, &'static [&'static Ticker]> = {};\n",
+        symbol_groups(by_symbol, "TICKERS").build()
     )
     .unwrap();
     writeln!(

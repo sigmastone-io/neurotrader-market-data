@@ -1,5 +1,6 @@
 use crate::generated;
-use crate::{Asset, AssetId, Ticker, TickerId};
+use crate::market::Market;
+use crate::{Asset, AssetId, AssetType, Ticker, TickerId};
 
 /// A handle onto the compile-time catalog.
 ///
@@ -25,9 +26,40 @@ impl Catalog {
         generated::ASSET_BY_ID.get(&id.as_u128()).copied()
     }
 
-    /// Get asset by its symbol
+    /// Get asset by its symbol, when the symbol names exactly one.
+    ///
+    /// Symbols are not unique across venues and asset classes: `A` is a company
+    /// on the NYSE and something else elsewhere. This returns `None` for an
+    /// ambiguous symbol rather than picking one of the candidates — use
+    /// [`Catalog::assets_by_symbol`] to see them all.
     pub fn get_asset_by_symbol(&self, symbol: &str) -> Option<&'static Asset> {
-        generated::ASSET_BY_SYMBOL.get(symbol).copied()
+        match self.assets_by_symbol(symbol) {
+            [asset] => Some(asset),
+            _ => None,
+        }
+    }
+
+    /// Get the asset of one class carrying this symbol.
+    ///
+    /// The class is what disambiguates a symbol that several asset classes
+    /// claim: `USD` is both a currency and, on NYSE Arca, an ETF.
+    pub fn get_asset_by_type_and_symbol(
+        &self,
+        asset_type: AssetType,
+        symbol: &str,
+    ) -> Option<&'static Asset> {
+        self.assets_by_symbol(symbol)
+            .iter()
+            .copied()
+            .find(|asset| *asset.asset_type() == asset_type)
+    }
+
+    /// Every asset carrying this symbol, in catalog order. Empty if none do.
+    pub fn assets_by_symbol(&self, symbol: &str) -> &'static [&'static Asset] {
+        generated::ASSET_BY_SYMBOL
+            .get(symbol)
+            .copied()
+            .unwrap_or(&[])
     }
 
     /// Every ticker in the catalog, in the order `data/v2/tickers.json` lists them.
@@ -40,9 +72,40 @@ impl Catalog {
         generated::TICKER_BY_ID.get(&id.as_u128()).copied()
     }
 
-    /// Get ticker by its symbol
+    /// Get ticker by its symbol, when the symbol names exactly one.
+    ///
+    /// The same symbol trades on several markets, so this returns `None` for an
+    /// ambiguous symbol rather than picking one. Reach for
+    /// [`Catalog::get_ticker_by_market_and_symbol`] when the venue is known, or
+    /// [`Catalog::tickers_by_symbol`] to see every candidate.
     pub fn get_ticker_by_symbol(&self, symbol: &str) -> Option<&'static Ticker> {
-        generated::TICKER_BY_SYMBOL.get(symbol).copied()
+        match self.tickers_by_symbol(symbol) {
+            [ticker] => Some(ticker),
+            _ => None,
+        }
+    }
+
+    /// Get the ticker for this symbol on one specific market.
+    ///
+    /// This is the unambiguous lookup: a market and a symbol together identify
+    /// at most one ticker.
+    pub fn get_ticker_by_market_and_symbol(
+        &self,
+        market: Market,
+        symbol: &str,
+    ) -> Option<&'static Ticker> {
+        self.tickers_by_symbol(symbol)
+            .iter()
+            .copied()
+            .find(|ticker| *ticker.market() == market)
+    }
+
+    /// Every ticker carrying this symbol, in catalog order. Empty if none do.
+    pub fn tickers_by_symbol(&self, symbol: &str) -> &'static [&'static Ticker] {
+        generated::TICKER_BY_SYMBOL
+            .get(symbol)
+            .copied()
+            .unwrap_or(&[])
     }
 
     /// The asset a ticker is priced in terms of.
