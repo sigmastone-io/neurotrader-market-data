@@ -1,4 +1,4 @@
-use core::str;
+use std::borrow::Cow;
 use std::hash::Hash;
 
 use serde::{Deserialize, Serialize};
@@ -17,23 +17,31 @@ pub enum AssetType {
     Stock,
 }
 
+/// String fields are `Cow<'static, str>` so the catalog in `src/generated.rs`
+/// can be built as a `const` expression from string literals, while values
+/// coming off the wire still deserialize into owned data.
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct FiatAsset {
-    id: AssetId,
-    symbol: String,
-    name: String,
-    sign: String,
+    pub(crate) id: AssetId,
+    pub(crate) symbol: Cow<'static, str>,
+    pub(crate) name: Cow<'static, str>,
+    pub(crate) sign: Cow<'static, str>,
     // iso_4217: String,
     // iso_4217_numeric: u16,
 }
 
 impl FiatAsset {
-    pub fn new(id: AssetId, symbol: String, name: String, sign: String) -> Self {
+    pub fn new(
+        id: AssetId,
+        symbol: impl Into<Cow<'static, str>>,
+        name: impl Into<Cow<'static, str>>,
+        sign: impl Into<Cow<'static, str>>,
+    ) -> Self {
         Self {
             id,
-            symbol,
-            name,
-            sign,
+            symbol: symbol.into(),
+            name: name.into(),
+            sign: sign.into(),
         }
     }
 }
@@ -46,18 +54,23 @@ impl PartialEq for FiatAsset {
 
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct CryptoAsset {
-    id: AssetId,
-    symbol: String,
-    name: String,
-    sign: Option<String>,
+    pub(crate) id: AssetId,
+    pub(crate) symbol: Cow<'static, str>,
+    pub(crate) name: Cow<'static, str>,
+    pub(crate) sign: Option<Cow<'static, str>>,
 }
 
 impl CryptoAsset {
-    pub fn new(id: AssetId, symbol: String, name: String, sign: Option<String>) -> Self {
+    pub fn new(
+        id: AssetId,
+        symbol: impl Into<Cow<'static, str>>,
+        name: impl Into<Cow<'static, str>>,
+        sign: Option<Cow<'static, str>>,
+    ) -> Self {
         Self {
             id,
-            symbol,
-            name,
+            symbol: symbol.into(),
+            name: name.into(),
             sign,
         }
     }
@@ -71,15 +84,23 @@ impl PartialEq for CryptoAsset {
 
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct StockAsset {
-    id: AssetId,
-    symbol: String,
-    name: String,
+    pub(crate) id: AssetId,
+    pub(crate) symbol: Cow<'static, str>,
+    pub(crate) name: Cow<'static, str>,
     // isin: String,
 }
 
 impl StockAsset {
-    pub fn new(id: AssetId, symbol: String, name: String) -> Self {
-        Self { id, symbol, name }
+    pub fn new(
+        id: AssetId,
+        symbol: impl Into<Cow<'static, str>>,
+        name: impl Into<Cow<'static, str>>,
+    ) -> Self {
+        Self {
+            id,
+            symbol: symbol.into(),
+            name: name.into(),
+        }
     }
 }
 
@@ -154,10 +175,10 @@ impl Asset {
         }
     }
 
-    pub fn sign(&self) -> Option<&String> {
+    pub fn sign(&self) -> Option<&str> {
         match self {
             Asset::Fiat(a) => Some(&a.sign),
-            Asset::Crypto(a) => a.sign.as_ref(),
+            Asset::Crypto(a) => a.sign.as_deref(),
             Asset::Stock(_) => None,
         }
     }
