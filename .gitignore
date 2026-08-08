@@ -228,3 +228,6 @@ pip-selfcheck.json
 # End of https://www.toptal.com/developers/gitignore/api/venv,python,rust,rust-analyzer,visualstudiocode
 
 .vscode/*
+# Deploy keys — never commit these
+github_actions_deploy_key_market_data
+github_actions_deploy_key_market_data.pub
