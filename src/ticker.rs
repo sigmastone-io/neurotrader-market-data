@@ -1,23 +1,35 @@
+use std::borrow::Cow;
+
 use serde::{Deserialize, Serialize};
 
 use crate::AssetId;
+use crate::asset::Asset;
+use crate::broker::Broker;
+use crate::historical_data_provider::HistoricalDataProvider;
+use crate::market::Market;
 
 mod id {
     use id_type::id_type;
     id_type!(TickerId);
 }
 pub use id::TickerId;
-use crate::historical_data_provider::HistoricalDataProvider;
 
-#[derive(Serialize, Deserialize, Clone, Eq)]
+#[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct Ticker {
-    id: TickerId,
-    symbol: String,
-    base: AssetId,
-    quote: AssetId,
-    market: String,
-    broker: String,
-    provider: HistoricalDataProvider,
+    pub(crate) id: TickerId,
+    pub(crate) symbol: Cow<'static, str>,
+    pub(crate) base: AssetId,
+    pub(crate) quote: AssetId,
+    pub(crate) market: Market,
+    pub(crate) broker: Broker,
+    pub(crate) provider: HistoricalDataProvider,
+    /// Filled in by the build script for tickers in the compiled catalog, so
+    /// resolving `base` costs a pointer load instead of a hash lookup. A ticker
+    /// that was deserialized has `None` here and falls back to `Catalog`.
+    #[serde(skip)]
+    pub(crate) base_asset: Option<&'static Asset>,
+    #[serde(skip)]
+    pub(crate) quote_asset: Option<&'static Asset>,
 }
 
 impl Ticker {
@@ -37,15 +49,17 @@ impl Ticker {
         &self.quote
     }
 
-    pub fn market(&self) -> &str {
+    pub fn market(&self) -> &Market {
         &self.market
     }
 
-    pub fn broker(&self) -> &str {
+    pub fn broker(&self) -> &Broker {
         &self.broker
     }
-    
-    pub fn provider(&self) -> &HistoricalDataProvider {&self.provider}
+
+    pub fn provider(&self) -> &HistoricalDataProvider {
+        &self.provider
+    }
 }
 
 impl PartialEq for Ticker {

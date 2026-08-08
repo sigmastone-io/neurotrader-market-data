@@ -1,102 +1,65 @@
-use std::collections::HashMap;
+use crate::generated;
+use crate::{Asset, AssetId, Ticker, TickerId};
 
-use crate::{Asset, AssetId, TickerId, ticker::Ticker};
-
-pub struct Catalog {
-    assets: Vec<Asset>,
-    asset_id: HashMap<AssetId, usize>,
-    asset_symbol: HashMap<String, usize>,
-    tickers: Vec<Ticker>,
-    ticker_id: HashMap<TickerId, usize>,
-    ticker_symbol: HashMap<String, usize>,
-}
-
-#[derive(Debug, thiserror::Error)]
-#[error("Failed to load catalog data")]
-pub enum CatalogError {
-    #[error("Serializer error: {0}")]
-    SerializerError(String),
-    #[error("Invalid asset data: {0}")]
-    InvalidAssetData(#[from] serde_json::Error),
-    #[error("Invalid ticker data")]
-    InvalidTickerData,
-    #[error("Asset not found")]
-    AssetNotFound,
-    #[error("Ticker not found")]
-    TickerNotFound,
-}
+/// A handle onto the compile-time catalog.
+///
+/// The catalog itself lives in `static` storage, so `Catalog` carries no data
+/// and constructing one is free. Every lookup hands back a `&'static`
+/// reference: callers can store what they get without borrowing the `Catalog`
+/// that produced it, and without keeping any owner alive.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Catalog;
 
 impl Catalog {
-    pub fn new() -> Result<Self, CatalogError> {
-        // Initialize from symbol info data
-        let assets = serde_json::from_str::<Vec<Asset>>(include_str!("../data/v2/assets.json"))
-            .map_err(|e| CatalogError::SerializerError(e.to_string()))?;
-
-        let mut asset_ids = HashMap::new();
-        let mut asset_symbols = HashMap::new();
-
-        for (i, asset) in assets.iter().enumerate() {
-            asset_ids.insert(asset.id().clone(), i);
-            asset_symbols.insert(asset.symbol().to_owned(), i);
-        }
-
-        // Initialize from ticker data
-        let tickers = serde_json::from_str::<Vec<Ticker>>(include_str!("../data/v2/tickers.json"))
-            .map_err(|e| CatalogError::SerializerError(e.to_string()))?;
-
-        let mut ticker_ids = HashMap::new();
-        let mut ticker_symbols = HashMap::new();
-
-        for (i, ticker) in tickers.iter().enumerate() {
-            ticker_ids.insert(ticker.id().clone(), i);
-            ticker_symbols.insert(ticker.symbol().to_owned(), i);
-        }
-
-        Ok(Catalog {
-            assets,
-            asset_id: asset_ids,
-            asset_symbol: asset_symbols,
-            tickers,
-            ticker_id: ticker_ids,
-            ticker_symbol: ticker_symbols,
-        })
+    pub const fn new() -> Self {
+        Catalog
     }
 
-    /// Get all assets in the catalog
-    pub fn assets(&self) -> &Vec<Asset> {
-        &self.assets
+    /// Every asset in the catalog, in the order `data/v2/assets.json` lists them.
+    pub fn assets(&self) -> &'static [Asset] {
+        &generated::ASSETS
     }
 
     /// Get asset by its unique identifier
-    pub fn get_asset_by_id(&self, id: &AssetId) -> Option<&Asset> {
-        self.asset_id
-            .get(id)
-            .and_then(|&index| self.assets.get(index))
+    pub fn get_asset_by_id(&self, id: &AssetId) -> Option<&'static Asset> {
+        generated::ASSET_BY_ID.get(&id.as_u128()).copied()
     }
 
     /// Get asset by its symbol
-    pub fn get_asset_by_symbol(&self, name: &str) -> Option<&Asset> {
-        self.asset_symbol
-            .get(name)
-            .and_then(|&index| self.assets.get(index))
+    pub fn get_asset_by_symbol(&self, symbol: &str) -> Option<&'static Asset> {
+        generated::ASSET_BY_SYMBOL.get(symbol).copied()
     }
 
-    /// Get all tickers in the catalog
-    pub fn tickers(&self) -> &Vec<Ticker> {
-        &self.tickers
+    /// Every ticker in the catalog, in the order `data/v2/tickers.json` lists them.
+    pub fn tickers(&self) -> &'static [Ticker] {
+        &generated::TICKERS
     }
 
     /// Get ticker by its unique identifier
-    pub fn get_ticker_by_id(&self, id: &TickerId) -> Option<&Ticker> {
-        self.ticker_id
-            .get(id)
-            .and_then(|&index| self.tickers.get(index))
+    pub fn get_ticker_by_id(&self, id: &TickerId) -> Option<&'static Ticker> {
+        generated::TICKER_BY_ID.get(&id.as_u128()).copied()
     }
 
     /// Get ticker by its symbol
-    pub fn get_ticker_by_symbol(&self, name: &str) -> Option<&Ticker> {
-        self.ticker_symbol
-            .get(name)
-            .and_then(|&index| self.tickers.get(index))
+    pub fn get_ticker_by_symbol(&self, symbol: &str) -> Option<&'static Ticker> {
+        generated::TICKER_BY_SYMBOL.get(symbol).copied()
+    }
+
+    /// The asset a ticker is priced in terms of.
+    ///
+    /// Free for a ticker that came from this catalog — the build script already
+    /// resolved it. For a deserialized ticker this falls back to a lookup by
+    /// ID, and returns `None` if that asset is not in the catalog.
+    pub fn base_of(&self, ticker: &Ticker) -> Option<&'static Asset> {
+        ticker
+            .base_asset
+            .or_else(|| self.get_asset_by_id(&ticker.base))
+    }
+
+    /// The asset a ticker is priced in. See [`Catalog::base_of`].
+    pub fn quote_of(&self, ticker: &Ticker) -> Option<&'static Asset> {
+        ticker
+            .quote_asset
+            .or_else(|| self.get_asset_by_id(&ticker.quote))
     }
 }
