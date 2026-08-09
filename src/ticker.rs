@@ -25,9 +25,9 @@ pub struct Ticker {
     /// rather than a venue you can trade through — every EODHD ticker.
     pub(crate) broker: Option<Broker>,
     pub(crate) provider: HistoricalDataProvider,
-    /// Filled in by the build script for tickers in the compiled catalog, so
-    /// resolving `base` costs a pointer load instead of a hash lookup. A ticker
-    /// that was deserialized has `None` here and falls back to `Catalog`.
+    /// Filled in while the catalog loads, so resolving `base` costs a pointer
+    /// load instead of a hash lookup. A ticker deserialized by a caller has
+    /// `None` here and falls back to a lookup through `Catalog`.
     #[serde(skip)]
     pub(crate) base_asset: Option<&'static Asset>,
     #[serde(skip)]

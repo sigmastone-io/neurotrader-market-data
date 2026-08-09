@@ -19,9 +19,9 @@ pub enum AssetType {
     Fund,
 }
 
-/// String fields are `Cow<'static, str>` so the catalog in `src/generated.rs`
-/// can be built as a `const` expression from string literals, while values
-/// coming off the wire still deserialize into owned data.
+/// String fields are `Cow<'static, str>`: a value built by hand out of string
+/// literals borrows and allocates nothing, while one coming off the wire or out
+/// of the catalog owns its data.
 #[derive(Serialize, Deserialize, Clone, Debug, Eq)]
 pub struct FiatAsset {
     pub(crate) id: AssetId,
