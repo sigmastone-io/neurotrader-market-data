@@ -228,3 +228,14 @@ pip-selfcheck.json
 # End of https://www.toptal.com/developers/gitignore/api/venv,python,rust,rust-analyzer,visualstudiocode
 
 .vscode/*
+# Deploy keys — never commit these
+github_actions_deploy_key_market_data
+github_actions_deploy_key_market_data.pub
+
+# Cached upstream downloads — the notebooks in data/ re-fetch these when absent
+data/v2/binance/
+data/v2/coin_market_cap/cryptocurrency_catalog.json
+data/v2/eodhd/
+
+# Output of a non-in-place integration run
+data/v2-preview/
