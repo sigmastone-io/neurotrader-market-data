@@ -16,7 +16,7 @@ version = "1.18.1"
 
 [dependencies.id-type]
 branch = "dev"
-git = "ssh://git@github.com/soroush/id-type.git"
+git = "ssh://git@github.com/ametis-io/id-type.git"
 
 [lib]
 crate-type = ["lib"]
