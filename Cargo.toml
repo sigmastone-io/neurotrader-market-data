@@ -4,15 +4,15 @@ name = "neurotrader-market-data"
 version = "0.0.1"
 
 [dependencies]
-serde_json = "1.0.145"
+serde_json = "1.0.151"
 
 [dependencies.serde]
 features = ["derive"]
-version = "1.0.228"
+version = "1.0.229"
 
 [dependencies.uuid]
 features = ["serde", "v4", "zerocopy"]
-version = "1.18.1"
+version = "1.26.1"
 
 [dependencies.id-type]
 branch = "dev"
@@ -20,10 +20,8 @@ git = "ssh://git@github.com/ametis-io/id-type.git"
 
 [lib]
 crate-type = ["lib"]
-edition = "2024"
 name = "neurotrader_market_data"
 path = "src/lib.rs"
-plugin = false
 proc-macro = false
 required-features = []
 
