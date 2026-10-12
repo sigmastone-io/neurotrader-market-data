@@ -8,7 +8,7 @@
 mod tests {
     use neurotrader_market_data::Catalog;
 
-    /// The catalog shipped in `data/v2/` loads without error.
+    /// The catalog shipped in `data/v3/` loads without error.
     #[test]
     fn test_embedded_catalog_loads() {
         Catalog::init().expect("the embedded catalog is malformed");

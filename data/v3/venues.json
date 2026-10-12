@@ -1,0 +1,116 @@
+[
+    {
+        "code": "binance",
+        "name": "Binance",
+        "mic": null,
+        "country": null
+    },
+    {
+        "code": "XNYS",
+        "name": "New York Stock Exchange",
+        "mic": "XNYS",
+        "country": "US"
+    },
+    {
+        "code": "ARCX",
+        "name": "NYSE Arca",
+        "mic": "ARCX",
+        "country": "US"
+    },
+    {
+        "code": "XASE",
+        "name": "NYSE American",
+        "mic": "XASE",
+        "country": "US"
+    },
+    {
+        "code": "XNAS",
+        "name": "Nasdaq",
+        "mic": "XNAS",
+        "country": "US"
+    },
+    {
+        "code": "BATS",
+        "name": "Cboe BZX Exchange",
+        "mic": "BATS",
+        "country": "US"
+    },
+    {
+        "code": "us",
+        "name": "United States, venue not attributed",
+        "mic": null,
+        "country": "US"
+    },
+    {
+        "code": "PINX",
+        "name": "OTC Pink",
+        "mic": "PINX",
+        "country": "US"
+    },
+    {
+        "code": "OTCB",
+        "name": "OTCQB",
+        "mic": "OTCB",
+        "country": "US"
+    },
+    {
+        "code": "OTCQ",
+        "name": "OTCQX",
+        "mic": "OTCQ",
+        "country": "US"
+    },
+    {
+        "code": "CAVE",
+        "name": "OTC Caveat Emptor",
+        "mic": "CAVE",
+        "country": "US"
+    },
+    {
+        "code": "PSGM",
+        "name": "OTC Grey Market",
+        "mic": "PSGM",
+        "country": "US"
+    },
+    {
+        "code": "OTCM",
+        "name": "OTC Markets",
+        "mic": "OTCM",
+        "country": "US"
+    },
+    {
+        "code": "otcbb",
+        "name": "OTC Bulletin Board",
+        "mic": null,
+        "country": "US"
+    },
+    {
+        "code": "nmfqs",
+        "name": "Nasdaq Mutual Fund Quotation Service",
+        "mic": null,
+        "country": "US"
+    },
+    {
+        "code": "XLON",
+        "name": "London Stock Exchange",
+        "mic": "XLON",
+        "country": "GB"
+    },
+    {
+        "code": "XETR",
+        "name": "Xetra",
+        "mic": "XETR",
+        "country": "DE"
+    },
+    {
+        "code": "XTSE",
+        "name": "Toronto Stock Exchange",
+        "mic": "XTSE",
+        "country": "CA"
+    },
+    {
+        "code": "XNSA",
+        "name": "Nigerian Exchange",
+        "mic": "XNSA",
+        "country": "NG"
+    }
+]

@@ -4,7 +4,7 @@ mod tests {
     use neurotrader_market_data::AssetType;
     use neurotrader_market_data::Catalog;
     use neurotrader_market_data::TickerId;
-    use neurotrader_market_data::market::Market;
+    use neurotrader_market_data::historical_data_provider::HistoricalDataProvider;
 
     #[test]
     fn test_currency() {
@@ -69,7 +69,7 @@ mod tests {
         assert!(!c.tickers().is_empty());
         // ETH/BTC ticker
         let ticker = c
-            .get_ticker_by_market_and_symbol(Market::Binance, "ETHBTC")
+            .get_ticker(HistoricalDataProvider::Binance, "binance", "ETHBTC")
             .unwrap();
         assert_eq!(ticker.symbol(), "ETHBTC");
         assert_eq!(
@@ -87,9 +87,9 @@ mod tests {
         assert_eq!(c.get_asset_by_id(ticker.base()).unwrap().symbol(), "ETH");
         assert_eq!(c.get_asset_by_id(ticker.quote()).unwrap().symbol(), "BTC");
 
-        // BTC/EUR ticker
+        // BTC/EUR ticker, through the venue-only lookup: one provider serves it.
         let ticker = c
-            .get_ticker_by_market_and_symbol(Market::Binance, "BTCEUR")
+            .get_ticker_by_market_and_symbol("binance", "BTCEUR")
             .unwrap();
         assert_eq!(ticker.symbol(), "BTCEUR");
         assert_eq!(
@@ -108,14 +108,26 @@ mod tests {
         assert_eq!(c.get_asset_by_id(ticker.quote()).unwrap().symbol(), "EUR");
     }
 
+    /// Ids minted under the old schema survive the venue recoding.
+    #[test]
+    fn test_ids_are_preserved() {
+        let c = Catalog::new();
+        let apple = c
+            .get_ticker_by_id(&TickerId::from("ad9967a6-8a41-4f86-883e-8f5c26cc60c7"))
+            .unwrap();
+        assert_eq!(apple.symbol(), "A");
+        assert_eq!(apple.market(), "XNYS");
+        assert_eq!(apple.provider(), &HistoricalDataProvider::Eodhd);
+    }
+
     #[test]
     fn test_resolved_ticker_assets() {
         let c = Catalog::new();
         let ticker = c
-            .get_ticker_by_market_and_symbol(Market::Binance, "ETHBTC")
+            .get_ticker(HistoricalDataProvider::Binance, "binance", "ETHBTC")
             .unwrap();
-        // The build script pre-resolved these, but they must agree with what a
-        // lookup by ID returns.
+        // Loading pre-resolved these, but they must agree with what a lookup by
+        // ID returns.
         assert_eq!(c.base_of(ticker).unwrap().symbol(), "ETH");
         assert_eq!(c.quote_of(ticker).unwrap().symbol(), "BTC");
         assert!(std::ptr::eq(
@@ -163,24 +175,42 @@ mod tests {
                 c.get_ticker_by_id(ticker.id()).unwrap(),
                 ticker
             ));
-            let candidates = c.tickers_by_symbol(ticker.symbol());
-            assert!(
-                candidates.iter().any(|found| std::ptr::eq(*found, ticker)),
-                "{} is missing from its own symbol group",
-                ticker.symbol()
-            );
+            // The natural key names exactly this ticker.
             assert!(std::ptr::eq(
-                c.get_ticker_by_market_and_symbol(*ticker.market(), ticker.symbol())
+                c.get_ticker(*ticker.provider(), ticker.market(), ticker.symbol())
                     .unwrap(),
                 ticker
             ));
+            for (group, candidates) in [
+                ("symbol", c.tickers_by_symbol(ticker.symbol())),
+                (
+                    "market and symbol",
+                    c.tickers_by_market_and_symbol(ticker.market(), ticker.symbol()),
+                ),
+                (
+                    "listing",
+                    c.tickers_by_listing(ticker.market(), ticker.base(), ticker.quote()),
+                ),
+                (
+                    "instrument",
+                    c.tickers_by_instrument(ticker.base(), ticker.quote()),
+                ),
+                ("base", c.tickers_by_base(ticker.base())),
+            ] {
+                assert!(
+                    candidates.iter().any(|found| std::ptr::eq(*found, ticker)),
+                    "{} is missing from its own {group} group",
+                    ticker.symbol()
+                );
+            }
         }
     }
 
-    /// A bare symbol resolves only when it names exactly one entry. An ambiguous
-    /// one yields `None` rather than an arbitrary candidate.
+    /// A lookup short of the natural key resolves only when it names exactly
+    /// one entry. An ambiguous one yields `None` rather than an arbitrary
+    /// candidate.
     #[test]
-    fn test_bare_symbol_lookup_is_unique_or_none() {
+    fn test_partial_lookups_are_unique_or_none() {
         let c = Catalog::new();
         for asset in c.assets() {
             let unique = c.assets_by_symbol(asset.symbol()).len() == 1;
@@ -199,7 +229,62 @@ mod tests {
                 "{}",
                 ticker.symbol()
             );
+            let unique = c
+                .tickers_by_market_and_symbol(ticker.market(), ticker.symbol())
+                .len()
+                == 1;
+            assert_eq!(
+                c.get_ticker_by_market_and_symbol(ticker.market(), ticker.symbol())
+                    .is_some(),
+                unique,
+                "{} on {}",
+                ticker.symbol(),
+                ticker.market()
+            );
         }
+    }
+
+    /// One company, several venues, one asset: the Nasdaq, London and Xetra
+    /// lines of Apple share a base and differ in venue, symbol and quote.
+    #[test]
+    fn test_one_instrument_many_listings() {
+        let c = Catalog::new();
+        let apple = c
+            .get_ticker(HistoricalDataProvider::Eodhd, "XNAS", "AAPL")
+            .unwrap();
+        let lines = c.tickers_by_base(apple.base());
+        let venues: Vec<(&str, &str)> = lines.iter().map(|t| (t.market(), t.symbol())).collect();
+        assert!(venues.contains(&("XNAS", "AAPL")), "{venues:?}");
+        assert!(venues.contains(&("XLON", "0R2V")), "{venues:?}");
+        assert!(venues.contains(&("XETR", "APC")), "{venues:?}");
+        // Priced in USD on Nasdaq only, so the instrument has one listing there.
+        let usd = c.quote_of(apple).unwrap();
+        assert_eq!(usd.symbol(), "USD");
+        let in_usd = c.tickers_by_instrument(apple.base(), usd.id());
+        assert!(in_usd.iter().any(|t| std::ptr::eq(*t, apple)));
+        assert!(
+            in_usd
+                .iter()
+                .all(|t| c.quote_of(t).unwrap().symbol() == "USD")
+        );
+    }
+
+    #[test]
+    fn test_symbol_lookups_are_case_sensitive() {
+        let c = Catalog::new();
+        assert!(
+            c.get_ticker(HistoricalDataProvider::Binance, "binance", "ETHBTC")
+                .is_some()
+        );
+        assert!(
+            c.get_ticker(HistoricalDataProvider::Binance, "binance", "ethbtc")
+                .is_none()
+        );
+        assert!(c.tickers_by_symbol("ethbtc").is_empty());
+        assert!(
+            c.tickers_by_market_and_symbol("binance", "ethbtc")
+                .is_empty()
+        );
     }
 
     #[test]
@@ -214,14 +299,32 @@ mod tests {
         assert!(c.get_ticker_by_symbol("NOT-A-TICKER").is_none());
         assert!(c.tickers_by_symbol("NOT-A-TICKER").is_empty());
         assert!(
-            c.get_ticker_by_market_and_symbol(Market::Binance, "NOT-A-TICKER")
+            c.get_ticker(HistoricalDataProvider::Binance, "binance", "NOT-A-TICKER")
+                .is_none()
+        );
+        assert!(
+            c.get_ticker_by_market_and_symbol("binance", "NOT-A-TICKER")
                 .is_none()
         );
         // A real symbol on a market that does not list it.
         assert!(
-            c.get_ticker_by_market_and_symbol(Market::Nasdaq, "ETHBTC")
+            c.get_ticker_by_market_and_symbol("XNAS", "ETHBTC")
                 .is_none()
         );
+        // A real symbol at a provider that does not serve it.
+        assert!(
+            c.get_ticker(HistoricalDataProvider::Eodhd, "binance", "ETHBTC")
+                .is_none()
+        );
+        // A venue nobody lists anything on.
+        assert!(c.tickers_by_market_and_symbol("XXXX", "ETHBTC").is_empty());
+        let nothing = AssetId::from("00000000-0000-0000-0000-000000000000");
+        assert!(
+            c.tickers_by_listing("binance", &nothing, &nothing)
+                .is_empty()
+        );
+        assert!(c.tickers_by_instrument(&nothing, &nothing).is_empty());
+        assert!(c.tickers_by_base(&nothing).is_empty());
     }
 
     /// Lookups hand back `&'static` data, so a caller can keep what it got

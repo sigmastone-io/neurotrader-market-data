@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge the EODHD catalog into ``data/v2/assets.json`` and ``data/v2/tickers.json``.
+"""Merge the EODHD catalog into ``data/v3/assets.json`` and ``data/v3/tickers.json``.
 
 The merge is additive and idempotent. Entries that are already in the catalog keep
 their UUIDs; only genuinely new assets and tickers get freshly minted ones. Nothing
@@ -9,15 +9,15 @@ it still exists.
 
 Run it from the ``data/`` directory:
 
-    python integrate_eodhd.py                       # writes to data/v2-preview/
-    python integrate_eodhd.py --in-place            # overwrites data/v2/
+    python integrate_eodhd.py                       # writes to data/v3-preview/
+    python integrate_eodhd.py --in-place            # overwrites data/v3/
 
-Raw downloads are cached under ``data/v2/eodhd/`` and reused on later runs, matching
+Raw downloads are cached under ``data/v3/eodhd/`` and reused on later runs, matching
 what ``assets.ipynb`` does for the CoinMarketCap and Binance sources. This matters:
 the free EODHD plan allows 20 requests per day and one exchange costs one request.
 Pass ``--refresh`` to re-download.
 
-Identity across runs is held by ``data/v2/xref/eodhd.json``, which maps each
+Identity across runs is held by ``data/v3/xref/eodhd.json``, which maps each
 instrument's natural key (ISIN, or exchange plus code) to the UUID it was assigned.
 That file is part of the catalog: losing it means the next run mints new UUIDs and
 every downstream reference breaks.
@@ -36,6 +36,8 @@ import uuid
 from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable
+
+from venues import venue_of
 
 # Fill this in, or set the EODHD_API_KEY environment variable (which wins).
 API_KEY = "PUT-YOUR-EODHD-API-KEY-HERE"
@@ -167,7 +169,12 @@ def asset_key(row: dict) -> str:
 
 
 def ticker_key(market: str, symbol: str) -> str:
-    """Tickers are per venue: the same instrument on two markets is two tickers."""
+    """Tickers are per venue: the same instrument on two markets is two tickers.
+
+    ``market`` is EODHD's own name for the venue, lowercased: the xref is keyed by
+    what the provider says, and the venue code written into the catalog is derived
+    from it through ``venues.venue_of`` when the ticker is written.
+    """
     return f"{PROVIDER}:{market}:{symbol}"
 
 
@@ -198,19 +205,15 @@ class Catalog:
                 taken.add(candidate)
                 return candidate
 
-    def existing_ticker_keys(self) -> set[str]:
-        """Keys of this provider's tickers that the loaded catalog already holds.
+    def existing_listings(self) -> set[tuple[str, str]]:
+        """``(venue code, symbol)`` of this provider's tickers already in the catalog.
 
         Deliberately not taken from the xref: the xref records which id a key was
         given, not whether the catalog contains it. A preview run leaves the catalog
         untouched, so re-running it has to re-add the same tickers — with the same
         ids, which is what the xref is for.
         """
-        return {
-            ticker_key(t["market"], t["symbol"])
-            for t in self.tickers
-            if t.get("provider") == PROVIDER
-        }
+        return {(t["market"], t["symbol"]) for t in self.tickers if t.get("provider") == PROVIDER}
 
     def currency_asset(self, code: str) -> dict | None:
         """Resolve a quote currency to a fiat asset, minting it if it is known."""
@@ -273,7 +276,7 @@ class Catalog:
             "symbol": symbol,
             "base": base,
             "quote": quote,
-            "market": market,
+            "market": venue_of(PROVIDER, market),
             # EODHD is a data provider, not a venue you trade through.
             "broker": None,
             "provider": PROVIDER,
@@ -291,7 +294,7 @@ class Catalog:
 
 
 def integrate(catalog: Catalog, rows: Iterable[dict], report: "Report") -> None:
-    seen = catalog.existing_ticker_keys()
+    seen = catalog.existing_listings()
     for row in rows:
         instrument_type = (row.get("Type") or "").strip().lower()
         asset_type = ASSET_TYPE_BY_INSTRUMENT_TYPE.get(instrument_type)
@@ -314,14 +317,16 @@ def integrate(catalog: Catalog, rows: Iterable[dict], report: "Report") -> None:
             report.unnamed += 1
 
         # The requested exchange code is a grouping ("US"); the per-row Exchange is
-        # the actual venue ("NASDAQ", "NYSE"), which is what `Market` should name.
+        # the actual venue ("NASDAQ", "NYSE"). An exchange name with no venue in
+        # data/venues.py stops the run here, before anything is minted.
         market = exchange.lower()
-        report.markets[market] += 1
+        venue = venue_of(PROVIDER, market)
+        report.markets[venue] += 1
 
         # Resolve the ticker before anything is minted, so a re-run of an unchanged
         # exchange adds nothing at all.
         key = ticker_key(market, code)
-        if key in seen:
+        if (venue, code) in seen:
             report.unchanged += 1
             continue
 
@@ -332,7 +337,7 @@ def integrate(catalog: Catalog, rows: Iterable[dict], report: "Report") -> None:
         if quote["symbol"] in MINOR_UNIT_CURRENCIES:
             report.minor_unit[quote["symbol"]] += 1
 
-        seen.add(key)
+        seen.add((venue, code))
         base = catalog.instrument_asset(row, asset_type, name)
         catalog.add_ticker(key, code, base["id"], quote["id"], market)
         report.added[instrument_type] += 1
@@ -347,7 +352,7 @@ class Report:
         self.unchanged = 0
         self.unnamed = 0
 
-    def print(self, catalog: Catalog, known_markets: set[str]) -> None:
+    def print(self, catalog: Catalog) -> None:
         print("\nAdded tickers by EODHD instrument type:")
         for name, count in sorted(self.added.items()):
             print(f"  {name}: {count}")
@@ -369,16 +374,10 @@ class Report:
             for symbol, count in sorted(self.minor_unit.items()):
                 print(f"  {symbol}: {count} tickers")
 
-        unknown_markets = sorted(m for m in self.markets if m not in known_markets)
-        if unknown_markets:
-            print("\nMarket values with no `Market` variant yet — add these to")
-            print("src/market.rs and to the match in build.rs before the crate builds:")
-            for market in unknown_markets:
-                print(f"  {market}  ({self.markets[market]} tickers)")
-
-
-def known_market_values(tickers: list[dict]) -> set[str]:
-    return {t["market"] for t in tickers}
+        if self.markets:
+            print("\nTickers seen per venue:")
+            for venue, count in sorted(self.markets.items(), key=lambda kv: -kv[1]):
+                print(f"  {venue}: {count}")
 
 
 def main() -> int:
@@ -393,12 +392,12 @@ def main() -> int:
         default=",".join(DEFAULT_TYPES),
         help=f"comma-separated EODHD instrument types (default: {','.join(DEFAULT_TYPES)})",
     )
-    parser.add_argument("--data-dir", type=Path, default=Path("v2"), help="catalog to read (default: v2)")
+    parser.add_argument("--data-dir", type=Path, default=Path("v3"), help="catalog to read (default: v3)")
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("v2-preview"),
-        help="where to write the merged catalog (default: v2-preview)",
+        default=Path("v3-preview"),
+        help="where to write the merged catalog (default: v3-preview)",
     )
     parser.add_argument(
         "--in-place",
@@ -422,7 +421,6 @@ def main() -> int:
     assets = load_json(assets_path)
     tickers = load_json(tickers_path)
     xref = json.loads(xref_path.read_text(encoding="utf-8")) if xref_path.exists() else {}
-    known_markets = known_market_values(tickers)
 
     print(f"Catalog: {len(assets)} assets, {len(tickers)} tickers")
     catalog = Catalog(assets, tickers, xref)
@@ -437,7 +435,7 @@ def main() -> int:
         print(f"  {exchange}: {len(rows)} rows")
         integrate(catalog, rows, report)
 
-    report.print(catalog, known_markets)
+    report.print(catalog)
 
     dump_json(output_dir / "assets.json", catalog.assets)
     dump_json(output_dir / "tickers.json", catalog.tickers)

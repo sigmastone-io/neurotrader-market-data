@@ -10,6 +10,12 @@
 //! reference count, and callers can keep what they get without holding on to
 //! anything.
 //!
+//! Every index a lookup needs is built here, once, from the leaked slices. The
+//! hot path (`get_ticker_by_id`) is one hash lookup; the search path is a
+//! binary search over a sorted, lowercased symbol list plus a linear scan of
+//! asset names, which at 35,000 names is a few milliseconds and not worth an
+//! external store.
+//!
 //! This replaces a build script that emitted the same catalog as `static` Rust.
 //! That version put the data in `.rodata` and made malformed input a build
 //! failure, but 18 MB of JSON became 39 MB of generated source and cost four
@@ -21,14 +27,21 @@ use std::fmt;
 use std::sync::OnceLock;
 
 use crate::asset::{Asset, AssetId};
+use crate::coverage::{self, Coverage};
+use crate::historical_data_provider::HistoricalDataProvider;
 use crate::ticker::{Ticker, TickerId};
+use crate::venue::Venue;
 
-const ASSETS_JSON: &str = include_str!("../data/v2/assets.json");
-const TICKERS_JSON: &str = include_str!("../data/v2/tickers.json");
+const ASSETS_JSON: &str = include_str!("../data/v3/assets.json");
+const TICKERS_JSON: &str = include_str!("../data/v3/tickers.json");
+const VENUES_JSON: &str = include_str!("../data/v3/venues.json");
+const COVERAGE_JSON: &str = include_str!("../data/v3/coverage.json");
 
 /// Only ever used to name a file in an error message.
-const ASSETS_PATH: &str = "data/v2/assets.json";
-const TICKERS_PATH: &str = "data/v2/tickers.json";
+const ASSETS_PATH: &str = "data/v3/assets.json";
+const TICKERS_PATH: &str = "data/v3/tickers.json";
+const VENUES_PATH: &str = "data/v3/venues.json";
+const COVERAGE_PATH: &str = "data/v3/coverage.json";
 
 /// Which side of a ticker an asset reference sits on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -48,25 +61,48 @@ impl fmt::Display for Side {
 
 /// Why the embedded catalog could not be loaded.
 ///
-/// Every variant is a defect in `data/v2/*.json` rather than anything a caller
+/// Every variant is a defect in `data/v3/*.json` rather than anything a caller
 /// did, which is why the lookups panic on it and only [`crate::Catalog::init`]
 /// hands it back.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum CatalogError {
     /// The file is not valid JSON, or does not match the catalog schema. This
-    /// covers an unknown market, broker or provider too: deserialization
-    /// rejects those as unknown enum variants.
+    /// covers an unknown broker or provider too: deserialization rejects those
+    /// as unknown enum variants.
     Parse { file: &'static str, message: String },
     /// Two assets claim the same id.
     DuplicateAssetId(AssetId),
     /// Two tickers claim the same id.
     DuplicateTickerId(TickerId),
+    /// Two venues claim the same code.
+    DuplicateVenue(String),
+    /// Two tickers claim the same provider, venue and symbol. The triple is the
+    /// natural key of a feed, and every provider-qualified lookup relies on it.
+    DuplicateFeed {
+        provider: HistoricalDataProvider,
+        market: String,
+        symbol: String,
+        first: TickerId,
+        second: TickerId,
+    },
     /// A ticker names a base or quote asset the catalog does not hold.
     DanglingAsset {
         ticker: TickerId,
         symbol: String,
         side: Side,
         asset: AssetId,
+    },
+    /// A ticker names a venue code `venues.json` does not list.
+    UnknownVenue {
+        ticker: TickerId,
+        symbol: String,
+        market: String,
+    },
+    /// A ticker's provider has no default in `coverage.json`.
+    MissingCoverage {
+        ticker: TickerId,
+        symbol: String,
+        provider: HistoricalDataProvider,
     },
 }
 
@@ -80,6 +116,19 @@ impl fmt::Display for CatalogError {
             CatalogError::DuplicateTickerId(id) => {
                 write!(f, "{TICKERS_PATH}: duplicate ticker id {id}")
             }
+            CatalogError::DuplicateVenue(code) => {
+                write!(f, "{VENUES_PATH}: duplicate venue code {code}")
+            }
+            CatalogError::DuplicateFeed {
+                provider,
+                market,
+                symbol,
+                first,
+                second,
+            } => write!(
+                f,
+                "{TICKERS_PATH}: {provider:?} serves {symbol} on {market} twice ({first}, {second})"
+            ),
             CatalogError::DanglingAsset {
                 ticker,
                 symbol,
@@ -89,20 +138,61 @@ impl fmt::Display for CatalogError {
                 f,
                 "{TICKERS_PATH}: {symbol} ({ticker}) {side} {asset} is not in the catalog"
             ),
+            CatalogError::UnknownVenue {
+                ticker,
+                symbol,
+                market,
+            } => write!(
+                f,
+                "{TICKERS_PATH}: {symbol} ({ticker}) trades on {market}, which {VENUES_PATH} does not list"
+            ),
+            CatalogError::MissingCoverage {
+                ticker,
+                symbol,
+                provider,
+            } => write!(
+                f,
+                "{COVERAGE_PATH}: no default for {provider:?}, the provider of {symbol} ({ticker})"
+            ),
         }
     }
 }
 
 impl std::error::Error for CatalogError {}
 
+/// Lookups keyed by borrowed strings nest one map per key part rather than
+/// keying on a tuple: a `HashMap<(&'static str, &'static str), _>` cannot be
+/// probed with a pair of shorter-lived `&str`s, and a nested map can.
+pub(crate) type BySymbol<T> = HashMap<&'static str, T>;
+
 /// The catalog and its lookup tables. Reached only through [`get`] or [`load`].
 pub(crate) struct Data {
     pub(crate) assets: &'static [Asset],
     pub(crate) tickers: &'static [Ticker],
+    pub(crate) venues: &'static [Venue],
+
     pub(crate) asset_by_id: HashMap<u128, &'static Asset>,
     pub(crate) assets_by_symbol: HashMap<&'static str, Vec<&'static Asset>>,
+    pub(crate) venue_by_code: HashMap<&'static str, &'static Venue>,
+
     pub(crate) ticker_by_id: HashMap<u128, &'static Ticker>,
-    pub(crate) tickers_by_symbol: HashMap<&'static str, Vec<&'static Ticker>>,
+    /// provider, then venue code, then the provider's symbol.
+    pub(crate) ticker_by_key: HashMap<HistoricalDataProvider, BySymbol<BySymbol<&'static Ticker>>>,
+    pub(crate) tickers_by_symbol: BySymbol<Vec<&'static Ticker>>,
+    /// venue code, then symbol.
+    pub(crate) tickers_by_market_and_symbol: BySymbol<BySymbol<Vec<&'static Ticker>>>,
+    /// venue code, then `(base, quote)`: every provider's feed of one listing.
+    pub(crate) tickers_by_listing: BySymbol<HashMap<(u128, u128), Vec<&'static Ticker>>>,
+    /// `(base, quote)`: every listing of one instrument, at every provider.
+    pub(crate) tickers_by_instrument: HashMap<(u128, u128), Vec<&'static Ticker>>,
+    pub(crate) tickers_by_base: HashMap<u128, Vec<&'static Ticker>>,
+
+    /// Lowercased symbols, sorted, for prefix search.
+    pub(crate) symbol_index: Vec<(String, &'static Ticker)>,
+    /// Lowercased asset symbols, exact, for the third search rank.
+    pub(crate) assets_by_symbol_ci: HashMap<String, Vec<&'static Asset>>,
+    /// Lowercased asset names, in catalog order, for substring search.
+    pub(crate) name_index: Vec<(String, &'static Asset)>,
 }
 
 static CATALOG: OnceLock<Result<Data, CatalogError>> = OnceLock::new();
@@ -127,16 +217,33 @@ pub(crate) fn load() -> Result<&'static Data, CatalogError> {
     CATALOG.get_or_init(parse).as_ref().map_err(Clone::clone)
 }
 
+fn parse_file<T: serde::de::DeserializeOwned>(
+    json: &'static str,
+    file: &'static str,
+) -> Result<T, CatalogError> {
+    serde_json::from_str(json).map_err(|e| CatalogError::Parse {
+        file,
+        message: e.to_string(),
+    })
+}
+
 fn parse() -> Result<Data, CatalogError> {
-    let assets: Vec<Asset> =
-        serde_json::from_str(ASSETS_JSON).map_err(|e| CatalogError::Parse {
-            file: ASSETS_PATH,
-            message: e.to_string(),
-        })?;
+    let venues: Vec<Venue> = parse_file(VENUES_JSON, VENUES_PATH)?;
+    let venues: &'static [Venue] = Vec::leak(venues);
+    let mut venue_by_code = HashMap::with_capacity(venues.len());
+    for venue in venues {
+        if venue_by_code.insert(venue.code(), venue).is_some() {
+            return Err(CatalogError::DuplicateVenue(venue.code().to_owned()));
+        }
+    }
+
+    let assets: Vec<Asset> = parse_file(ASSETS_JSON, ASSETS_PATH)?;
     let assets: &'static [Asset] = Vec::leak(assets);
 
     let mut asset_by_id = HashMap::with_capacity(assets.len());
     let mut assets_by_symbol: HashMap<&'static str, Vec<&'static Asset>> = HashMap::new();
+    let mut assets_by_symbol_ci: HashMap<String, Vec<&'static Asset>> = HashMap::new();
+    let mut name_index = Vec::with_capacity(assets.len());
     for asset in assets {
         if asset_by_id.insert(asset.id().as_u128(), asset).is_some() {
             return Err(CatalogError::DuplicateAssetId(*asset.id()));
@@ -145,13 +252,19 @@ fn parse() -> Result<Data, CatalogError> {
             .entry(asset.symbol())
             .or_default()
             .push(asset);
+        assets_by_symbol_ci
+            .entry(asset.symbol().to_lowercase())
+            .or_default()
+            .push(asset);
+        name_index.push((asset.name().to_lowercase(), asset));
     }
 
-    let mut tickers: Vec<Ticker> =
-        serde_json::from_str(TICKERS_JSON).map_err(|e| CatalogError::Parse {
-            file: TICKERS_PATH,
-            message: e.to_string(),
-        })?;
+    let coverage: coverage::File = parse_file(COVERAGE_JSON, COVERAGE_PATH)?;
+    // One leaked `Coverage` per distinct value, not per ticker: nearly every
+    // ticker shares its provider's default.
+    let mut coverages: HashMap<Coverage, &'static Coverage> = HashMap::new();
+
+    let mut tickers: Vec<Ticker> = parse_file(TICKERS_JSON, TICKERS_PATH)?;
     // Resolved before leaking, so nothing ever mutates data that is already
     // `&'static`.
     for ticker in &mut tickers {
@@ -159,28 +272,101 @@ fn parse() -> Result<Data, CatalogError> {
         let quote = resolve(&asset_by_id, ticker, Side::Quote)?;
         ticker.base_asset = Some(base);
         ticker.quote_asset = Some(quote);
+
+        let venue = venue_by_code.get(ticker.market()).copied().ok_or_else(|| {
+            CatalogError::UnknownVenue {
+                ticker: *ticker.id(),
+                symbol: ticker.symbol().to_owned(),
+                market: ticker.market().to_owned(),
+            }
+        })?;
+        ticker.venue = Some(venue);
+
+        let resolved = coverage
+            .resolve(*ticker.provider(), ticker.market(), ticker.id())
+            .ok_or_else(|| CatalogError::MissingCoverage {
+                ticker: *ticker.id(),
+                symbol: ticker.symbol().to_owned(),
+                provider: *ticker.provider(),
+            })?;
+        let shared = *coverages
+            .entry(resolved.clone())
+            .or_insert_with(|| Box::leak(Box::new(resolved)));
+        ticker.coverage = Some(shared);
     }
     let tickers: &'static [Ticker] = Vec::leak(tickers);
 
     let mut ticker_by_id = HashMap::with_capacity(tickers.len());
-    let mut tickers_by_symbol: HashMap<&'static str, Vec<&'static Ticker>> = HashMap::new();
+    let mut ticker_by_key: HashMap<HistoricalDataProvider, BySymbol<BySymbol<_>>> = HashMap::new();
+    let mut tickers_by_symbol: BySymbol<Vec<&'static Ticker>> = HashMap::new();
+    let mut tickers_by_market_and_symbol: BySymbol<BySymbol<Vec<_>>> = HashMap::new();
+    let mut tickers_by_listing: BySymbol<HashMap<(u128, u128), Vec<_>>> = HashMap::new();
+    let mut tickers_by_instrument: HashMap<(u128, u128), Vec<_>> = HashMap::new();
+    let mut tickers_by_base: HashMap<u128, Vec<_>> = HashMap::new();
+    let mut symbol_index = Vec::with_capacity(tickers.len());
     for ticker in tickers {
         if ticker_by_id.insert(ticker.id().as_u128(), ticker).is_some() {
             return Err(CatalogError::DuplicateTickerId(*ticker.id()));
         }
+        let by_symbol = ticker_by_key
+            .entry(*ticker.provider())
+            .or_default()
+            .entry(ticker.market())
+            .or_default();
+        if let Some(first) = by_symbol.insert(ticker.symbol(), ticker) {
+            return Err(CatalogError::DuplicateFeed {
+                provider: *ticker.provider(),
+                market: ticker.market().to_owned(),
+                symbol: ticker.symbol().to_owned(),
+                first: *first.id(),
+                second: *ticker.id(),
+            });
+        }
+        let base = ticker.base().as_u128();
+        let quote = ticker.quote().as_u128();
         tickers_by_symbol
             .entry(ticker.symbol())
             .or_default()
             .push(ticker);
+        tickers_by_market_and_symbol
+            .entry(ticker.market())
+            .or_default()
+            .entry(ticker.symbol())
+            .or_default()
+            .push(ticker);
+        tickers_by_listing
+            .entry(ticker.market())
+            .or_default()
+            .entry((base, quote))
+            .or_default()
+            .push(ticker);
+        tickers_by_instrument
+            .entry((base, quote))
+            .or_default()
+            .push(ticker);
+        tickers_by_base.entry(base).or_default().push(ticker);
+        symbol_index.push((ticker.symbol().to_lowercase(), ticker));
     }
+    // Stable, so tickers sharing a lowercased symbol keep catalog order.
+    symbol_index.sort_by(|a, b| a.0.cmp(&b.0));
 
     Ok(Data {
         assets,
         tickers,
+        venues,
         asset_by_id,
         assets_by_symbol,
+        venue_by_code,
         ticker_by_id,
+        ticker_by_key,
         tickers_by_symbol,
+        tickers_by_market_and_symbol,
+        tickers_by_listing,
+        tickers_by_instrument,
+        tickers_by_base,
+        symbol_index,
+        assets_by_symbol_ci,
+        name_index,
     })
 }
 

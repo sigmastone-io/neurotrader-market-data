@@ -5,4 +5,7 @@ use serde::{Deserialize, Serialize};
 pub enum HistoricalDataProvider {
     Binance,
     Eodhd,
+    /// NGN Market (`api.ngnmarket.com`): NGX listings, and a US dataset from
+    /// 2021-08-03. Serialized `ngnmarket`.
+    NgnMarket,
 }
