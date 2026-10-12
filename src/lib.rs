@@ -1,14 +1,17 @@
 mod asset;
 pub mod broker;
 mod catalog;
+mod coverage;
 mod data;
 pub mod historical_data_provider;
-pub mod market;
 mod ticker;
+mod venue;
 
 pub use asset::{
     Asset, AssetId, AssetType, CryptoAsset, EtfAsset, FiatAsset, FundAsset, StockAsset,
 };
 pub use catalog::Catalog;
+pub use coverage::Coverage;
 pub use data::{CatalogError, Side};
 pub use ticker::{Ticker, TickerId};
+pub use venue::Venue;

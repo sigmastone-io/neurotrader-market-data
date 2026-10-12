@@ -4,7 +4,6 @@ mod tests {
     use neurotrader_market_data::Ticker;
     use neurotrader_market_data::broker::Broker;
     use neurotrader_market_data::historical_data_provider::HistoricalDataProvider;
-    use neurotrader_market_data::market::Market;
 
     const WIRE: &str = r#"{
         "id": "86cc9e66-5537-4f0d-89fd-ba5ba2283b84",
@@ -20,11 +19,14 @@ mod tests {
     fn test_venue_fields() {
         let c = Catalog::new();
         let ticker = c
-            .get_ticker_by_market_and_symbol(Market::Binance, "ETHBTC")
+            .get_ticker(HistoricalDataProvider::Binance, "binance", "ETHBTC")
             .unwrap();
-        assert_eq!(ticker.market(), &Market::Binance);
+        assert_eq!(ticker.market(), "binance");
         assert_eq!(ticker.broker(), Some(&Broker::Binance));
         assert_eq!(ticker.provider(), &HistoricalDataProvider::Binance);
+        let venue = c.venue_of(ticker).unwrap();
+        assert_eq!(venue.code(), "binance");
+        assert_eq!(venue.mic(), None);
     }
 
     /// The venue fields are not independent: a ticker sourced from a venue is
@@ -36,7 +38,7 @@ mod tests {
         for ticker in c.tickers() {
             match ticker.provider() {
                 HistoricalDataProvider::Binance => {
-                    assert_eq!(ticker.market(), &Market::Binance, "{}", ticker.symbol());
+                    assert_eq!(ticker.market(), "binance", "{}", ticker.symbol());
                     assert_eq!(
                         ticker.broker(),
                         Some(&Broker::Binance),
@@ -44,7 +46,7 @@ mod tests {
                         ticker.symbol()
                     );
                 }
-                HistoricalDataProvider::Eodhd => {
+                HistoricalDataProvider::Eodhd | HistoricalDataProvider::NgnMarket => {
                     assert_eq!(ticker.broker(), None, "{}", ticker.symbol());
                 }
             }
@@ -55,7 +57,7 @@ mod tests {
     fn test_deserialize_ticker() {
         let ticker: Ticker = serde_json::from_str(WIRE).unwrap();
         assert_eq!(ticker.symbol(), "ETHBTC");
-        assert_eq!(ticker.market(), &Market::Binance);
+        assert_eq!(ticker.market(), "binance");
         assert_eq!(ticker.broker(), Some(&Broker::Binance));
     }
 
@@ -68,25 +70,37 @@ mod tests {
         assert_eq!(ticker.broker(), None);
     }
 
-    /// A venue the enum does not know about is rejected when it comes off the
-    /// wire. In the compiled catalog the same value is rejected by `build.rs`,
-    /// which fails the build instead.
+    /// The venue is data, not an enum: a code the catalog does not list comes
+    /// off the wire, and only resolving it through the catalog fails.
     #[test]
-    fn test_deserialize_rejects_unknown_venue() {
+    fn test_deserialize_accepts_unknown_venue() {
         let wire = WIRE.replace("\"market\": \"binance\"", "\"market\": \"coinbase\"");
-        let err = serde_json::from_str::<Ticker>(&wire)
-            .unwrap_err()
-            .to_string();
-        assert!(err.contains("unknown variant `coinbase`"), "{err}");
+        let ticker: Ticker = serde_json::from_str(&wire).unwrap();
+        assert_eq!(ticker.market(), "coinbase");
+        assert!(Catalog::new().venue_of(&ticker).is_none());
     }
 
-    /// A deserialized ticker has no pre-resolved assets, so the catalog has to
-    /// fall back to a lookup by ID — and must still find them.
+    /// The wire form round-trips without the fields resolved at load time.
+    #[test]
+    fn test_serialize_ticker() {
+        let c = Catalog::new();
+        let ticker = c
+            .get_ticker(HistoricalDataProvider::Binance, "binance", "ETHBTC")
+            .unwrap();
+        let json: serde_json::Value = serde_json::to_value(ticker).unwrap();
+        let expected: serde_json::Value = serde_json::from_str(WIRE).unwrap();
+        assert_eq!(json, expected);
+    }
+
+    /// A deserialized ticker has no pre-resolved assets, venue or coverage, so
+    /// the catalog has to fall back to a lookup — and must still find them.
     #[test]
     fn test_deserialized_ticker_resolves_through_catalog() {
         let c = Catalog::new();
         let ticker: Ticker = serde_json::from_str(WIRE).unwrap();
         assert_eq!(c.base_of(&ticker).unwrap().symbol(), "ETH");
         assert_eq!(c.quote_of(&ticker).unwrap().symbol(), "BTC");
+        assert_eq!(c.venue_of(&ticker).unwrap().code(), "binance");
+        assert!(c.coverage_of(&ticker).unwrap().serves("1m"));
     }
 }

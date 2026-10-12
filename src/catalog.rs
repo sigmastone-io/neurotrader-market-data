@@ -1,5 +1,9 @@
+use std::collections::HashSet;
+
+use crate::coverage::Coverage;
 use crate::data::{self, CatalogError};
-use crate::market::Market;
+use crate::historical_data_provider::HistoricalDataProvider;
+use crate::venue::Venue;
 use crate::{Asset, AssetId, AssetType, Ticker, TickerId};
 
 /// A handle onto the catalog.
@@ -12,6 +16,22 @@ use crate::{Asset, AssetId, AssetType, Ticker, TickerId};
 ///
 /// The first lookup in a process pays for the parse. [`Catalog::init`] moves
 /// that cost somewhere of the caller's choosing.
+///
+/// # Lookups
+///
+/// A ticker is a feed: one provider serving one listing, and a listing is an
+/// instrument on one venue. Lookups follow that shape:
+///
+/// - by id: [`Catalog::get_ticker_by_id`], the hot path;
+/// - by natural key: [`Catalog::get_ticker`] takes the provider, the venue and
+///   the provider's exact symbol, and names at most one ticker;
+/// - anything less specific returns every candidate
+///   ([`Catalog::tickers_by_market_and_symbol`], [`Catalog::tickers_by_listing`],
+///   [`Catalog::tickers_by_instrument`], [`Catalog::tickers_by_symbol`]) and the
+///   `get_` form of each resolves only when there is exactly one, rather than
+///   picking one;
+/// - by text: [`Catalog::search`] is case-insensitive and ranked, for a search
+///   box.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct Catalog;
 
@@ -32,7 +52,29 @@ impl Catalog {
         data::load().map(|_| ())
     }
 
-    /// Every asset in the catalog, in the order `data/v2/assets.json` lists them.
+    // Venues
+
+    /// Every venue, in the order `data/v3/venues.json` lists them.
+    pub fn venues(&self) -> &'static [Venue] {
+        data::get().venues
+    }
+
+    /// The venue carrying this code, exactly (`XNAS`, `binance`).
+    pub fn get_venue(&self, code: &str) -> Option<&'static Venue> {
+        data::get().venue_by_code.get(code).copied()
+    }
+
+    /// The venue a ticker trades on.
+    ///
+    /// Free for a ticker that came from this catalog. For a deserialized ticker
+    /// this falls back to a lookup by code.
+    pub fn venue_of(&self, ticker: &Ticker) -> Option<&'static Venue> {
+        ticker.venue.or_else(|| self.get_venue(ticker.market()))
+    }
+
+    // Assets
+
+    /// Every asset in the catalog, in the order `data/v3/assets.json` lists them.
     pub fn assets(&self) -> &'static [Asset] {
         data::get().assets
     }
@@ -79,7 +121,9 @@ impl Catalog {
             .unwrap_or(&[])
     }
 
-    /// Every ticker in the catalog, in the order `data/v2/tickers.json` lists them.
+    // Tickers
+
+    /// Every ticker in the catalog, in the order `data/v3/tickers.json` lists them.
     pub fn tickers(&self) -> &'static [Ticker] {
         data::get().tickers
     }
@@ -89,12 +133,31 @@ impl Catalog {
         data::get().ticker_by_id.get(&id.as_u128()).copied()
     }
 
+    /// The ticker this provider serves under this symbol on this venue.
+    ///
+    /// This is the natural key of a feed, so it names at most one ticker. The
+    /// symbol is matched exactly, case included.
+    pub fn get_ticker(
+        &self,
+        provider: HistoricalDataProvider,
+        market: &str,
+        symbol: &str,
+    ) -> Option<&'static Ticker> {
+        data::get()
+            .ticker_by_key
+            .get(&provider)?
+            .get(market)?
+            .get(symbol)
+            .copied()
+    }
+
     /// Get ticker by its symbol, when the symbol names exactly one.
     ///
-    /// The same symbol trades on several markets, so this returns `None` for an
-    /// ambiguous symbol rather than picking one. Reach for
-    /// [`Catalog::get_ticker_by_market_and_symbol`] when the venue is known, or
-    /// [`Catalog::tickers_by_symbol`] to see every candidate.
+    /// The same symbol trades on several markets and is served by several
+    /// providers, so this returns `None` for an ambiguous symbol rather than
+    /// picking one. Reach for [`Catalog::get_ticker`] when the provider and the
+    /// venue are known, or [`Catalog::tickers_by_symbol`] to see every
+    /// candidate.
     pub fn get_ticker_by_symbol(&self, symbol: &str) -> Option<&'static Ticker> {
         match self.tickers_by_symbol(symbol) {
             [ticker] => Some(ticker),
@@ -102,26 +165,93 @@ impl Catalog {
         }
     }
 
-    /// Get the ticker for this symbol on one specific market.
-    ///
-    /// This is the unambiguous lookup: a market and a symbol together identify
-    /// at most one ticker.
-    pub fn get_ticker_by_market_and_symbol(
-        &self,
-        market: Market,
-        symbol: &str,
-    ) -> Option<&'static Ticker> {
-        self.tickers_by_symbol(symbol)
-            .iter()
-            .copied()
-            .find(|ticker| *ticker.market() == market)
-    }
-
-    /// Every ticker carrying this symbol, in catalog order. Empty if none do.
+    /// Every ticker carrying this symbol, exactly, in catalog order. Empty if
+    /// none do.
     pub fn tickers_by_symbol(&self, symbol: &str) -> &'static [&'static Ticker] {
         data::get()
             .tickers_by_symbol
             .get(symbol)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
+    /// The ticker for this symbol on this venue, when exactly one provider
+    /// serves it.
+    ///
+    /// Two providers serving the same venue under the same symbol are two
+    /// tickers, and this refuses to choose between them: see
+    /// [`Catalog::tickers_by_market_and_symbol`] for every candidate, or
+    /// [`Catalog::get_ticker`] to name the provider.
+    pub fn get_ticker_by_market_and_symbol(
+        &self,
+        market: &str,
+        symbol: &str,
+    ) -> Option<&'static Ticker> {
+        match self.tickers_by_market_and_symbol(market, symbol) {
+            [ticker] => Some(ticker),
+            _ => None,
+        }
+    }
+
+    /// Every ticker carrying this symbol on this venue, one per provider, in
+    /// catalog order.
+    pub fn tickers_by_market_and_symbol(
+        &self,
+        market: &str,
+        symbol: &str,
+    ) -> &'static [&'static Ticker] {
+        data::get()
+            .tickers_by_market_and_symbol
+            .get(market)
+            .and_then(|by_symbol| by_symbol.get(symbol))
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
+    /// Every feed of one listing: the tickers serving `base` priced in `quote`
+    /// on `market`, one per provider, in catalog order.
+    ///
+    /// This is how the same listing is found across providers, whatever each
+    /// one calls it: `BRK-B` at EODHD and `BRK.B` at another provider are one
+    /// listing on `XNYS`.
+    pub fn tickers_by_listing(
+        &self,
+        market: &str,
+        base: &AssetId,
+        quote: &AssetId,
+    ) -> &'static [&'static Ticker] {
+        data::get()
+            .tickers_by_listing
+            .get(market)
+            .and_then(|by_pair| by_pair.get(&(base.as_u128(), quote.as_u128())))
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
+    /// Every feed of one instrument on any venue: the tickers serving `base`
+    /// priced in `quote`, in catalog order.
+    ///
+    /// `BTC` in `EUR` on Binance from Binance and on Coinbase from OKX are both
+    /// here; `AAPL` on Nasdaq and the same ISIN on the LSE are not, because the
+    /// LSE line is priced in `GBX`.
+    pub fn tickers_by_instrument(
+        &self,
+        base: &AssetId,
+        quote: &AssetId,
+    ) -> &'static [&'static Ticker] {
+        data::get()
+            .tickers_by_instrument
+            .get(&(base.as_u128(), quote.as_u128()))
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
+    /// Every ticker pricing this asset, in any quote, on any venue, from any
+    /// provider, in catalog order.
+    pub fn tickers_by_base(&self, base: &AssetId) -> &'static [&'static Ticker] {
+        data::get()
+            .tickers_by_base
+            .get(&base.as_u128())
             .map(Vec::as_slice)
             .unwrap_or(&[])
     }
@@ -142,5 +272,92 @@ impl Catalog {
         ticker
             .quote_asset
             .or_else(|| self.get_asset_by_id(&ticker.quote))
+    }
+
+    /// What the ticker's provider serves for it: intervals, earliest date, and
+    /// whether it streams live.
+    ///
+    /// Free for a ticker that came from this catalog. For a deserialized ticker
+    /// this falls back to a lookup by id, and returns `None` if the catalog
+    /// does not hold it.
+    pub fn coverage_of(&self, ticker: &Ticker) -> Option<&'static Coverage> {
+        ticker
+            .coverage
+            .or_else(|| self.get_ticker_by_id(ticker.id()).and_then(|t| t.coverage))
+    }
+
+    /// Text search over symbols and asset names, for a search box.
+    ///
+    /// Case-insensitive. Results are ranked, and within a rank in catalog
+    /// order:
+    ///
+    /// 1. the ticker's symbol equals the query (`aapl` finds `AAPL`);
+    /// 2. the ticker's symbol starts with the query (`btc` finds `BTCEUR`);
+    /// 3. the base asset's symbol equals the query (`aapl` also finds Apple's
+    ///    Xetra line, `APC`);
+    /// 4. the base asset's name contains the query (`apple` finds them all).
+    ///
+    /// At most `limit` tickers come back; a limit of zero returns none. A
+    /// blank query returns none rather than everything.
+    pub fn search(&self, query: &str, limit: usize) -> Vec<&'static Ticker> {
+        let needle = query.trim().to_lowercase();
+        if needle.is_empty() || limit == 0 {
+            return Vec::new();
+        }
+        let d = data::get();
+        let mut found: Vec<&'static Ticker> = Vec::new();
+        let mut seen: HashSet<u128> = HashSet::new();
+        let mut take = |ticker: &'static Ticker, found: &mut Vec<&'static Ticker>| -> bool {
+            if seen.insert(ticker.id().as_u128()) {
+                found.push(ticker);
+            }
+            found.len() >= limit
+        };
+
+        // Ranks 1 and 2 share one binary search: everything starting with the
+        // needle is one contiguous run, and the exact matches lead it.
+        let start = d
+            .symbol_index
+            .partition_point(|(symbol, _)| symbol.as_str() < needle.as_str());
+        let run = d.symbol_index[start..]
+            .iter()
+            .take_while(|(symbol, _)| symbol.starts_with(&needle));
+        let mut prefixed = Vec::new();
+        for (symbol, ticker) in run {
+            if *symbol == needle {
+                if take(ticker, &mut found) {
+                    return found;
+                }
+            } else {
+                prefixed.push(*ticker);
+            }
+        }
+        for ticker in prefixed {
+            if take(ticker, &mut found) {
+                return found;
+            }
+        }
+
+        if let Some(assets) = d.assets_by_symbol_ci.get(&needle) {
+            for asset in assets {
+                for ticker in self.tickers_by_base(asset.id()) {
+                    if take(ticker, &mut found) {
+                        return found;
+                    }
+                }
+            }
+        }
+
+        for (name, asset) in &d.name_index {
+            if !name.contains(&needle) {
+                continue;
+            }
+            for ticker in self.tickers_by_base(asset.id()) {
+                if take(ticker, &mut found) {
+                    return found;
+                }
+            }
+        }
+        found
     }
 }
