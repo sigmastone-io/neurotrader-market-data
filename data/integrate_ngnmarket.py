@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+# SPDX-License-Identifier: MPL-2.0
+
 """Merge the NGN Market catalog into ``data/v3/assets.json`` and ``data/v3/tickers.json``.
 
 NGN Market (``api.ngnmarket.com``) lists the Nigerian Exchange (NGX) and a separate US

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+# SPDX-License-Identifier: MPL-2.0
+
 """The venue table and the provider-to-venue mapping shared by the merge scripts.
 
 Venues are coded by ISO 10383 MIC where one exists. Venues with no MIC, or where

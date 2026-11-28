@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+# SPDX-License-Identifier: MPL-2.0
+
 """Merge the EODHD catalog into ``data/v3/assets.json`` and ``data/v3/tickers.json``.
 
 The merge is additive and idempotent. Entries that are already in the catalog keep

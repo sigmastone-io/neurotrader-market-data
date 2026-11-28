@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+// SPDX-License-Identifier: MPL-2.0
+
 //! What a provider serves for a feed: which intervals, from when, and whether
 //! it streams the feed live as well.
 //!
