@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+// SPDX-License-Identifier: MPL-2.0
+
 #[cfg(test)]
 mod tests {
     use neurotrader_market_data::AssetId;

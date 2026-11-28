@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+// SPDX-License-Identifier: MPL-2.0
+
 //! The catalog data, parsed once per process.
 //!
 //! The JSON lives in the binary via `include_str!`, so loading it needs no file

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2025-2026 Sigmastone OÜ
+# SPDX-License-Identifier: MPL-2.0
+
 """One-off: rewrite the v2 catalog in the v3 schema, in place under ``data/v3/``.
 
 v2 keyed a ticker by a provider-specific market name; v3 keys it by a venue code
