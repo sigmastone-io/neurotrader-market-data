@@ -11,4 +11,7 @@ pub enum HistoricalDataProvider {
     /// NGN Market (`api.ngnmarket.com`): NGX listings, and a US dataset from
     /// 2021-08-03. Serialized `ngnmarket`.
     NgnMarket,
+    /// FinancialData.Net (`financialdata.net`): daily bars for US stocks.
+    /// Serialized `financialdata`.
+    FinancialData,
 }

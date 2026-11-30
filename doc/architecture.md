@@ -48,7 +48,8 @@ key assets in the xref files as follows:
   the listing key. Where the provider gives no ISIN the asset is keyed
   `code:<venue>:<symbol>` and may later turn out to be the same security as an
   ISIN-keyed one; the xref keeps both keys pointing at one id when that is
-  discovered. For US listings without an ISIN (NGN Market, Tiingo) the merge
+  discovered. For US listings without an ISIN (NGN Market, FinancialData.Net,
+  Tiingo) the merge
   reuses an existing asset when exactly one asset of that type carries the
   symbol on a US venue, and otherwise mints a new one. FIGI is not used; a
   column for it can be added without touching the ids.
@@ -87,13 +88,15 @@ data/
   migrate_v3.py          the one-off that rewrote v2 into v3; kept as the record of it
   integrate_eodhd.py     merge EODHD's exchange symbol lists
   integrate_ngnmarket.py merge NGN Market's NGX and US universes
+  integrate_financialdata.py merge FinancialData.Net's US stock list
+  secrets.json           vendor API keys for the scripts that read one, gitignored
   v3/
     assets.json          every asset; stocks, ETFs and funds carry `isin` when known
     tickers.json         every feed
     venues.json          generated from venues.py
     coverage.json        provider defaults and overrides
     xref/<provider>.json natural key -> id, per provider; part of the catalog
-    eodhd/, ngnmarket/, binance/, coin_market_cap/   cached downloads, gitignored
+    eodhd/, ngnmarket/, financialdata/, binance/, coin_market_cap/   cached downloads, gitignored
   v3-preview/            output of a non-in-place merge run, gitignored
 ```
 
@@ -169,7 +172,10 @@ embedded catalog, so a defective merge fails CI rather than a process at start.
 - API keys for a merge: `EODHD_API_KEY` and `NGNMARKET_API_KEY` in the
   environment (or edited into the script). The free EODHD plan allows 20
   requests a day and one exchange and type costs one, which is why downloads
-  are cached and reused.
+  are cached and reused. `integrate_financialdata.py` reads its key from
+  `data/secrets.json` (`{"financialdata": {"api_key": "..."}}`, gitignored) and
+  never from the environment; its list is about 35 of the free plan's 300
+  requests a day.
 
 ## Data pipeline
 
@@ -179,6 +185,7 @@ Run from `data/`:
 python integrate_eodhd.py                 # preview into v3-preview/
 python integrate_eodhd.py --in-place      # rewrite v3/
 python integrate_ngnmarket.py --in-place
+python integrate_financialdata.py --in-place
 ```
 
 A merge is additive and idempotent. A ticker the catalog already holds is

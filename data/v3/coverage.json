@@ -35,6 +35,13 @@
             ],
             "from": null,
             "live": false
+        },
+        "financialdata": {
+            "intervals": [
+                "1d"
+            ],
+            "from": null,
+            "live": false
         }
     },
     "venues": {

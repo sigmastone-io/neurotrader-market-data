@@ -63,6 +63,8 @@ VENUE_BY_PROVIDER_MARKET: dict[tuple[str, str], str] = {
     ("eodhd", "to"): "XTSE",
     ("ngnmarket", "us"): "us",
     ("ngnmarket", "ngx"): "XNSA",
+    # The symbol list carries no exchange; the route that does is one paid call per symbol.
+    ("financialdata", "us"): "us",
 }
 
 

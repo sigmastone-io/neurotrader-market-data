@@ -236,6 +236,10 @@ github_actions_deploy_key_market_data.pub
 data/v3/binance/
 data/v3/coin_market_cap/cryptocurrency_catalog.json
 data/v3/eodhd/
+data/v3/financialdata/
+
+# Vendor API keys for the merge scripts — never commit this
+data/secrets.json
 
 # Output of a non-in-place integration run
 data/v3-preview/

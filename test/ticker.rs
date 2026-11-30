@@ -49,7 +49,9 @@ mod tests {
                         ticker.symbol()
                     );
                 }
-                HistoricalDataProvider::Eodhd | HistoricalDataProvider::NgnMarket => {
+                HistoricalDataProvider::Eodhd
+                | HistoricalDataProvider::NgnMarket
+                | HistoricalDataProvider::FinancialData => {
                     assert_eq!(ticker.broker(), None, "{}", ticker.symbol());
                 }
             }
