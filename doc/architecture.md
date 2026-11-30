@@ -110,7 +110,8 @@ not venue codes, so recoding venues never changes an id.
 
 All indexes are built in process at load, from the leaked slices; none is
 persisted. Measured on the catalog as of 2026-10-12 (53,517 tickers, 36,751
-assets, 22.6 MB of JSON): a release build loads and indexes in 0.20 s, a debug
+assets, 22.6 MB of JSON; 63,204 tickers and 38,451 assets since
+FinancialData.Net's list was merged on 2026-11-30, not measured again): a release build loads and indexes in 0.20 s, a debug
 build in 1.3 s.
 
 | Lookup | Index | Cost |
