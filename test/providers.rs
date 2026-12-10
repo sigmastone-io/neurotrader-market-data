@@ -111,4 +111,53 @@ mod tests {
                 .is_none()
         );
     }
+
+    /// Every provider the enum names serves something, so `providers()` is
+    /// the whole enum today; and names round-trip through `as_str`.
+    #[test]
+    fn test_provider_names() {
+        let c = Catalog::new();
+        for provider in HistoricalDataProvider::ALL {
+            assert!(c.providers().contains(&provider), "{provider:?}");
+            let name = provider.as_str();
+            assert_eq!(name.parse::<HistoricalDataProvider>().unwrap(), provider);
+            // The name is the serialized form.
+            assert_eq!(
+                serde_json::to_string(&provider).unwrap(),
+                format!("\"{name}\"")
+            );
+        }
+        assert_eq!(c.providers().len(), HistoricalDataProvider::ALL.len());
+        assert!("FinancialData".parse::<HistoricalDataProvider>().is_err());
+        assert!("".parse::<HistoricalDataProvider>().is_err());
+    }
+
+    /// FinancialData.Net serves the US catch-all venue and nothing else, and
+    /// Binance is the only provider on its own venue.
+    #[test]
+    fn test_feeds_by_provider() {
+        let c = Catalog::new();
+        let us = c.feeds_by_provider("us");
+        assert!(
+            us.iter()
+                .any(|(p, n)| *p == HistoricalDataProvider::FinancialData && *n > 9000)
+        );
+        let binance = c.feeds_by_provider("binance");
+        assert_eq!(binance.len(), 1);
+        assert_eq!(binance[0].0, HistoricalDataProvider::Binance);
+        assert_eq!(binance[0].1, c.feed_count("binance"));
+        for venue in c.venues() {
+            if venue.code() != "us" {
+                assert!(
+                    c.feeds_by_provider(venue.code())
+                        .iter()
+                        .all(|(p, _)| *p != HistoricalDataProvider::FinancialData),
+                    "{}",
+                    venue.code()
+                );
+            }
+        }
+        assert!(c.feeds_by_provider("XXXX").is_empty());
+        assert_eq!(c.feed_count("XXXX"), 0);
+    }
 }
