@@ -68,6 +68,28 @@ collide. Venues are data, not a Rust enum: adding a venue is a row in
 
 Providers remain a Rust enum (`HistoricalDataProvider`), because every consumer
 has provider-specific code anyway.
+`HistoricalDataProvider::as_str` gives the serialized name (`binance`, `eodhd`,
+`ngnmarket`, `financialdata`), which is also the key both services use for a
+provider in their configuration, and `FromStr` reads it back.
+
+### Integrated and offered
+
+The catalog is the record of what is **integrated**: every provider, venue and
+feed some code knows how to name. Whether a deployment **offers** one of them
+to customers is deployment state, and is not held here. The Data Plane holds it
+in its configuration (which providers it fetches from, on which plan, for which
+venues, symbols and intervals) and publishes it to the engine, which narrows
+what it lists to that offer and may narrow it further by its own
+configuration, never widen it.
+
+The split exists because the catalog is compiled into every installed engine.
+An engine installed months ago carries a catalog in which a provider we no
+longer pay for is still present; switching that provider off must not need a
+new engine, and an old engine asking for it must still be refused. So the
+refusal is the Data Plane's, the narrowing of lists is the engine's, and this
+crate stays the same for every deployment. `Catalog::providers`,
+`Catalog::feeds_by_provider` and `Catalog::feed_count` exist for that
+narrowing: a venue whose providers are all off has nothing to list.
 
 ### Coverage
 
@@ -120,6 +142,8 @@ build in 1.3 s.
 | `get_ticker(provider, market, symbol)` | nested hash maps | O(1); the natural key, exact and case-sensitive |
 | `tickers_by_symbol`, `tickers_by_market_and_symbol`, `tickers_by_listing`, `tickers_by_instrument`, `tickers_by_base`, `assets_by_symbol` | hash map to a slice of candidates | O(1) to the slice |
 | `get_ticker_by_symbol`, `get_ticker_by_market_and_symbol`, `get_asset_by_symbol` | the slice above | `Some` only when it holds exactly one |
+| `providers` | built at load | the providers serving at least one feed, in first-appearance order |
+| `tickers_by_venue`, `feed_count`, `feeds_by_provider` | hash map by venue code | O(1); the feeds of a venue, and each provider's count there |
 | `base_of`, `quote_of`, `venue_of`, `coverage_of` | pointers filled at load | free; a deserialized ticker falls back to a lookup by id |
 | `search(query, limit)` | sorted lowercased symbols + lowercased names | binary search for the symbol ranks; one linear scan of asset names for the last rank |
 

@@ -199,6 +199,7 @@ mod tests {
                     c.tickers_by_instrument(ticker.base(), ticker.quote()),
                 ),
                 ("base", c.tickers_by_base(ticker.base())),
+                ("venue", c.tickers_by_venue(ticker.market())),
             ] {
                 assert!(
                     candidates.iter().any(|found| std::ptr::eq(*found, ticker)),
@@ -206,7 +207,30 @@ mod tests {
                     ticker.symbol()
                 );
             }
+            assert!(c.providers().contains(ticker.provider()));
         }
+
+        // The per-venue counts add up to the venue's feeds, and the venues'
+        // feeds to the whole catalog.
+        let mut total = 0;
+        for venue in c.venues() {
+            let feeds = c.tickers_by_venue(venue.code());
+            assert_eq!(c.feed_count(venue.code()), feeds.len());
+            let counted: usize = c
+                .feeds_by_provider(venue.code())
+                .iter()
+                .map(|(_, n)| n)
+                .sum();
+            assert_eq!(counted, feeds.len(), "{}", venue.code());
+            for (provider, n) in c.feeds_by_provider(venue.code()) {
+                assert_eq!(
+                    feeds.iter().filter(|t| t.provider() == provider).count(),
+                    *n
+                );
+            }
+            total += feeds.len();
+        }
+        assert_eq!(total, c.tickers().len());
     }
 
     /// A lookup short of the natural key resolves only when it names exactly

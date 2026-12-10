@@ -189,6 +189,14 @@ pub(crate) struct Data {
     /// `(base, quote)`: every listing of one instrument, at every provider.
     pub(crate) tickers_by_instrument: HashMap<(u128, u128), Vec<&'static Ticker>>,
     pub(crate) tickers_by_base: HashMap<u128, Vec<&'static Ticker>>,
+    /// venue code: every feed on the venue, in catalog order.
+    pub(crate) tickers_by_venue: BySymbol<Vec<&'static Ticker>>,
+    /// venue code: each provider serving the venue and its number of feeds
+    /// there, in the order the providers first appear in the catalog.
+    pub(crate) feeds_by_provider: BySymbol<Vec<(HistoricalDataProvider, usize)>>,
+    /// Every provider serving at least one feed, in the order each first
+    /// appears in the catalog.
+    pub(crate) providers: Vec<HistoricalDataProvider>,
 
     /// Lowercased symbols, sorted, for prefix search.
     pub(crate) symbol_index: Vec<(String, &'static Ticker)>,
@@ -306,6 +314,9 @@ fn parse() -> Result<Data, CatalogError> {
     let mut tickers_by_listing: BySymbol<HashMap<(u128, u128), Vec<_>>> = HashMap::new();
     let mut tickers_by_instrument: HashMap<(u128, u128), Vec<_>> = HashMap::new();
     let mut tickers_by_base: HashMap<u128, Vec<_>> = HashMap::new();
+    let mut tickers_by_venue: BySymbol<Vec<_>> = HashMap::new();
+    let mut feeds_by_provider: BySymbol<Vec<(HistoricalDataProvider, usize)>> = HashMap::new();
+    let mut providers: Vec<HistoricalDataProvider> = Vec::new();
     let mut symbol_index = Vec::with_capacity(tickers.len());
     for ticker in tickers {
         if ticker_by_id.insert(ticker.id().as_u128(), ticker).is_some() {
@@ -348,6 +359,18 @@ fn parse() -> Result<Data, CatalogError> {
             .or_default()
             .push(ticker);
         tickers_by_base.entry(base).or_default().push(ticker);
+        tickers_by_venue
+            .entry(ticker.market())
+            .or_default()
+            .push(ticker);
+        let counts = feeds_by_provider.entry(ticker.market()).or_default();
+        match counts.iter_mut().find(|(p, _)| p == ticker.provider()) {
+            Some((_, count)) => *count += 1,
+            None => counts.push((*ticker.provider(), 1)),
+        }
+        if !providers.contains(ticker.provider()) {
+            providers.push(*ticker.provider());
+        }
         symbol_index.push((ticker.symbol().to_lowercase(), ticker));
     }
     // Stable, so tickers sharing a lowercased symbol keep catalog order.
@@ -367,6 +390,9 @@ fn parse() -> Result<Data, CatalogError> {
         tickers_by_listing,
         tickers_by_instrument,
         tickers_by_base,
+        tickers_by_venue,
+        feeds_by_provider,
+        providers,
         symbol_index,
         assets_by_symbol_ci,
         name_index,

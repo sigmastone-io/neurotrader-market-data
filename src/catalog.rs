@@ -67,12 +67,51 @@ impl Catalog {
         data::get().venue_by_code.get(code).copied()
     }
 
+    /// Every feed on this venue, from any provider, in catalog order. Empty
+    /// for a venue no ticker names, or a code the table does not hold.
+    pub fn tickers_by_venue(&self, code: &str) -> &'static [&'static Ticker] {
+        data::get()
+            .tickers_by_venue
+            .get(code)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
+    /// How many feeds this venue has, from every provider.
+    pub fn feed_count(&self, code: &str) -> usize {
+        self.tickers_by_venue(code).len()
+    }
+
+    /// Each provider serving this venue, with its number of feeds there, in
+    /// the order the providers first appear in the catalog.
+    ///
+    /// This is what a consumer narrowing the catalog to what is offered needs:
+    /// a venue whose providers are all switched off has nothing to show.
+    pub fn feeds_by_provider(&self, code: &str) -> &'static [(HistoricalDataProvider, usize)] {
+        data::get()
+            .feeds_by_provider
+            .get(code)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+    }
+
     /// The venue a ticker trades on.
     ///
     /// Free for a ticker that came from this catalog. For a deserialized ticker
     /// this falls back to a lookup by code.
     pub fn venue_of(&self, ticker: &Ticker) -> Option<&'static Venue> {
         ticker.venue.or_else(|| self.get_venue(ticker.market()))
+    }
+
+    // Providers
+
+    /// Every provider serving at least one feed, in the order each first
+    /// appears in `data/v3/tickers.json`.
+    ///
+    /// This is what is integrated. What a deployment offers is a subset of it
+    /// and is not the catalog's to know.
+    pub fn providers(&self) -> &'static [HistoricalDataProvider] {
+        data::get().providers.as_slice()
     }
 
     // Assets
