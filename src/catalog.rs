@@ -3,6 +3,8 @@
 
 use std::collections::HashSet;
 
+use crate::broker::Broker;
+use crate::calendar::Calendar;
 use crate::coverage::Coverage;
 use crate::data::{self, CatalogError};
 use crate::historical_data_provider::HistoricalDataProvider;
@@ -65,6 +67,36 @@ impl Catalog {
     /// The venue carrying this code, exactly (`XNAS`, `binance`).
     pub fn get_venue(&self, code: &str) -> Option<&'static Venue> {
         data::get().venue_by_code.get(code).copied()
+    }
+
+    /// Every trading calendar, in the order `data/v3/calendars.json` lists
+    /// them.
+    pub fn calendars(&self) -> &'static [Calendar] {
+        data::get().calendars
+    }
+
+    /// The calendar this venue trades on, or `None` for a venue that never
+    /// closes (a crypto exchange) or one no calendar has been written for yet.
+    /// The two are told apart by the caller, which knows what kind of market
+    /// it is asking about.
+    pub fn calendar_of_venue(&self, code: &str) -> Option<&'static Calendar> {
+        data::get().calendar_by_venue.get(code).copied()
+    }
+
+    /// The venue a broker means by its own exchange code (Webull's `NSQ` is
+    /// `XNAS`), or `None` for a code the table does not hold. A broker's
+    /// instrument is matched to a catalog listing by this venue and the symbol,
+    /// never by the symbol alone.
+    pub fn venue_of_broker_exchange(
+        &self,
+        broker: Broker,
+        exchange_code: &str,
+    ) -> Option<&'static Venue> {
+        data::get()
+            .broker_venues
+            .get(&broker)?
+            .get(exchange_code)
+            .copied()
     }
 
     /// Every feed on this venue, from any provider, in catalog order. Empty

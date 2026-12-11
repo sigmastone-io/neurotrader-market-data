@@ -3,6 +3,7 @@
 
 mod asset;
 pub mod broker;
+mod calendar;
 mod catalog;
 mod coverage;
 mod data;
@@ -13,6 +14,7 @@ mod venue;
 pub use asset::{
     Asset, AssetId, AssetType, CryptoAsset, EtfAsset, FiatAsset, FundAsset, StockAsset,
 };
+pub use calendar::{Calendar, Session, SessionState};
 pub use catalog::Catalog;
 pub use coverage::Coverage;
 pub use data::{CatalogError, Side};
