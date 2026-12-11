@@ -30,6 +30,8 @@ use std::fmt;
 use std::sync::OnceLock;
 
 use crate::asset::{Asset, AssetId};
+use crate::broker::Broker;
+use crate::calendar::Calendar;
 use crate::coverage::{self, Coverage};
 use crate::historical_data_provider::HistoricalDataProvider;
 use crate::ticker::{Ticker, TickerId};
@@ -39,12 +41,16 @@ const ASSETS_JSON: &str = include_str!("../data/v3/assets.json");
 const TICKERS_JSON: &str = include_str!("../data/v3/tickers.json");
 const VENUES_JSON: &str = include_str!("../data/v3/venues.json");
 const COVERAGE_JSON: &str = include_str!("../data/v3/coverage.json");
+const CALENDARS_JSON: &str = include_str!("../data/v3/calendars.json");
+const BROKER_VENUES_JSON: &str = include_str!("../data/v3/broker_venues.json");
 
 /// Only ever used to name a file in an error message.
 const ASSETS_PATH: &str = "data/v3/assets.json";
 const TICKERS_PATH: &str = "data/v3/tickers.json";
 const VENUES_PATH: &str = "data/v3/venues.json";
 const COVERAGE_PATH: &str = "data/v3/coverage.json";
+const CALENDARS_PATH: &str = "data/v3/calendars.json";
+const BROKER_VENUES_PATH: &str = "data/v3/broker_venues.json";
 
 /// Which side of a ticker an asset reference sits on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -107,6 +113,19 @@ pub enum CatalogError {
         symbol: String,
         provider: HistoricalDataProvider,
     },
+    /// A calendar names a venue code `venues.json` does not list, or a venue
+    /// is on two calendars.
+    CalendarVenue { calendar: String, venue: String },
+    /// A calendar's sessions are not ordered, disjoint, non-empty and inside
+    /// the span it covers. `index` is the first session that is not.
+    CalendarSessions { calendar: String, index: usize },
+    /// A broker's exchange code maps to a venue code `venues.json` does not
+    /// list.
+    BrokerVenue {
+        broker: Broker,
+        exchange_code: String,
+        venue: String,
+    },
 }
 
 impl fmt::Display for CatalogError {
@@ -157,6 +176,22 @@ impl fmt::Display for CatalogError {
                 f,
                 "{COVERAGE_PATH}: no default for {provider:?}, the provider of {symbol} ({ticker})"
             ),
+            CatalogError::CalendarVenue { calendar, venue } => write!(
+                f,
+                "{CALENDARS_PATH}: {calendar} names {venue}, which is unknown or on another calendar"
+            ),
+            CatalogError::CalendarSessions { calendar, index } => write!(
+                f,
+                "{CALENDARS_PATH}: {calendar} session {index} is out of order, empty or outside the span"
+            ),
+            CatalogError::BrokerVenue {
+                broker,
+                exchange_code,
+                venue,
+            } => write!(
+                f,
+                "{BROKER_VENUES_PATH}: {broker:?} {exchange_code} maps to {venue}, which {VENUES_PATH} does not list"
+            ),
         }
     }
 }
@@ -204,6 +239,12 @@ pub(crate) struct Data {
     pub(crate) assets_by_symbol_ci: HashMap<String, Vec<&'static Asset>>,
     /// Lowercased asset names, in catalog order, for substring search.
     pub(crate) name_index: Vec<(String, &'static Asset)>,
+
+    pub(crate) calendars: &'static [Calendar],
+    /// venue code: the calendar the venue trades on.
+    pub(crate) calendar_by_venue: BySymbol<&'static Calendar>,
+    /// broker, then the broker's exchange code: the venue it means.
+    pub(crate) broker_venues: HashMap<Broker, BySymbol<&'static Venue>>,
 }
 
 static CATALOG: OnceLock<Result<Data, CatalogError>> = OnceLock::new();
@@ -247,6 +288,9 @@ fn parse() -> Result<Data, CatalogError> {
             return Err(CatalogError::DuplicateVenue(venue.code().to_owned()));
         }
     }
+
+    let (calendars, calendar_by_venue) = calendars(&venue_by_code)?;
+    let broker_venues = broker_venues(&venue_by_code)?;
 
     let assets: Vec<Asset> = parse_file(ASSETS_JSON, ASSETS_PATH)?;
     let assets: &'static [Asset] = Vec::leak(assets);
@@ -396,7 +440,72 @@ fn parse() -> Result<Data, CatalogError> {
         symbol_index,
         assets_by_symbol_ci,
         name_index,
+        calendars,
+        calendar_by_venue,
+        broker_venues,
     })
+}
+
+type CalendarIndex = (&'static [Calendar], BySymbol<&'static Calendar>);
+
+fn calendars(
+    venue_by_code: &HashMap<&'static str, &'static Venue>,
+) -> Result<CalendarIndex, CatalogError> {
+    let calendars: Vec<Calendar> = parse_file(CALENDARS_JSON, CALENDARS_PATH)?;
+    let calendars: &'static [Calendar] = Vec::leak(calendars);
+    let mut by_venue = HashMap::new();
+    for calendar in calendars {
+        for venue in calendar.venues() {
+            let known = venue_by_code.get_key_value(venue).map(|(code, _)| *code);
+            match known {
+                Some(code) if by_venue.insert(code, calendar).is_none() => {}
+                _ => {
+                    return Err(CatalogError::CalendarVenue {
+                        calendar: calendar.code().to_owned(),
+                        venue: venue.to_owned(),
+                    });
+                }
+            }
+        }
+        let mut previous_close = calendar.from();
+        for (index, session) in calendar.sessions().iter().enumerate() {
+            if session.open < previous_close
+                || session.close <= session.open
+                || session.close > calendar.until()
+            {
+                return Err(CatalogError::CalendarSessions {
+                    calendar: calendar.code().to_owned(),
+                    index,
+                });
+            }
+            previous_close = session.close;
+        }
+    }
+    Ok((calendars, by_venue))
+}
+
+fn broker_venues(
+    venue_by_code: &HashMap<&'static str, &'static Venue>,
+) -> Result<HashMap<Broker, BySymbol<&'static Venue>>, CatalogError> {
+    let file: HashMap<Broker, HashMap<String, String>> =
+        parse_file(BROKER_VENUES_JSON, BROKER_VENUES_PATH)?;
+    let mut table = HashMap::with_capacity(file.len());
+    for (broker, codes) in file {
+        let mut venues = HashMap::with_capacity(codes.len());
+        for (exchange_code, venue) in codes {
+            let Some(found) = venue_by_code.get(venue.as_str()).copied() else {
+                return Err(CatalogError::BrokerVenue {
+                    broker,
+                    exchange_code,
+                    venue,
+                });
+            };
+            // Leaked once per process, as the rest of the catalog is.
+            venues.insert(&*exchange_code.leak(), found);
+        }
+        table.insert(broker, venues);
+    }
+    Ok(table)
 }
 
 fn resolve(
