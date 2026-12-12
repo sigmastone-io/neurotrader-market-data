@@ -5,7 +5,7 @@
 
 Venues are coded by ISO 10383 MIC where one exists. Venues with no MIC, or where
 the source does not say which MIC segment it means, carry a lowercase code of our
-own: ``binance``, ``us`` (EODHD's catch-all for an unattributed US listing),
+own: ``binance``, ``okx``, ``us`` (EODHD's catch-all for an unattributed US listing),
 ``otcbb`` (the defunct FINRA bulletin board) and ``nmfqs`` (Nasdaq's mutual fund
 quotation service, which is not an exchange).
 
@@ -19,6 +19,7 @@ from __future__ import annotations
 # code -> (name, mic, country). ``mic`` is None for a code of our own.
 VENUES: dict[str, tuple[str, str | None, str | None]] = {
     "binance": ("Binance", None, None),
+    "okx": ("OKX", None, None),
     "XNYS": ("New York Stock Exchange", "XNYS", "US"),
     "ARCX": ("NYSE Arca", "ARCX", "US"),
     "XASE": ("NYSE American", "XASE", "US"),
@@ -42,6 +43,7 @@ VENUES: dict[str, tuple[str, str | None, str | None]] = {
 # (provider, the provider's market name, lowercased) -> venue code.
 VENUE_BY_PROVIDER_MARKET: dict[tuple[str, str], str] = {
     ("binance", "binance"): "binance",
+    ("okx", "okx"): "okx",
     ("eodhd", "nyse"): "XNYS",
     ("eodhd", "nyse arca"): "ARCX",
     # EODHD reports NYSE American under two names; they do not overlap.

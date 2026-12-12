@@ -49,6 +49,10 @@ mod tests {
                         ticker.symbol()
                     );
                 }
+                HistoricalDataProvider::Okx => {
+                    assert_eq!(ticker.market(), "okx", "{}", ticker.symbol());
+                    assert_eq!(ticker.broker(), Some(&Broker::Okx), "{}", ticker.symbol());
+                }
                 HistoricalDataProvider::Eodhd
                 | HistoricalDataProvider::NgnMarket
                 | HistoricalDataProvider::FinancialData => {

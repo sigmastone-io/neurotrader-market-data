@@ -9,6 +9,8 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "lowercase")]
 pub enum Broker {
     Binance,
+    /// OKX, spot. Its feeds are its own, like Binance's.
+    Okx,
     /// Webull's US portal: US stocks and ETFs. A broker without market data:
     /// its instruments are reached through the venue table of
     /// `data/v3/broker_venues.json`, by the exchange code Webull gives each one.

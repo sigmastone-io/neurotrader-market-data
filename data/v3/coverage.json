@@ -22,6 +22,11 @@
             "from": null,
             "live": true
         },
+        "okx": {
+            "intervals": [],
+            "from": null,
+            "live": true
+        },
         "eodhd": {
             "intervals": [
                 "1d"

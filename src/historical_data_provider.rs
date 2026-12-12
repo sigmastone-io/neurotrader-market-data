@@ -7,6 +7,11 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "lowercase")]
 pub enum HistoricalDataProvider {
     Binance,
+    /// OKX (`okx.com`): live candles of its own spot pairs. It serves no history
+    /// here: its terms allow its market data for the user's own trading and forbid
+    /// passing it on, so its feeds have no interval in `coverage.json`. Serialized
+    /// `okx`.
+    Okx,
     Eodhd,
     /// NGN Market (`api.ngnmarket.com`): NGX listings, and a US dataset from
     /// 2021-08-03. Serialized `ngnmarket`.
@@ -22,19 +27,21 @@ impl HistoricalDataProvider {
     /// Integrated is not offered: which of these a deployment serves is its
     /// own configuration, held by the Data Plane (`doc/architecture.md`,
     /// "Integrated and offered").
-    pub const ALL: [HistoricalDataProvider; 4] = [
+    pub const ALL: [HistoricalDataProvider; 5] = [
         HistoricalDataProvider::Binance,
+        HistoricalDataProvider::Okx,
         HistoricalDataProvider::Eodhd,
         HistoricalDataProvider::NgnMarket,
         HistoricalDataProvider::FinancialData,
     ];
 
-    /// The serialized name: `binance`, `eodhd`, `ngnmarket`, `financialdata`.
+    /// The serialized name: `binance`, `okx`, `eodhd`, `ngnmarket`, `financialdata`.
     /// The key the engine's store, the Data Plane's corpus and both services'
     /// configuration use for the provider.
     pub const fn as_str(&self) -> &'static str {
         match self {
             HistoricalDataProvider::Binance => "binance",
+            HistoricalDataProvider::Okx => "okx",
             HistoricalDataProvider::Eodhd => "eodhd",
             HistoricalDataProvider::NgnMarket => "ngnmarket",
             HistoricalDataProvider::FinancialData => "financialdata",

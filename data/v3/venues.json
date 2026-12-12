@@ -6,6 +6,12 @@
         "country": null
     },
     {
+        "code": "okx",
+        "name": "OKX",
+        "mic": null,
+        "country": null
+    },
+    {
         "code": "XNYS",
         "name": "New York Stock Exchange",
         "mic": "XNYS",

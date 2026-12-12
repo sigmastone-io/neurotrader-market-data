@@ -305,7 +305,7 @@ impl Catalog {
     /// Every feed of one instrument on any venue: the tickers serving `base`
     /// priced in `quote`, in catalog order.
     ///
-    /// `BTC` in `EUR` on Binance from Binance and on Coinbase from OKX are both
+    /// `BTC` in `EUR` on Binance from Binance and on OKX from OKX are both
     /// here; `AAPL` on Nasdaq and the same ISIN on the LSE are not, because the
     /// LSE line is priced in `GBX`.
     pub fn tickers_by_instrument(
