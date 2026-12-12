@@ -110,8 +110,9 @@ script's published lists and a rerun.
 `broker_venues.json` maps a broker's own exchange code to a venue code
 (Webull's `NSQ` is `XNAS`). A broker that serves no market data has no feeds
 here; its instruments are matched to catalog listings by this venue and the
-symbol, at run start, by the engine. Webull publishes one code (`NSQ`); the rest
-are added as the engine meets them.
+symbol, at run start, by the engine. Webull publishes one code (`NSQ`); the
+other four were read from its sandbox on 2026-12-12, one known listing per
+exchange. Its `OTC` is left out, since it stands for several OTC venues.
 
 ### Coverage
 
