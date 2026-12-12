@@ -4,6 +4,7 @@
 #[cfg(test)]
 mod tests {
     use neurotrader_market_data::Catalog;
+    use neurotrader_market_data::broker::Broker;
     use neurotrader_market_data::historical_data_provider::HistoricalDataProvider;
 
     #[test]
@@ -39,11 +40,25 @@ mod tests {
         for ticker in c.tickers() {
             let coverage = c.coverage_of(ticker).unwrap();
             assert!(
-                coverage.intervals().count() > 0,
-                "{} is served at no interval",
+                coverage.intervals().count() > 0 || coverage.live(),
+                "{} is served neither as history nor live",
                 ticker.symbol()
             );
         }
+    }
+
+    /// OKX's terms forbid holding its candles for others, so its feeds are live
+    /// and have no history.
+    #[test]
+    fn test_okx_is_live_only() {
+        let c = Catalog::new();
+        let okx = c
+            .get_ticker(HistoricalDataProvider::Okx, "okx", "BTC-USDT")
+            .unwrap();
+        let coverage = c.coverage_of(okx).unwrap();
+        assert_eq!(coverage.intervals().count(), 0);
+        assert!(coverage.live());
+        assert_eq!(okx.broker(), Some(&Broker::Okx));
     }
 
     /// Tickers with the same coverage share one object: it is resolved per

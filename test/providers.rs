@@ -44,6 +44,38 @@ mod tests {
         assert_eq!(c.coverage_of(ngn).unwrap().from(), Some("2021-08-03"));
     }
 
+    /// One instrument on two exchanges: Bitcoin in euros at Binance and at OKX
+    /// is one pair of assets on two venues, each under its own spelling.
+    #[test]
+    fn test_one_pair_on_two_exchanges() {
+        let c = Catalog::new();
+        let binance = c
+            .get_ticker(HistoricalDataProvider::Binance, "binance", "BTCEUR")
+            .unwrap();
+        let okx = c
+            .get_ticker(HistoricalDataProvider::Okx, "okx", "BTC-EUR")
+            .unwrap();
+        assert_eq!(binance.base(), okx.base());
+        assert_eq!(binance.quote(), okx.quote());
+        let feeds = c.tickers_by_instrument(okx.base(), okx.quote());
+        assert!(feeds.iter().any(|t| std::ptr::eq(*t, binance)));
+        assert!(feeds.iter().any(|t| std::ptr::eq(*t, okx)));
+    }
+
+    /// `LIT` is Litentry at Binance and Lighter at OKX: a symbol two exchanges
+    /// share is not one coin.
+    #[test]
+    fn test_a_shared_symbol_is_not_a_shared_asset() {
+        let c = Catalog::new();
+        let okx = c
+            .get_ticker(HistoricalDataProvider::Okx, "okx", "LIT-USDT")
+            .unwrap();
+        assert_eq!(c.base_of(okx).unwrap().name(), "Lighter");
+        for ticker in c.tickers_by_venue("binance") {
+            assert_ne!(ticker.base(), okx.base(), "{}", ticker.symbol());
+        }
+    }
+
     /// NGN Market's US symbols are case-sensitive: `ABRpD` is a preferred share
     /// of `ABR`, and is not `ABRPD`.
     #[test]
@@ -66,6 +98,7 @@ mod tests {
         let c = Catalog::new();
         for provider in [
             HistoricalDataProvider::Binance,
+            HistoricalDataProvider::Okx,
             HistoricalDataProvider::Eodhd,
             HistoricalDataProvider::NgnMarket,
             HistoricalDataProvider::FinancialData,

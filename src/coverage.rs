@@ -29,6 +29,7 @@ pub struct Coverage {
 }
 
 impl Coverage {
+    /// The intervals history is served at. Empty for a feed that is only live.
     pub fn intervals(&self) -> impl Iterator<Item = &str> {
         self.intervals.iter().map(Cow::as_ref)
     }

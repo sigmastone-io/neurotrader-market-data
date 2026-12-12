@@ -237,6 +237,7 @@ data/v3/binance/
 data/v3/coin_market_cap/cryptocurrency_catalog.json
 data/v3/eodhd/
 data/v3/financialdata/
+data/v3/okx/
 
 # Vendor API keys for the merge scripts — never commit this
 data/secrets.json
