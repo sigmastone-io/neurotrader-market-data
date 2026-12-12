@@ -1,5 +1,9 @@
 {
   "webull": {
-    "NSQ": "XNAS"
+    "ASE": "XASE",
+    "BAT": "BATS",
+    "NSQ": "XNAS",
+    "NYSE": "XNYS",
+    "PSE": "ARCX"
   }
 }

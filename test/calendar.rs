@@ -111,6 +111,18 @@ mod tests {
     #[test]
     fn test_broker_exchange_codes_resolve_to_venues() {
         let c = Catalog::new();
+        for (code, venue) in [
+            ("NSQ", "XNAS"),
+            ("NYSE", "XNYS"),
+            ("ASE", "XASE"),
+            ("PSE", "ARCX"),
+            ("BAT", "BATS"),
+        ] {
+            let named = c.venue_of_broker_exchange(Broker::Webull, code);
+            assert_eq!(named.map(|v| v.code()), Some(venue), "{code}");
+        }
+        // Several OTC venues share this one, so it names none of them.
+        assert!(c.venue_of_broker_exchange(Broker::Webull, "OTC").is_none());
         let nasdaq = c.venue_of_broker_exchange(Broker::Webull, "NSQ").unwrap();
         assert_eq!(nasdaq.code(), "XNAS");
         assert!(
